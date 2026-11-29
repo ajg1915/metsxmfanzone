@@ -198,11 +198,52 @@ function postList(posts, limit) {
   return items.length ? `<ul class="posts">${items.join('')}</ul>` : '';
 }
 
-function buildPageBody(route, posts) {
+// Real content for pages that load their lists in the browser, so Google sees a full page.
+function recapList(recaps = []) {
+  if (!recaps.length) return '';
+  const items = recaps.slice(0, 40).map((r) => {
+    const date = r.published_at ? `<time datetime="${escapeHtml(r.published_at)}">${escapeHtml(String(r.published_at).slice(0, 10))}</time> · ` : '';
+    const sum = r.summary ? `<br>${escapeHtml(String(r.summary).slice(0, 220))}` : '';
+    return `<li>${date}<a href="${SITE_URL}/mets-game-recaps/${encodeURIComponent(r.slug)}">${escapeHtml(r.title || r.slug)}</a>${sum}</li>`;
+  }).join('');
+  return `<h2>Latest Mets game recaps</h2><ul>${items}</ul>`;
+}
+
+function rosterTables(roster = []) {
+  if (!roster.length) return '';
+  const groups = [['Pitchers', ['Pitcher']], ['Catchers', ['Catcher']], ['Infielders', ['Infielder']], ['Outfielders', ['Outfielder']], ['Two-way and others', ['Two-Way Player', 'Hitter']]];
+  const used = new Set();
+  const section = (label, types) => {
+    const rows = roster.filter((p) => types.includes(p.type) && !used.has(p.name));
+    rows.forEach((p) => used.add(p.name));
+    if (!rows.length) return '';
+    const li = rows.map((p) => `<li>${p.number ? `#${escapeHtml(p.number)} ` : ''}${escapeHtml(p.name)} (${escapeHtml(p.pos)})${p.status && p.status !== 'Active' ? ` · ${escapeHtml(p.status)}` : ''}</li>`).join('');
+    return `<h3>${label}</h3><ul>${li}</ul>`;
+  };
+  const html = groups.map(([l, t]) => section(l, t)).join('');
+  const rest = roster.filter((p) => !used.has(p.name));
+  return `<h2>New York Mets 40-man roster (${roster.length} players)</h2>${html}${rest.length ? section('Other', [...new Set(rest.map((p) => p.type))]) : ''}`;
+}
+
+const INSTALL_BODY = `<h2>MetsXMFanZone on iPhone and iPad</h2>
+<p>Add MetsXMFanZone to your Home Screen in three taps. No App Store needed, and it updates by itself.</p>
+<ol><li><strong>Open Safari</strong> and go to metsxmfanzone.com.</li><li><strong>Tap Share</strong>, the square with an arrow pointing up at the bottom of the screen.</li><li><strong>Tap "Add to Home Screen"</strong>, then tap Add.</li></ol>
+<p>Want a ping when a game goes live? Open MetsXMFanZone from your Home Screen icon, open the menu and turn on Live game alerts (iOS 16.4 or newer).</p>
+<h2>MetsXMFanZone app for Android</h2>
+<p>Our Android app is included with the Weekly, Monthly and Yearly plans. Sign in, download it, open it and allow installs from your browser when asked.</p>
+<h2>On a computer</h2>
+<ol><li>Open metsxmfanzone.com in Chrome or Edge.</li><li>Click the install icon in the address bar.</li></ol>
+<p>Not seeing "Add to Home Screen" on iPhone? Make sure you opened the site in Safari, not inside another app.</p>
+<p><a href="${SITE_URL}/pricing">See plans</a> · <a href="${SITE_URL}/help-center">Help center</a></p>`;
+
+function buildPageBody(route, posts, ctx = {}) {
   const heading = String(route.title || '').replace(/\s*[|—–-]\s*MetsXMFanZone.*$/i, '').trim() || 'MetsXMFanZone';
   let extra = '';
   if (route.path === '/') extra = `<h2>Latest Mets news</h2>${postList(posts, 8)}<p><a href="${SITE_URL}/blog">All Mets news</a></p>`;
   else if (route.path === '/blog') extra = postList(posts, 30);
+  else if (route.path === '/mets-game-recaps') extra = recapList(ctx.recaps) + `<h2>More Mets coverage</h2>${postList(posts, 6)}`;
+  else if (route.path === '/mets-roster') extra = rosterTables(ctx.roster) + `<h2>Latest roster news</h2>${postList(posts, 6)}`;
+  else if (route.path === '/install') extra = INSTALL_BODY;
   return `<div class="seo-shell">${SHELL_STYLE}
 <header><strong><a href="${SITE_URL}/" style="color:#fff">MetsXM<span>FanZone</span></a></strong><nav aria-label="Main">${shellLinks(SHELL_NAV)}</nav></header>
 <main><h1>${escapeHtml(heading)}</h1><p class="lede">${escapeHtml(route.description || '')}</p>${extra}</main>
@@ -505,11 +546,26 @@ async function postprocessAll() {
   let latestPosts = [];
   try { latestPosts = await fetchPublishedBlogPosts(); } catch (e) { console.warn('Latest posts for page bodies skipped:', e.message); }
 
+  const ctx = { recaps: [], roster: [] };
+  try {
+    const q = new URLSearchParams({ status: 'eq.published', select: 'slug,title,summary,published_at', order: 'published_at.desc', limit: '40' });
+    ctx.recaps = await fetchPublicRows('game_recaps', q.toString());
+  } catch (e) { console.warn('Recap list for /mets-game-recaps skipped:', e.message); }
+  try {
+    const r = await fetch('https://statsapi.mlb.com/api/v1/teams/121/roster?rosterType=40Man', { signal: AbortSignal.timeout(10000) });
+    const j = await r.json();
+    ctx.roster = (j.roster || []).map((p) => ({
+      name: p.person?.fullName || '', number: p.jerseyNumber || '', pos: p.position?.abbreviation || '',
+      type: p.position?.type || '', status: p.status?.description || '',
+    })).filter((p) => p.name).sort((a, b) => a.name.split(' ').slice(-1)[0].localeCompare(b.name.split(' ').slice(-1)[0]));
+  } catch (e) { console.warn('Roster for /mets-roster skipped:', e.message); }
+  console.log(`Page bodies: ${ctx.recaps.length} recaps, ${ctx.roster.length} roster players`);
+
   const jobs = [];
   for (const route of STATIC_ROUTES) {
     jobs.push({
       routePath: route.path,
-      body: buildPageBody(route, latestPosts),
+      body: buildPageBody(route, latestPosts, ctx),
       head: buildHead({
         title: route.title,
         description: route.description,
