@@ -96,17 +96,18 @@ export default function OffseasonTracker() {
         </div>
 
         {/* Moves */}
-        <div className="grid gap-2.5 md:grid-cols-2">
+        <div className="grid min-w-0 grid-cols-1 gap-2.5 md:grid-cols-2">
           {active.moves.map((m, i) => (
             <motion.div
               key={`${active.key}-${m.slug}`}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, delay: i * 0.04 }}
+              className="min-w-0"
             >
               <Link
                 to={`/blog/${m.slug}`}
-                className="group glass-card hover-lift glow-blue flex items-center gap-3 rounded-xl p-3.5"
+                className="group glass-card hover-lift glow-blue flex min-w-0 items-center gap-3 rounded-xl p-3.5"
               >
                 <span className={`shrink-0 rounded-lg border px-2 py-1 text-[11px] font-bold uppercase ${TONE[active.key]}`}>
                   {m.pos}
