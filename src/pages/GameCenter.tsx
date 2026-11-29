@@ -94,11 +94,14 @@ const GameCenter = () => {
           </LazySection>
         )}
 
-        <LazySection fallback={<SectionSkeleton />}>
-          <Suspense fallback={<SectionSkeleton />}>
-            <RegularSeasonSeriesSection />
-          </Suspense>
-        </LazySection>
+        {/* Game series streams: signed-in members only */}
+        {user && (
+          <LazySection fallback={<SectionSkeleton />}>
+            <Suspense fallback={<SectionSkeleton />}>
+              <RegularSeasonSeriesSection />
+            </Suspense>
+          </LazySection>
+        )}
 
         <LazySection fallback={<SectionSkeleton />}>
           <Suspense fallback={<SectionSkeleton />}>

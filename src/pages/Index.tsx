@@ -152,6 +152,8 @@ const Index = () => {
   }, []);
   const signedOut = !authLoading && !user && wide;
   const phoneVisitor = !authLoading && !user && !wide;
+  // Stream sections (live streams, game series, premium services) are for signed-in members only.
+  const member = !authLoading && !!user;
 
   return (
     <div className="min-h-screen bg-background relative">
@@ -193,7 +195,7 @@ const Index = () => {
         <HolidayRibbon />
 
         {/* Sports networks: shown in TV mode only (see .sports-networks in index.css) */}
-        <div data-guide="sports-networks"><SportsNetworksStrip /></div>
+        {member && <div data-guide="sports-networks"><SportsNetworksStrip /></div>}
 
         {/* Live & upcoming */}
         {SHOW_METS_GAME_CENTER && (
@@ -204,11 +206,13 @@ const Index = () => {
           </div>
         )}
 
-        <div data-guide="live-streams">
-          <Suspense fallback={<SectionSkeleton />}>
-            <LiveStreamsSection />
-          </Suspense>
-        </div>
+        {member && (
+          <div data-guide="live-streams">
+            <Suspense fallback={<SectionSkeleton />}>
+              <LiveStreamsSection />
+            </Suspense>
+          </div>
+        )}
 
         {/* Today's lineup (hidden until turned on in Admin > Lineup Card) */}
         <div data-guide="lineup-row">
@@ -227,13 +231,15 @@ const Index = () => {
         <div data-guide="scores"><NYScoresStrip /></div>
 
         {/* Game series: every Mets series, one card each */}
-        <div data-guide="game-series">
-          <LazySection fallback={<SectionSkeleton />}>
-            <Suspense fallback={<SectionSkeleton />}>
-              <RegularSeasonSeriesSection title="Game Series" />
-            </Suspense>
-          </LazySection>
-        </div>
+        {member && (
+          <div data-guide="game-series">
+            <LazySection fallback={<SectionSkeleton />}>
+              <Suspense fallback={<SectionSkeleton />}>
+                <RegularSeasonSeriesSection title="Game Series" />
+              </Suspense>
+            </LazySection>
+          </div>
+        )}
 
         {/* Phone visitors who aren't signed in see the plans right on the home page */}
         {phoneVisitor && (
@@ -244,13 +250,15 @@ const Index = () => {
           </div>
         )}
 
-        <div data-guide="related-streams">
-          <LazySection fallback={<SectionSkeleton />}>
-            <Suspense fallback={<SectionSkeleton />}>
-              <RelatedStreamsSection />
-            </Suspense>
-          </LazySection>
-        </div>
+        {member && (
+          <div data-guide="related-streams">
+            <LazySection fallback={<SectionSkeleton />}>
+              <Suspense fallback={<SectionSkeleton />}>
+                <RelatedStreamsSection />
+              </Suspense>
+            </LazySection>
+          </div>
+        )}
 
         <div className="section-divider my-1" />
 
