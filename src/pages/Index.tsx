@@ -207,15 +207,6 @@ const Index = () => {
           </div>
         )}
 
-        {/* Signed-out visitors get the offseason tracker where the stream sections are for members */}
-        {!authLoading && !user && (
-          <div data-guide="offseason-tracker">
-            <Suspense fallback={<SectionSkeleton />}>
-              <OffseasonTracker />
-            </Suspense>
-          </div>
-        )}
-
         {member && (
           <div data-guide="live-streams">
             <Suspense fallback={<SectionSkeleton />}>
@@ -280,6 +271,15 @@ const Index = () => {
             </Suspense>
           </LazySection>
         </div>
+
+        {/* Offseason tracker, right under the articles: signed-out visitors only */}
+        {!authLoading && !user && (
+          <div data-guide="offseason-tracker">
+            <Suspense fallback={<SectionSkeleton />}>
+              <OffseasonTracker />
+            </Suspense>
+          </div>
+        )}
 
         <div className="section-divider my-1" />
 
