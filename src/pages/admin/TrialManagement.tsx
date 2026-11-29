@@ -163,31 +163,14 @@ const TrialManagement = () => {
               <div>
                 <Label className="text-sm">Allow free watching without an account</Label>
                 <p className="text-xs text-muted-foreground">
-                  Applies to scheduled game streams only. MetsXMFanZone Live always requires sign in.
+                  Turned off for good: visitors must log in or join to watch any stream.
                 </p>
               </div>
               <Switch
-                checked={config.guestPreviewEnabled !== false}
+                disabled
+                checked={false}
                 onCheckedChange={(v) => setConfig((c) => ({ ...c, guestPreviewEnabled: v }))}
               />
-            </div>
-            <div className="space-y-1.5 max-w-xs">
-              <Label className="text-xs">Free watching time (minutes)</Label>
-              <Input
-                type="number"
-                min={1}
-                max={240}
-                value={config.guestPreviewMinutes ?? 30}
-                onChange={(e) =>
-                  setConfig((c) => ({
-                    ...c,
-                    guestPreviewMinutes: Number(e.target.value) || 1,
-                  }))
-                }
-              />
-              <p className="text-xs text-muted-foreground">
-                After this countdown, viewers must sign up and log in to keep watching.
-              </p>
             </div>
           </CardContent>
         </Card>

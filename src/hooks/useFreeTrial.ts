@@ -18,7 +18,7 @@ export type FreeTrialConfig = {
   enabled: boolean;
   trialDays: number;
   streamPreviewMinutes: number;
-  /** Let logged-out visitors watch scheduled games for a limited time */
+  /** Always false now: logged-out visitors must sign in to watch any stream */
   guestPreviewEnabled: boolean;
   guestPreviewMinutes: number;
   windows: TrialWindow[];
@@ -28,7 +28,7 @@ export const DEFAULT_FREE_TRIAL_CONFIG: FreeTrialConfig = {
   enabled: true,
   trialDays: 2,
   streamPreviewMinutes: 30,
-  guestPreviewEnabled: true,
+  guestPreviewEnabled: false,
   guestPreviewMinutes: 30,
   windows: [],
 };
@@ -68,6 +68,8 @@ export const useFreeTrialConfig = () => {
           setConfig({
             ...DEFAULT_FREE_TRIAL_CONFIG,
             ...(data.setting_value as unknown as FreeTrialConfig),
+            // Signed-out visitors never get a free stream preview: they log in or join first.
+            guestPreviewEnabled: false,
           });
         }
       } catch (e) {

@@ -39,6 +39,25 @@ type PlanType = "free" | "trial" | "weekly" | "premium" | "annual";
 const STORAGE_KEY = "stream_viewing_start";
 const GUEST_STORAGE_KEY = "guest_stream_preview_start";
 
+// Shown to signed-out visitors on premium stream pages: no player, just a way in.
+function SignInToWatch() {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-background px-4">
+      <div className="glass-card w-full max-w-md rounded-2xl border border-border/60 p-8 text-center">
+        <img src={metsLogo} alt="MetsXMFanZone" className="mx-auto mb-4 h-16 w-16 object-contain" />
+        <h1 className="mb-2 text-2xl font-bold uppercase tracking-wide text-foreground">Members only</h1>
+        <p className="mb-6 text-sm text-muted-foreground">
+          Log in or join MetsXMFanZone to watch this stream.
+        </p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
+          <Button asChild className="h-11 flex-1"><a href="/auth?mode=login">Log in</a></Button>
+          <Button asChild variant="outline" className="h-11 flex-1"><a href="/pricing">Join now</a></Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const StreamTimeLimit = ({ children, streamId, pageKey, allowGuestPreview = false, nySportsStream, stream, category: categoryProp }: StreamTimeLimitProps) => {
   const { config: plansCfg } = usePlansConfig();
   const category = categoryProp ?? streamCategory({ pageKey, stream });
@@ -67,10 +86,11 @@ const StreamTimeLimit = ({ children, streamId, pageKey, allowGuestPreview = fals
   useEffect(() => {
     if (freeForEveryone) return;
     if (configLoading) return;
-    if (!authLoading && !user && !guestPreviewEnabled) {
+    // Pages that used to offer a visitor preview show a "log in to watch" panel instead of bouncing.
+    if (!authLoading && !user && !guestPreviewEnabled && !allowGuestPreview) {
       navigate("/auth", { replace: true });
     }
-  }, [user, authLoading, navigate, freeForEveryone, guestPreviewEnabled, configLoading]);
+  }, [user, authLoading, navigate, freeForEveryone, guestPreviewEnabled, configLoading, allowGuestPreview]);
 
   // Countdown for every logged-out free preview, including streams an admin
   // explicitly selected as free to watch.
@@ -221,7 +241,8 @@ const StreamTimeLimit = ({ children, streamId, pageKey, allowGuestPreview = fals
 
   // Logged-out visitors on scheduled games: timed free preview, then must sign up
   if (!user) {
-    if (!guestPreviewEnabled) return null;
+    // Signed-out visitors don't watch anything, free games included: log in first.
+    if (!guestPreviewEnabled) return allowGuestPreview || freeForEveryone ? <SignInToWatch /> : null;
 
     return (
       <>
