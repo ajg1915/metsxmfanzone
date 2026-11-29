@@ -38,6 +38,7 @@ const AppInstallSection = lazyWithRetry(() => import("@/components/AppInstallSec
 const PhoneJoinSection = lazyWithRetry(() => import("@/components/landing/PhoneJoinSection"), "home-phone-join-section");
 const PlansSection = lazyWithRetry(() => import("@/components/landing/PlansSection"), "home-plans-section");
 const NewsletterSection = lazyWithRetry(() => import("@/components/NewsletterSection"), "home-newsletter-section");
+const OffseasonTracker = lazyWithRetry(() => import("@/components/OffseasonTracker"), "home-offseason-tracker");
 const SignedOutLanding = lazyWithRetry(() => import("@/components/landing/SignedOutLanding"), "home-signed-out-landing");
 const GetTheAppStrip = lazyWithRetry(() => import("@/components/GetTheAppStrip"), "home-get-the-app-strip");
 const OnboardingWalkthrough = lazyWithRetry(() => import("@/components/OnboardingWalkthrough"), "home-onboarding-walkthrough");
@@ -202,6 +203,15 @@ const Index = () => {
           <div data-guide="gamecast">
             <Suspense fallback={<SectionSkeleton height="h-16" />}>
               <GamecastBanner />
+            </Suspense>
+          </div>
+        )}
+
+        {/* Signed-out visitors get the offseason tracker where the stream sections are for members */}
+        {!authLoading && !user && (
+          <div data-guide="offseason-tracker">
+            <Suspense fallback={<SectionSkeleton />}>
+              <OffseasonTracker />
             </Suspense>
           </div>
         )}

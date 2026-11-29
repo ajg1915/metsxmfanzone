@@ -1,0 +1,48 @@
+{
+  "season": "2026-27",
+  "updated": "2026-11-29",
+  "keyDate": { "label": "Expected lockout", "date": "2026-12-01T23:59:00-05:00" },
+  "groups": [
+    {
+      "key": "added",
+      "label": "Added",
+      "moves": [
+        { "player": "Tarik Skubal", "pos": "SP", "detail": "Signed: 9 years, $450 million", "date": "2026-11-23", "slug": "tarik-skubal-signs-mets-nine-years-450-million" },
+        { "player": "Paul Goldschmidt", "pos": "1B", "detail": "Signed: 1 year, $8 million", "date": "2026-11-24", "slug": "goldy-at-first-why-the-mets-eight-million-dollar-platoon-bat-is-smarter-than-it-looks" },
+        { "player": "Darwinzon Hernández", "pos": "LHP", "detail": "Signed: 3 years, $12 million", "date": "2026-11-20", "slug": "darwinzon-hernandez-mets-first-real-bullpen-move-control-is-the-bet" },
+        { "player": "Jack Anderson", "pos": "RHP", "detail": "Claimed off waivers from the Twins", "date": "2026-11-02", "slug": "mets-claim-jack-anderson-off-waivers-twins" },
+        { "player": "Randy Gutierrez", "pos": "RHP", "detail": "Signed: 17-year-old international arm", "date": "2026-10-23", "slug": "randy-gutierrez-17-year-old-colombian-arm-reportedly-headed-to-yankees" }
+      ]
+    },
+    {
+      "key": "kept",
+      "label": "Locked up",
+      "moves": [
+        { "player": "Carson Benge", "pos": "OF", "detail": "Extension: 8 years, $130 million", "date": "2026-11-29", "slug": "benge-gets-his-130-million-and-the-mets-now-own-their-outfield-through-2034" },
+        { "player": "A.J. Ewing", "pos": "CF", "detail": "Extension: 8 years, $95 million", "date": "2026-11-21", "slug": "mets-aj-ewing-eight-year-95-million-extension" },
+        { "player": "Bo Bichette", "pos": "3B", "detail": "Stays: picked up his $42 million option", "date": "2026-10-30", "slug": "bichette-stays-what-a-42-million-decision-means-for-the-mets-in-2027" },
+        { "player": "Mark Vientos", "pos": "1B/3B", "detail": "Tendered a contract", "date": "2026-11-22", "slug": "mets-tendered-mark-vientos-smart-hold-not-vote-of-confidence" },
+        { "player": "Andy Green", "pos": "Manager", "detail": "3-year deal as full-time manager", "date": "2026-10-13", "slug": "andy-green-gets-the-keys-mets-three-year-bet" }
+      ]
+    },
+    {
+      "key": "gone",
+      "label": "Gone",
+      "moves": [
+        { "player": "Teruaki Sato", "pos": "Free agent", "detail": "Signed with the Cubs: $120 million", "date": "2026-11-25", "slug": "sato-goes-to-the-cubs-and-the-mets-last-big-free-agent-bat-just-left-the-board" },
+        { "player": "Clay Holmes", "pos": "RHP", "detail": "Declined his 2027 option, free agent", "date": "2026-11-03", "slug": "clay-holmes-walks-away-was-the-rojas-trade-worth-it-for-the-mets" },
+        { "player": "Pache, Wagaman, Abner, Weston", "pos": "40-man", "detail": "Outrighted off the 40-man roster", "date": "2026-11-04", "slug": "mets-roster-cleanup-four-off-40-man-winter-ahead" }
+      ]
+    },
+    {
+      "key": "staff",
+      "label": "Coaches",
+      "moves": [
+        { "player": "Johnny Washington", "pos": "Coach", "detail": "Joins as co-hitting coach", "date": "2026-11-06", "slug": "johnny-washington-mets-co-hitting-coach-fix-the-bats" },
+        { "player": "A.J. Ellis", "pos": "Coach", "detail": "Hired as strategy coordinator", "date": "2026-11-05", "slug": "mets-hire-aj-ellis-strategy-coordinator" },
+        { "player": "Mariano Duncan", "pos": "Coach", "detail": "Promoted to the big league staff", "date": "2026-10-27", "slug": "mariano-duncan-joins-mets-big-league-staff-2027" },
+        { "player": "Jeff Albert", "pos": "Hitting director", "detail": "Parted ways after 2026", "date": "2026-10-07", "slug": "breaking-mets-part-ways-with-hitting-director-jeff-albert-and-two-coaching-staffers-following-disappointing-season" }
+      ]
+    }
+  ]
+}
