@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Clock, Play, Sparkles, X, Youtube } from "lucide-react";
+import { ArrowRight, Clock, Instagram, Music2, Play, Sparkles, X, Youtube } from "lucide-react";
+import social from "@/data/social-videos.json";
 import { useAuth } from "@/hooks/useAuth";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -81,10 +82,100 @@ const PlayDot = ({ big = false }: { big?: boolean }) => (
   </div>
 );
 
-export default function MemberVideoSections({ inContainer = false }: { inContainer?: boolean }) {
+export default function MemberVideoSections({ inContainer = false, withSocial = false }: { inContainer?: boolean; withSocial?: boolean }) {
   const { user } = useAuth();
   if (!user) return null;
-  return <YouTubeSection inContainer={inContainer} />;
+  return (
+    <>
+      <YouTubeSection inContainer={inContainer} />
+      {withSocial && (
+        <>
+          <SocialRow
+            inContainer={inContainer}
+            title="Our TikTok"
+            icon={<Music2 className="h-5 w-5" />}
+            follow="https://www.tiktok.com/@metsxmfanzone"
+            items={social.tiktok.map((v) => ({ ...v, src: `https://www.tiktok.com/player/v1/${v.id}?rel=0&description=0&music_info=0`, href: `https://www.tiktok.com/@metsxmfanzone/video/${v.id}` }))}
+          />
+          <SocialRow
+            inContainer={inContainer}
+            title="Our Instagram"
+            icon={<Instagram className="h-5 w-5" />}
+            follow="https://www.instagram.com/metsxmfanzone"
+            items={social.instagram.map((v) => ({ ...v, src: `https://www.instagram.com/reel/${v.id}/embed`, href: `https://www.instagram.com/reel/${v.id}/` }))}
+          />
+        </>
+      )}
+    </>
+  );
+}
+
+type SocialItem = { id: string; title: string; date: string; src: string; href: string };
+
+// One platform's videos: official TikTok / Instagram players in a swipeable row.
+// Players only load once the row scrolls into view, so the page stays fast.
+function SocialRow({ inContainer, title, icon, follow, items }: { inContainer: boolean; title: string; icon: React.ReactNode; follow: string; items: SocialItem[] }) {
+  const [ref, setRef] = useState<HTMLElement | null>(null);
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    if (!ref || show) return;
+    const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) setShow(true); }, { rootMargin: "300px" });
+    io.observe(ref);
+    return () => io.disconnect();
+  }, [ref, show]);
+  if (!items.length) return null;
+  const wrap = inContainer ? "relative z-10" : "container relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
+  return (
+    <section ref={setRef} className="relative overflow-hidden py-6 sm:py-10" aria-label={title}>
+      <div className={wrap}>
+        <div className="mb-4 flex min-w-0 items-center justify-between gap-3 sm:mb-6">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+            <div className="glass-card shrink-0 rounded-xl p-1.5 sm:p-2">
+              <img src={logo} alt="MetsXMFanZone" className="h-6 w-6 object-contain sm:h-8 sm:w-8" />
+            </div>
+            <h2 className="flex items-center gap-2 truncate font-bold uppercase leading-none tracking-wide text-foreground text-[26px] sm:text-2xl md:text-3xl">
+              {title}
+            </h2>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => window.open(follow, "_blank", "noopener,noreferrer")}
+            className="group glass-card h-10 shrink-0 gap-1.5 border-border/30 px-3 text-sm hover:border-primary/50 sm:h-9"
+          >
+            {icon} Follow
+          </Button>
+        </div>
+        <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 scrollbar-hide sm:mx-0 sm:px-0">
+          {items.map((v) => (
+            <div key={v.id} className="glass-card w-[78vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded-xl sm:w-[280px]">
+              <div className="relative aspect-[9/16] w-full bg-black">
+                {show ? (
+                  <iframe
+                    src={v.src}
+                    title={v.title}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full border-0"
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write"
+                    allowFullScreen
+                    scrolling="no"
+                  />
+                ) : (
+                  <div className="absolute inset-0 animate-pulse bg-card" />
+                )}
+              </div>
+              <a href={v.href} target="_blank" rel="noopener noreferrer" className="block p-3">
+                <p className="line-clamp-2 text-sm font-semibold leading-snug text-foreground hover:text-primary">{v.title}</p>
+                <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <Clock className="h-3 w-3" /> {timeAgo(`${v.date}T12:00:00`)}
+                </p>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function YouTubeSection({ inContainer }: { inContainer: boolean }) {

@@ -102,8 +102,8 @@ const Podcast = () => {
             <LiveStatsSection className="mt-5" />
           </div>
 
-          {/* ---------- Our YouTube (signed-in members only) ---------- */}
-          <MemberVideoSections inContainer />
+          {/* ---------- Our YouTube, TikTok and Instagram videos (signed-in members only) ---------- */}
+          <MemberVideoSections inContainer withSocial />
 
           {/* ---------- Socials ---------- */}
           <section id="follow" aria-labelledby="pod-follow" className="scroll-mt-24 py-8 sm:py-10">
