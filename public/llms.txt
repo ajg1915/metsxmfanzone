@@ -2,7 +2,7 @@
 
 > The #1 New York Mets fan community — live games, podcasts, news, trade rumors, game-day breakdowns, and exclusive content. Built by fans, for fans.
 
-MetsXMFanZone is an independent fan platform covering the New York Mets. Members get live stream access across MetsXMFanZone, MLB Network, ESPN, PIX11, and MSG, plus the MetsXMFanZone podcast, daily blog coverage, lineup cards, gamecasts, predictions, sweepstakes, and a moderated fan community.
+MetsXMFanZone is an independent fan platform covering the New York Mets. Members get live stream access across MetsXMFanZone, Apple TV, Prime Video, Peacock and Game Events, plus the MetsXMFanZone podcast, daily blog coverage, lineup cards, gamecasts, predictions, sweepstakes, and a moderated fan community.
 
 ## Pages
 
@@ -20,7 +20,7 @@ MetsXMFanZone is an independent fan platform covering the New York Mets. Members
 - [MetsXMFanZone Network](/metsxmfanzone): MetsXMFanZone live network channel.
 - [Apple TV](/apple-tv): Apple TV event games, live.
 - [Prime Video](/prime-video): Prime Video event games, live.
-- [PIX11 Network](/pix11-network): PIX11 live channel.
+- [Game Events](/game-events): live non-Mets games and special event streams.
 - [Peacock](/peacock): Peacock event games, live.
 - [Gallery](/gallery): Photo gallery.
 - [Video Gallery](/video-gallery): Video highlights and clips.

@@ -44,7 +44,7 @@ const NetworkStreamPage = ({ cfg }: { cfg: NetworkPageConfig }) => {
         <SEOHead
           title={cfg.seo.title}
           description={cfg.seo.description}
-          canonical={`https://www.metsxmfanzone.com${cfg.route}`}
+          canonical={`https://metsxmfanzone.com${cfg.route}`}
           keywords={cfg.seo.keywords}
           ogType="video.other"
         />

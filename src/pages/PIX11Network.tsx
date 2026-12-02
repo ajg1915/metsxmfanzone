@@ -3,7 +3,7 @@ import NetworkStreamPage, { type NetworkPageConfig } from "@/components/streamin
 
 const config: NetworkPageConfig = {
   pageKey: "pix11-network",
-  route: "/pix11-network",
+  route: "/game-events",
   seo: {
     title: "MetsXMFanZone Game Events - Live Non-Mets Games & Events",
     description: "Stream live game events on MetsXMFanZone - non-Mets games, special events and extra live sports coverage beyond the Mets.",

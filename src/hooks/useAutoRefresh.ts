@@ -9,6 +9,7 @@ const SUPPRESS_REFRESH_PATHS = [
   '/prime-video',
   '/peacock',
   '/pix11-network',
+  '/game-events',
   '/mlb-network',
   '/metsxmfanzone',
   '/spring-training-live',

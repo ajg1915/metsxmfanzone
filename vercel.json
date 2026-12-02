@@ -74,6 +74,21 @@
       "permanent": true
     },
     {
+      "source": "/msg-plus",
+      "destination": "/metsxmfanzone",
+      "permanent": true
+    },
+    {
+      "source": "/pix11-network",
+      "destination": "/game-events",
+      "permanent": true
+    },
+    {
+      "source": "/blog/lindor-accepts-2026-clemente-award",
+      "destination": "/blog/lindor-accepts-2026-roberto-clemente-award",
+      "permanent": true
+    },
+    {
       "source": "/mets-schedule-2026",
       "destination": "/mets-schedule-2027",
       "permanent": true

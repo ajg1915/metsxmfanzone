@@ -9,7 +9,7 @@ const MESSAGES = [
   "Thanks for being part of the MetsXMFanZone family.",
 ];
 
-const STREAM_PATHS = ["/live", "/metsxmfanzone", "/mlb-network", "/espn-network", "/apple-tv", "/prime-video", "/peacock", "/pix11-network", "/spring-training-live", "/community-podcast"];
+const STREAM_PATHS = ["/live", "/metsxmfanzone", "/mlb-network", "/espn-network", "/apple-tv", "/prime-video", "/peacock", "/pix11-network", "/game-events", "/spring-training-live", "/community-podcast"];
 const NEVER_ON = ["/admin", "/tv", "/auth", "/writer", "/dashboard"];
 const MIN_WATCH_MS = 60_000;       // only thank people who actually watched
 const COOLDOWN_MS = 30 * 60_000;   // at most once every 30 minutes on a device

@@ -79,7 +79,7 @@ const FALLBACK_STREAMS: RelatedStream[] = [
     title: "MetsXMFanZone Game Events",
     subtitle: "Non-Mets games & live event streams",
     thumbnail: channelPix11,
-    href: "/pix11-network",
+    href: "/game-events",
   },
   {
     id: "metsxmfanzone-2",
@@ -143,7 +143,7 @@ const streamToCard = (stream: LiveStreamRecord, fallback: RelatedStream): Relate
   let href = `/live/${stream.id}`;
   if (pages.includes("mlb-network")) href = "/apple-tv";
   else if (pages.includes("espn-network")) href = "/prime-video";
-  else if (pages.includes("pix11-network")) href = "/pix11-network";
+  else if (pages.includes("pix11-network")) href = "/game-events";
   else if (pages.includes("msg-network")) href = "/peacock";
   else if (pages.includes("metsxmfanzone-2")) href = "/live/metsxmfanzone-2";
   return {

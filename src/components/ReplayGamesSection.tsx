@@ -76,7 +76,7 @@ const ReplayGamesSection = () => {
     if (networkPages.includes('metsxmfanzone')) return '/metsxmfanzone';
     if (networkPages.includes('mlb-network')) return '/apple-tv';
     if (networkPages.includes('espn-network')) return '/prime-video';
-    if (networkPages.includes('pix11-network')) return '/pix11-network';
+    if (networkPages.includes('pix11-network')) return '/game-events';
     if (networkPages.includes('spring-training-live')) return '/spring-training-live';
     return `/live/${stream.id}`;
   };

@@ -74,7 +74,7 @@ export function streamPath(title: string, id: string): string {
   if (/espn|prime video/i.test(t)) return "/prime-video";
   if (/mlb network|apple tv/i.test(t)) return "/apple-tv";
   if (/\bmsg\b|peacock/i.test(t)) return "/peacock";
-  if (/pix11/i.test(t)) return "/pix11-network";
+  if (/pix11|game events/i.test(t)) return "/game-events";
   if (/metsxmfanzone/i.test(t) && !NETWORK_STREAM.test(t.replace(/metsxmfanzone/gi, ""))) return "/metsxmfanzone";
   return `/live/${id}`;
 }

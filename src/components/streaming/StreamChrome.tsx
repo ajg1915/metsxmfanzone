@@ -12,8 +12,7 @@ export const CHANNELS: { label: string; to: string; key: string }[] = [
   { label: "Apple TV", to: "/apple-tv", key: "mlb-network" },
   { label: "Prime Video", to: "/prime-video", key: "espn-network" },
   { label: "Peacock", to: "/peacock", key: "msg-network" },
-  { label: "MSG+", to: "/msg-plus", key: "msg-plus" },
-  { label: "Game Events", to: "/pix11-network", key: "pix11-network" },
+  { label: "Game Events", to: "/game-events", key: "pix11-network" },
   { label: "Spring Training", to: "/spring-training-live", key: "spring-training-live" },
 ];
 

@@ -76,7 +76,6 @@ const LEGACY_STATIC_ROUTES = [
   { path: '/mlb-network', title: 'MLB Network on MetsXMFanZone', description: 'MLB Network programming, schedules, and Mets-related coverage — all on MetsXMFanZone.', keywords: 'MLB Network, Mets broadcasts' },
   { path: '/msg-network', title: 'MSG Network on MetsXMFanZone', description: 'MSG Network broadcasts and Mets coverage on MetsXMFanZone.', keywords: 'MSG Network, Mets broadcasts' },
   { path: '/espn-network', title: 'ESPN Network on MetsXMFanZone', description: 'ESPN Mets coverage, Sunday Night Baseball, and analysis — featured on MetsXMFanZone.', keywords: 'ESPN, Sunday Night Baseball, Mets' },
-  { path: '/pix11-network', title: 'PIX11 Network on MetsXMFanZone', description: 'PIX11 Mets coverage and New York sports news — featured on MetsXMFanZone.', keywords: 'PIX11, New York Mets news' },
   { path: '/mets-scores', title: 'Mets Scores & Results | MetsXMFanZone', description: 'Latest New York Mets scores, results, and box scores — updated in real time.', keywords: 'Mets scores, Mets results, Mets box score' },
   { path: '/nl-scores', title: 'National League Scores | MetsXMFanZone', description: 'Live National League scores and standings, with focus on the NL East race.', keywords: 'NL scores, NL East standings, MLB scores' },
   { path: '/player-stats', title: '2026 Mets Player Stats | MetsXMFanZone', description: 'Complete 2026 New York Mets player statistics — batting, pitching, and fielding.', keywords: 'Mets stats, Mets player statistics 2026' },

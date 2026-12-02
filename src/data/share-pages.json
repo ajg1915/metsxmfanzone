@@ -238,25 +238,11 @@
     "image": "/share/espn-network.jpg"
   },
   {
-    "path": "/pix11-network",
-    "label": "Game Events",
-    "title": "MetsXMFanZone Game Events | Non-Mets Games & Events",
-    "description": "Live non-Mets games and special event streams on MetsXMFanZone.",
-    "image": "/share/pix11-network.jpg"
-  },
-  {
     "path": "/peacock",
     "label": "Peacock",
     "title": "Peacock | MetsXMFanZone",
     "description": "Watch Mets game events live on Peacock. Premium, included with every paid plan.",
     "image": "/share/msg-network.jpg"
-  },
-  {
-    "path": "/msg-plus",
-    "label": "MSG+",
-    "title": "MSG+ | MetsXMFanZone",
-    "description": "Watch available MSG+ programming through MetsXMFanZone.",
-    "image": "/share/msg-plus.jpg"
   },
   {
     "path": "/tv",
