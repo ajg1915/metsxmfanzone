@@ -31,7 +31,7 @@ const platforms = [
   {
     name: "Facebook",
     icon: Facebook,
-    url: "https://www.facebook.com/metsxmfanzone",
+    url: "https://www.facebook.com/metsxmfanzoneofficial",
     color: "bg-blue-600 hover:bg-blue-700"
   },
   {

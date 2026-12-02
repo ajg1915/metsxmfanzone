@@ -63,13 +63,13 @@ const SectionSkeleton = ({ height = "h-64" }: { height?: string }) => (
 const homepageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": "https://www.metsxmfanzone.com/#webpage",
-  url: "https://www.metsxmfanzone.com/",
+  "@id": "https://metsxmfanzone.com/#webpage",
+  url: "https://metsxmfanzone.com/",
   name: "MetsXMFanZone Podcasts, Live Shows & News",
   description:
     "The ultimate destination where Mets fans go for podcasts, live shows, news and analysis. Built by fans, for fans.",
   isPartOf: {
-    "@id": "https://www.metsxmfanzone.com/#website",
+    "@id": "https://metsxmfanzone.com/#website",
   },
   about: {
     "@type": "SportsTeam",
@@ -82,7 +82,7 @@ const homepageSchema = {
   },
   primaryImageOfPage: {
     "@type": "ImageObject",
-    url: "https://www.metsxmfanzone.com/og-image.png",
+    url: "https://metsxmfanzone.com/og-image.png",
   },
   speakable: {
     "@type": "SpeakableSpecification",
@@ -94,22 +94,24 @@ const homepageSchema = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "https://www.metsxmfanzone.com/#organization",
+  "@id": "https://metsxmfanzone.com/#organization",
   name: "MetsXMFanZone",
-  alternateName: "MetsXMFanZone",
-  url: "https://www.metsxmfanzone.com",
-  logo: "https://www.metsxmfanzone.com/logo-512.png",
+  alternateName: "MetsXMFanZone.com",
+  url: "https://metsxmfanzone.com",
+  logo: "https://metsxmfanzone.com/logo-512.png",
   description: "The ultimate fan-created platform for New York Mets fans featuring live streams, podcasts, news, and community.",
   foundingDate: "2024",
   sameAs: [
-    "https://twitter.com/metsxmfanzone",
-    "https://facebook.com/metsxmfanzone",
-    "https://instagram.com/metsxmfanzone"
+    "https://x.com/metsxmfanzone",
+    "https://www.facebook.com/metsxmfanzoneofficial",
+    "https://www.instagram.com/metsxmfanzone",
+    "https://www.youtube.com/@MetsXMFanZonePodcast",
+    "https://www.tiktok.com/@metsxmfanzone"
   ],
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer support",
-    url: "https://www.metsxmfanzone.com/contact"
+    url: "https://metsxmfanzone.com/contact"
   }
 };
 
@@ -117,18 +119,18 @@ const organizationSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://www.metsxmfanzone.com/#website",
-  url: "https://www.metsxmfanzone.com",
+  "@id": "https://metsxmfanzone.com/#website",
+  url: "https://metsxmfanzone.com",
   name: "MetsXMFanZone",
   description: "The ultimate destination for New York Mets fans - live streams, podcasts, news, and community.",
   publisher: {
-    "@id": "https://www.metsxmfanzone.com/#organization"
+    "@id": "https://metsxmfanzone.com/#organization"
   },
   potentialAction: {
     "@type": "SearchAction",
     target: {
       "@type": "EntryPoint",
-      urlTemplate: "https://www.metsxmfanzone.com/blog?search={search_term_string}"
+      urlTemplate: "https://metsxmfanzone.com/blog?search={search_term_string}"
     },
     "query-input": "required name=search_term_string"
   }

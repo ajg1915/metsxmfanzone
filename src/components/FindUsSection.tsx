@@ -26,7 +26,7 @@ const socials = [
   {
     name: "X (Twitter)",
     icon: Twitter,
-    url: "https://twitter.com/metsxmfanzone",
+    url: "https://x.com/metsxmfanzone",
     color: "from-black to-black",
     handle: "@metsxmfanzone",
   },

@@ -19,7 +19,7 @@ interface PodcastEpisode {
 
 const platforms = [
   { name: "TikTok", icon: Music2, url: "https://www.tiktok.com/@metsxmfanzone" },
-  { name: "Facebook", icon: Facebook, url: "https://www.facebook.com/metsxmfanzone" },
+  { name: "Facebook", icon: Facebook, url: "https://www.facebook.com/metsxmfanzoneofficial" },
   { name: "iHeartRadio", icon: Radio, url: "https://www.iheart.com" },
   { name: "Amazon Music", icon: Headphones, url: "https://music.amazon.com" },
   { name: "Spotify", icon: Music, url: "https://open.spotify.com" },
