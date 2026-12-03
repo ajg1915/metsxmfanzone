@@ -11,7 +11,6 @@ import { withTimeout } from "@/utils/asyncTimeout";
 import { isStaleBuildAuthError, recoverFromStaleBuild } from "@/utils/staleBuildRecovery";
 import { trackFailedLogin } from "@/utils/securityAlerts";
 import { useBackgroundSettings } from "@/hooks/useBackgroundSettings";
-import authLogo from "@/assets/metsxmfanzone-logo-auth.png";
 import heroStadium from "@/assets/auth-citi-field.jpg";
 
 const phoneRegex = /^(\+1)?[\s.-]?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/;
@@ -399,8 +398,7 @@ const Auth = () => {
           <ArrowLeft className="h-3.5 w-3.5" /> Home
         </Link>
         <div className="absolute inset-x-0 bottom-0 hidden p-10 xl:p-14 lg:block">
-          <img src={authLogo} alt="MetsXMFanZone" className="h-24 w-auto object-contain drop-shadow-[0_8px_24px_rgba(0,0,0,0.5)]" />
-          <h1 className="mt-6 max-w-lg font-display text-5xl uppercase leading-[0.95] tracking-wide xl:text-6xl">
+          <h1 className="max-w-lg font-display text-5xl uppercase leading-[0.95] tracking-wide xl:text-6xl">
             Your Mets home,<br /><span className="text-[#FF5910]">on every screen.</span>
           </h1>
           <p className="mt-4 max-w-md text-base leading-7 text-white/75">News, live shows, the community and streaming, all in one account.</p>
@@ -414,11 +412,8 @@ const Auth = () => {
         </div>
       </aside>
 
-      <main className="relative z-10 -mt-16 flex min-w-0 justify-center px-4 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6 lg:mt-0 lg:items-center lg:py-12">
+      <main className="relative z-10 -mt-6 flex min-w-0 justify-center px-4 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6 lg:mt-0 lg:items-center lg:py-12">
         <div className="w-full max-w-[440px]">
-          <div className="mb-5 flex justify-center lg:hidden">
-            <img src={authLogo} alt="MetsXMFanZone" className="h-20 w-auto object-contain drop-shadow-[0_8px_24px_rgba(0,0,0,0.6)]" />
-          </div>
 
           <div className="rounded-[28px] border border-white/10 bg-white/[0.04] p-5 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)] backdrop-blur-xl sm:p-8 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-0">
             {showTabs && (
