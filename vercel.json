@@ -3,6 +3,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/player",
+      "destination": "/mets-roster",
+      "permanent": true
+    },
+    {
+      "source": "/matchup",
+      "destination": "/mets-schedule-2027",
+      "permanent": true
+    },
+    {
       "source": "/feedback",
       "destination": "/contact",
       "permanent": true
@@ -190,7 +200,7 @@
       "destination": "/api/blog-html?slug=:slug*"
     },
     {
-      "source": "/((?:admin|auth|dashboard|writer|tv|legal)(?:/.*)?|admin-portal|admin-pin-reset|writer-auth|writer-register|confirm-account|logout|claim-shirt|metsxm-player|private-player|payment-error|payment-success|paypal-success|unsubscribe|shop/order-success|shop/thanks|live/[^/]+|mets-game-recaps/[^/]+|matchup/[^/]+|player/[^/]+)",
+      "source": "/((?:admin|auth|dashboard|writer|tv|legal)(?:/.*)?|admin-portal|maintenance-preview|admin-pin-reset|writer-auth|writer-register|confirm-account|logout|claim-shirt|metsxm-player|private-player|payment-error|payment-success|paypal-success|unsubscribe|shop/order-success|shop/thanks|live/[^/]+|mets-game-recaps/[^/]+|matchup/[^/]+|player/[^/]+)",
       "destination": "/app-shell"
     }
   ],
