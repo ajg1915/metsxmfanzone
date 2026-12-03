@@ -10,6 +10,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(ListenServicePlugin.class);
         registerPlugin(NativeCastPlugin.class);
+        registerPlugin(AppUpdaterPlugin.class);
         super.onCreate(savedInstanceState);
         try {
             getBridge().getWebView().getSettings().setMediaPlaybackRequiresUserGesture(false);

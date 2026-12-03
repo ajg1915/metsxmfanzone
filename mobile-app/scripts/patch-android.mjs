@@ -19,6 +19,8 @@ const permissions = [
   "android.permission.FOREGROUND_SERVICE",
   "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
   "android.permission.WAKE_LOCK",
+  // Lets the app install its own updates (Android shows "Update this app?").
+  "android.permission.REQUEST_INSTALL_PACKAGES",
 ];
 for (const name of permissions) {
   if (!xml.includes(name)) {
@@ -43,7 +45,7 @@ if (!gradle.includes("play-services-cast-framework")) {
 fs.writeFileSync(manifestPath, xml);
 const javaDir = path.resolve("android/app/src/main/java/com/metsxmfanzone/app");
 fs.mkdirSync(javaDir, { recursive: true });
-for (const file of ["MainActivity.java", "ListenService.java", "ListenServicePlugin.java", "NativeCastPlugin.java", "CastOptionsProvider.java"]) {
+for (const file of ["MainActivity.java", "ListenService.java", "ListenServicePlugin.java", "NativeCastPlugin.java", "CastOptionsProvider.java", "AppUpdaterPlugin.java"]) {
   fs.copyFileSync(path.resolve("native", file), path.join(javaDir, file));
 }
 
@@ -66,6 +68,15 @@ if (!xml.includes("android.permission.RECORD_AUDIO")) {
 }
 if (!xml.includes("OPTIONS_PROVIDER_CLASS_NAME") || !gradle.includes("play-services-cast-framework") || !xml.includes("ListenService") || !xml.includes("FOREGROUND_SERVICE_MEDIA_PLAYBACK")) {
   console.error("Background audio patch failed");
+  process.exit(1);
+}
+if (!xml.includes("REQUEST_INSTALL_PACKAGES") || !xml.includes(".fileprovider")) {
+  console.error("Self-update patch failed (install permission or file provider missing)");
+  process.exit(1);
+}
+const paths = path.resolve("android/app/src/main/res/xml/file_paths.xml");
+if (!fs.existsSync(paths) || !fs.readFileSync(paths, "utf8").includes("cache-path")) {
+  console.error("Self-update patch failed (file_paths.xml has no cache-path)");
   process.exit(1);
 }
 console.log(`Mobile app patched: version 2.0.${run}`);
