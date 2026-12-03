@@ -82,7 +82,7 @@ const homepageSchema = {
   },
   primaryImageOfPage: {
     "@type": "ImageObject",
-    url: "https://metsxmfanzone.com/og-image.png?v=3",
+    url: "https://metsxmfanzone.com/og-image.png?v=4",
   },
   speakable: {
     "@type": "SpeakableSpecification",
