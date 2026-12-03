@@ -51,7 +51,7 @@ const MAIN_PAGES = [
 
 // URLs that redirect elsewhere, or are thin utility pages, must not be in the
 // sitemap (Google reports redirected sitemap URLs as "Page with redirect").
-const REDIRECTED = new Set(["/mets-schedule-2026", "/replay-games", "/mlb-network", "/espn-network", "/msg-network", "/android-app", "/tv-app", "/msg-plus", "/pix11-network"]);
+const REDIRECTED = new Set(["/mets-schedule-2026", "/replay-games", "/mlb-network", "/espn-network", "/msg-network", "/android-app", "/tv-app", "/msg-plus", "/pix11-network", "/feedback", "/home", "/help", "/rewards", "/plans", "/mets-lineup-card"]);
 const SKIP_PREFIXES = ["/help/"];
 const keepInSitemap = (path) => !REDIRECTED.has(path) && !SKIP_PREFIXES.some((x) => path.startsWith(x));
 
