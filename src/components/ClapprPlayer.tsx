@@ -24,7 +24,7 @@ interface ClapprPlayerProps {
 }
 
 /** Shown on a loop (muted) whenever a stream is not live. */
-export const OFFLINE_VIDEO_URL = "https://media.metsxmfanzone.com/offline/offline.mp4";
+export const OFFLINE_VIDEO_URL = "https://media.metsxmfanzone.com/offline/offline.mp4?v=20261203";
 const isFileVideo = (u: string) => /\.(mp4|webm)(\?|#|$)/i.test(u);
 
 const isMobile = (() => {
