@@ -1,0 +1,26 @@
+name: Keep app signing keys
+
+# GitHub deletes saved build files that aren't used for 7 days. The phone and TV apps are
+# signed with keys saved that way, and a new key would stop "Update" from installing over
+# the old app. This opens both keys twice a week so they never expire.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 7 * * 1,4"
+
+jobs:
+  touch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Phone app key
+        uses: actions/cache/restore@v4
+        with:
+          path: mobile-app/app-signing.jks
+          key: mobile-signing-key-v1
+      - name: TV app key
+        uses: actions/cache/restore@v4
+        with:
+          path: tv-app/tv-signing.jks
+          key: tv-signing-key-v1
+      - name: Check
+        run: ls -l mobile-app/app-signing.jks tv-app/tv-signing.jks 2>&1 || true

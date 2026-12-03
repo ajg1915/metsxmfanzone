@@ -50,14 +50,36 @@ jobs:
           python3 scripts/make_icons.py icons/app-icon.png
           npx cap sync android
 
+      # Same signing key on every build, so a new version installs right over the old one
+      # (that's what makes "Update" work). keep-signing-keys.yml keeps this key from expiring.
+      - name: Restore the signing key
+        uses: actions/cache@v4
+        with:
+          path: mobile-app/app-signing.jks
+          key: mobile-signing-key-v1
+
+      - name: Create the signing key (first time only)
+        run: |
+          if [ ! -s app-signing.jks ]; then
+            keytool -genkeypair -keystore app-signing.jks -alias app -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass mxfz-app-sign -keypass mxfz-app-sign -dname "CN=MetsXMFanZone, O=MetsXMFanZone, C=US"
+          fi
+
       - name: Build APK
         working-directory: mobile-app/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleRelease --no-daemon --stacktrace
 
-      - name: Name the APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk MetsXMFanZone.apk
+      - name: Sign and name the APK
+        run: |
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          "$BT/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          "$BT/apksigner" sign --ks app-signing.jks --ks-key-alias app --ks-pass pass:mxfz-app-sign --key-pass pass:mxfz-app-sign \
+            --out MetsXMFanZone.apk aligned.apk
+          "$BT/apksigner" verify --print-certs MetsXMFanZone.apk | head -3
+          rm -f aligned.apk
+          echo "APP_CODE=$((100 + ${{ github.run_number }}))" >> "$GITHUB_ENV"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -72,4 +94,4 @@ jobs:
           gh release create android-app MetsXMFanZone.apk \
             --target "$GITHUB_SHA" \
             --title "MetsXMFanZone Android app" \
-            --notes "Android phone and tablet app. Install from metsxmfanzone.com/android-app. Built from $GITHUB_SHA."
+            --notes "Android phone and tablet app. Install from metsxmfanzone.com/android-app. Built from $GITHUB_SHA. versionCode=$APP_CODE"
