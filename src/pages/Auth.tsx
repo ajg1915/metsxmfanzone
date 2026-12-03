@@ -391,14 +391,14 @@ const Auth = () => {
 
       {/* Stadium panel: full height on computers, a short header on phones */}
       <aside className="relative h-[200px] overflow-hidden sm:h-[240px] lg:sticky lg:top-0 lg:h-[100dvh]">
-        <img src={heroImage} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-[50%_50%]" />
+        <img src={heroImage} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-[50%_50%] lg:origin-top lg:-translate-y-[9%] lg:scale-[1.04]" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#050b18]/25 to-[#050b18] lg:bg-gradient-to-t lg:from-[#050b18] lg:via-[#050b18]/35 lg:to-transparent" />
         <div className="absolute inset-y-0 right-0 hidden w-40 bg-gradient-to-r from-transparent to-[#050b18] lg:block" />
                 <Link to="/" className="absolute left-4 top-[max(1rem,env(safe-area-inset-top))] z-10 inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-xs font-semibold text-white/90 backdrop-blur-md hover:bg-black/50 lg:left-8 lg:top-8">
           <ArrowLeft className="h-3.5 w-3.5" /> Home
         </Link>
-        <div className="absolute inset-x-0 bottom-0 hidden p-10 xl:p-14 lg:block">
-          <h1 className="max-w-lg font-display text-5xl uppercase leading-[0.95] tracking-wide xl:text-6xl">
+        <div className="absolute inset-x-0 bottom-0 hidden p-8 xl:p-10 lg:block">
+          <h1 className="max-w-lg font-display text-4xl uppercase leading-[0.95] tracking-wide xl:text-5xl">
             Your Mets home,<br /><span className="text-[#FF5910]">on every screen.</span>
           </h1>
           <p className="mt-4 max-w-md text-base leading-7 text-white/75">News, live shows, the community and streaming, all in one account.</p>
