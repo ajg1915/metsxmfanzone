@@ -19,7 +19,7 @@ const Contact = () => {
           "@type": "Organization",
           name: "MetsXMFanZone",
           url: "https://metsxmfanzone.com",
-          logo: "https://metsxmfanzone.com/og-image.png",
+          logo: "https://metsxmfanzone.com/og-image.png?v=3",
           contactPoint: {
             "@type": "ContactPoint",
             contactType: "customer support",
