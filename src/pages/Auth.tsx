@@ -51,9 +51,9 @@ const Auth = () => {
   const isSignup = mode === "signup";
   const isRecovery = mode === "reset";
   const { data: modeArtwork } = useBackgroundSettings(isSignup ? "auth_signup" : "auth_login");
-  const { data: sharedArtwork } = useBackgroundSettings("auth");
-  const authArtwork = modeArtwork ?? sharedArtwork;
-  // Admin-chosen artwork (Background settings) wins; otherwise the stadium photo.
+  // Dec 2026: the new Citi Field + badge photo is the background on sign-in and join.
+  // Only artwork picked in admin for "Sign in" or "Join" specifically replaces it.
+  const authArtwork = modeArtwork;
   const heroImage = authArtwork?.background_type === "image"
     ? authArtwork.background_value.trim().replace(/^url\((['"]?)(.*)\1\)$/, "$2")
     : heroStadium;
@@ -392,7 +392,7 @@ const Auth = () => {
 
       {/* Stadium panel: full height on computers, a short header on phones */}
       <aside className="relative h-[200px] overflow-hidden sm:h-[240px] lg:sticky lg:top-0 lg:h-[100dvh]">
-        <img src={heroImage} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-[50%_55%] lg:object-[58%_50%]" />
+        <img src={heroImage} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-[50%_50%]" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#050b18]/25 to-[#050b18] lg:bg-gradient-to-t lg:from-[#050b18] lg:via-[#050b18]/35 lg:to-transparent" />
         <div className="absolute inset-y-0 right-0 hidden w-40 bg-gradient-to-r from-transparent to-[#050b18] lg:block" />
                 <Link to="/" className="absolute left-4 top-[max(1rem,env(safe-area-inset-top))] z-10 inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-xs font-semibold text-white/90 backdrop-blur-md hover:bg-black/50 lg:left-8 lg:top-8">
