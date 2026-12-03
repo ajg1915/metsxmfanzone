@@ -374,7 +374,7 @@ function shareRow(post, slug) {
   <a href="https://www.facebook.com/sharer/sharer.php?u=${url}" target="_blank" rel="noopener noreferrer">Facebook</a>
   <a href="https://twitter.com/intent/tweet?url=${url}&amp;text=${title}" target="_blank" rel="noopener noreferrer">X</a>
   <a href="https://api.whatsapp.com/send?text=${title}%20${url}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-  <a href="mailto:?subject=${title}&amp;body=${url}">Email</a>
+  <!--email_off--><a href="mailto:?subject=${title}&amp;body=${url}">Email</a><!--/email_off-->
 </div>
 <script>(function(){try{var d=${data},sh=document.querySelector("[data-share]"),cp=document.querySelector("[data-copy]");
 if(sh&&navigator.share){sh.hidden=false;sh.addEventListener("click",function(){try{navigator.share({title:d.t,url:d.u}).catch(function(){});}catch(e){}});}
