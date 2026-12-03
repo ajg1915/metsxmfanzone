@@ -3,27 +3,12 @@ import { Link } from "react-router-dom";
 import { QRCodeSVG } from "qrcode.react";
 import { Check, Copy, Download, LockKeyhole, Smartphone, Tv } from "lucide-react";
 import { usePlanAccess } from "@/hooks/usePlanAccess";
-import { APP_FILES, getLatestApp, useAppUpdate, versionLabel, type AppKind, type LatestApp } from "@/lib/appUpdate";
+import { getLatestApp, versionLabel, type AppKind, type LatestApp } from "@/lib/appUpdate";
 
-// Latest app version, and (inside the installed app) whether this phone is up to date.
+// Latest app version and date (updates are downloaded here on the website, never pushed inside the app).
 function AppVersion({ kind }: { kind: AppKind }) {
-  const here = useAppUpdate();
   const [latest, setLatest] = useState<LatestApp | null>(null);
   useEffect(() => { let alive = true; getLatestApp(kind).then((l) => { if (alive) setLatest(l); }); return () => { alive = false; }; }, [kind]);
-  const inThisApp = here.kind === kind && here.checked;
-  if (inThisApp && here.updateAvailable && here.latest) {
-    return kind === "phone" ? (
-      <a href={APP_FILES.phone.download} className="flex items-center justify-between gap-3 rounded-lg border border-[#ff5910] bg-[#ff5910]/10 px-4 py-3 text-sm">
-        <span><b className="text-foreground">Update available</b><br /><span className="text-muted-foreground">You have {versionLabel(kind, here.installed)} · new {versionLabel(kind, here.latest.code)}</span></span>
-        <span className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-[#ff5910] px-4 font-bold text-white"><Download className="h-4 w-4" /> Update</span>
-      </a>
-    ) : (
-      <p className="rounded-lg border border-[#ff5910] bg-[#ff5910]/10 px-4 py-3 text-sm"><b>Update available</b> ({versionLabel(kind, here.latest.code)}): open Downloader and enter {TV_CODE}.</p>
-    );
-  }
-  if (inThisApp && here.installed) {
-    return <p className="flex items-center gap-1.5 text-xs text-emerald-300"><Check className="h-3.5 w-3.5" /> You have the latest version ({versionLabel(kind, here.installed)})</p>;
-  }
   if (!latest) return null;
   const when = latest.publishedAt ? new Date(latest.publishedAt).toLocaleDateString(undefined, { month: "short", day: "numeric" }) : "";
   return <p className="text-xs text-muted-foreground">Latest version {versionLabel(kind, latest.code)}{when ? ` · updated ${when}` : ""}</p>;

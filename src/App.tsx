@@ -19,7 +19,6 @@ import SocialMediaBar from "@/components/SocialMediaBar";
 import MobileGuide from "@/components/MobileGuide";
 import LiveEventPopup from "@/components/LiveEventPopup";
 import { TVModeWrapper } from "@/components/TVModeWrapper";
-import { AppUpdateBanner } from "@/components/AppUpdateBanner";
 import { SweepstakesWheel } from "@/components/SweepstakesWheel";
 
 
@@ -331,7 +330,6 @@ const AppContent = () => {
         {/* Removed: ExitIntentPopup, most toasts. Only Live/Offline kept */}
         <StreamExitDialog />
         <LiveEventBanner />
-        <AppUpdateBanner />
         <HolidayDecor />
         <ListenMiniPlayer />
         <SocialMediaBar />
