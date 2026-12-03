@@ -5,10 +5,15 @@
   "server": {
     "url": "https://metsxmfanzone.com/tv?tv=true",
     "cleartext": false,
-    "allowNavigation": ["metsxmfanzone.com", "*.metsxmfanzone.com"]
+    "allowNavigation": [
+      "metsxmfanzone.com",
+      "*.metsxmfanzone.com"
+    ]
   },
   "android": {
     "appendUserAgent": "MetsXMFanZoneTV",
-    "allowMixedContent": false
-  }
+    "allowMixedContent": false,
+    "backgroundColor": "#07111d"
+  },
+  "backgroundColor": "#07111d"
 }

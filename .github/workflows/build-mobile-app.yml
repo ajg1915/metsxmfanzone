@@ -48,6 +48,7 @@ jobs:
           node scripts/patch-android.mjs
           pip install --quiet pillow
           python3 scripts/make_icons.py icons/app-icon.png
+          python3 scripts/make_splash.py ../src/assets/metsxmfanzone-logo-auth.png
           npx cap sync android
 
       # Same signing key on every build, so a new version installs right over the old one

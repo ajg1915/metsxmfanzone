@@ -16,6 +16,9 @@
     <meta name="application-name" content="MetsXMFanZone" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="theme-color" content="#1a1a1a" />
+    <!-- No white flash while the site loads. Inside the apps: show only the badge until the app is ready (no text page flash). -->
+    <style>html,body{background:#07111d}html.in-app.booting .seo-shell{display:none}html.in-app.booting body{background:#07111d url(/metsxmfanzone-logo.png) center/150px no-repeat}</style>
+    <script>(function(){var u=navigator.userAgent;if(u.indexOf("MetsXMFanZoneApp")>-1||u.indexOf("MetsXMFanZoneTV")>-1){document.documentElement.className+=" in-app booting";}})();</script>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
 
     <!-- Google Search Console verification -->

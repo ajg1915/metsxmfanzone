@@ -5,10 +5,16 @@
   "server": {
     "url": "https://metsxmfanzone.com/",
     "cleartext": false,
-    "allowNavigation": ["metsxmfanzone.com", "*.metsxmfanzone.com", "www.metsxmfanzone.com"]
+    "allowNavigation": [
+      "metsxmfanzone.com",
+      "*.metsxmfanzone.com",
+      "www.metsxmfanzone.com"
+    ]
   },
   "android": {
     "appendUserAgent": "MetsXMFanZoneApp",
-    "allowMixedContent": false
-  }
+    "allowMixedContent": false,
+    "backgroundColor": "#07111d"
+  },
+  "backgroundColor": "#07111d"
 }
