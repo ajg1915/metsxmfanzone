@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import OnboardingWalkthrough from "@/components/OnboardingWalkthrough";
 import NotificationPreferencesCard from "@/components/NotificationPreferencesCard";
 import MemberApps from "@/components/MemberApps";
+import ServiceFeedbackCard from "@/components/ServiceFeedbackCard";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -202,6 +203,8 @@ const Dashboard = () => {
               <Settings className="h-4 w-4" /> <span className="hidden sm:inline">Edit profile</span>
             </Button>
           </header>
+
+          <ServiceFeedbackCard />
 
           <section className="grid gap-4 lg:grid-cols-[1.6fr_1fr] p-0">
             <div className="rounded-lg border border-border/50 bg-card/90 p-4 sm:p-6">

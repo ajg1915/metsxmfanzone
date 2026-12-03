@@ -12,6 +12,7 @@ import SportsNetworksStrip from "@/components/tv/SportsNetworksStrip";
 import Footer from "@/components/Footer";
 import MemberGearSection from "@/components/MemberGearSection";
 import MemberVideoSections from "@/components/podcast/MemberVideoSections";
+import ServiceFeedbackCard from "@/components/ServiceFeedbackCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import LazySection from "@/components/LazySection";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
@@ -196,6 +197,13 @@ const Index = () => {
         <div className="hidden sm:block sm:h-[72px]" aria-hidden="true" />
         <div data-guide="home-hero"><Hero /></div>
         <HolidayRibbon />
+
+        {/* "How is the service?" for members after 3 days (hides itself otherwise) */}
+        {member && (
+          <div className="container mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
+            <ServiceFeedbackCard />
+          </div>
+        )}
 
         {/* Sports networks: shown in TV mode only (see .sports-networks in index.css) */}
         {member && <div data-guide="sports-networks"><SportsNetworksStrip /></div>}

@@ -50,6 +50,7 @@ const DailyActions = lazyWithRetry(() => import("./pages/admin/DailyActions"), "
 const AdminDashboard = lazyWithRetry(() => import("./pages/admin/Dashboard"), "page-admin-dashboard");
 const LineupCardDesigner = lazyWithRetry(() => import("./pages/admin/LineupCardDesigner"), "page-admin-lineup-card");
 const ShirtClaims = lazyWithRetry(() => import("./pages/admin/ShirtClaims"), "page-admin-shirt-claims");
+const MemberFeedback = lazyWithRetry(() => import("./pages/admin/MemberFeedback"), "page-admin-member-feedback");
 const ClaimShirt = lazyWithRetry(() => import("./pages/ClaimShirt"), "page-claim-shirt");
 const PostsManagement = lazyWithRetry(() => import("./pages/admin/PostsManagement"), "page-admin-posts-management");
 const UserRoles = lazyWithRetry(() => import("./pages/admin/UserRoles"), "page-admin-user-roles");
@@ -437,6 +438,7 @@ const AppContent = () => {
               <Route path="chat" element={<Navigate to="/admin" replace />} />
               <Route path="lineup-card" element={<LineupCardDesigner />} />
               <Route path="shirt-claims" element={<ShirtClaims />} />
+              <Route path="feedback" element={<MemberFeedback />} />
               <Route path="posts" element={<PostsManagement />} />
               <Route path="business-ads" element={<BusinessAdsManagement />} />
               <Route path="roles" element={<UserRoles />} />

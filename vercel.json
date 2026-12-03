@@ -141,6 +141,10 @@
   ],
   "rewrites": [
     {
+      "source": "/service-feedback/:path*",
+      "destination": "https://member-feedback.metsxmfan.workers.dev/:path*"
+    },
+    {
       "source": "/blog",
       "destination": "/"
     },

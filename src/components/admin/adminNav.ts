@@ -3,7 +3,7 @@ import {
   Users, Mail, Palette,
   Megaphone, BookOpen, Trophy, Send, Wallpaper,
   Activity, PenLine, Settings, Layers, Sparkles, Monitor,
-  ClipboardList, Star, BarChart3, Share2, FolderOpen, Gift, Bot, Search,
+  ClipboardList, Star, BarChart3, Share2, FolderOpen, Gift, Bot, Search, MessageSquareHeart,
   LayoutTemplate, Calendar, CreditCard, Tv, ClipboardCheck, ShoppingBag, Package, Truck,
 } from "lucide-react";
 
@@ -203,6 +203,7 @@ export const ADMIN_HUBS: AdminHub[] = [
           { title: "Email Templates", url: "/admin/email-templates", icon: Palette },
         ],
       },
+      { title: "Member Feedback", items: [{ title: "Member Feedback", url: "/admin/feedback", icon: MessageSquareHeart }] },
       { title: "Business Ads", items: [{ title: "Business Ads", url: "/admin/business-ads", icon: Megaphone }] },
       { title: "Social Media", items: [{ title: "Social Media", url: "/admin/social-media", icon: Share2 }] },
       { title: "SEO Settings", items: [{ title: "SEO Settings", url: "/admin/seo", icon: Search }] },
