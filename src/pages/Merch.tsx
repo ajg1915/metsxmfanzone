@@ -14,7 +14,7 @@ const Merch = () => (
     />
     <Navigation />
     <main className="mx-auto max-w-6xl px-3 pb-28 pt-20 sm:px-4 md:pt-28">
-      <StoreHero title="MetsXMFanZone Merch" subtitle="Tees, hoodies, jackets and caps with the MetsXMFanZone logo. Pick your color and size, and we ship it to you."
+      <StoreHero title="MetsXMFanZone Merch" subtitle="Tees, hoodies, jerseys and caps with the MetsXMFanZone logo. Pick your color and size, and we ship it to you."
         perks={[{ icon: "truck", text: "Ships in the U.S." }, { icon: "shield", text: "Secure PayPal checkout" }, { icon: "gift", text: "Great holiday gift" }]} />
       <div className="mt-6 sm:mt-8"><ShopCatalog shop="merch" /></div>
       <PodcastShop all />

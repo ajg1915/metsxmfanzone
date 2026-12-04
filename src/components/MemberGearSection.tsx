@@ -27,7 +27,7 @@ export default function MemberGearSection({ className = "" }: { className?: stri
             </div>
             <div className="p-2.5">
               <p className="line-clamp-1 text-[13px] font-semibold text-foreground">{m.title.replace("MetsXMFanZone ", "")}</p>
-              <p className="text-sm font-extrabold text-primary">{merchFrom(m) === 15 || m.sku === "hoodie" || m.sku === "jacket" ? merchMoney(merchFrom(m)) : `From ${merchMoney(merchFrom(m))}`}</p>
+              <p className="text-sm font-extrabold text-primary">{merchFrom(m) === 15 || m.sku === "hoodie" || m.sku === "jersey" ? merchMoney(merchFrom(m)) : `From ${merchMoney(merchFrom(m))}`}</p>
             </div>
           </Link>
         ))}

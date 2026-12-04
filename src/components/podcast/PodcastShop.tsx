@@ -1,19 +1,19 @@
 import { useState } from "react";
 import { Loader2, ShoppingBag } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
-import { COLORS, MERCH, merchFrom, merchImage, merchMoney, merchPrice, type MerchItem } from "@/lib/merchCatalog";
+import { startPayPal } from "@/lib/shopApi";
+import { COLORS, MERCH, merchFrom, merchImage, merchMoney, merchPrice, merchSlug, type MerchItem } from "@/lib/merchCatalog";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { StoreCard, storeGrid, storeSheet } from "@/components/shop/StoreChrome";
 import { Label } from "@/components/ui/label";
 
-// MetsXMFanZone gear, paid with PayPal. Price depends on size and is re-checked on the server.
+// MetsXMFanZone gear, paid with PayPal through the Cloudflare shop (mets-shop worker). The server prices the order.
 
 const field =
   "h-11 min-w-0 border-white/15 bg-white/5 text-[15px] text-white placeholder:text-white/40 focus-visible:ring-primary";
 
 export default function PodcastShop({ all = false }: { all?: boolean }) {
-  const items = (all ? MERCH : MERCH.filter((m) => ["tshirt", "hoodie", "jacket", "cap"].includes(m.sku))).filter((m) => !m.hidden);
+  const items = (all ? MERCH : MERCH.filter((m) => ["tshirt", "hoodie", "jersey", "cap"].includes(m.sku))).filter((m) => !m.hidden);
   const [sizes, setSizes] = useState<Record<string, string>>({});
   const [colors, setColors] = useState<Record<string, string>>({});
   const [designs, setDesigns] = useState<Record<string, string>>({});
@@ -35,28 +35,22 @@ export default function PodcastShop({ all = false }: { all?: boolean }) {
     setBusy(true);
     setError("");
     try {
-      const { data, error: err } = await supabase.functions.invoke("create-shop-order", {
-        body: {
-          sku: buying.sku,
-          size,
-          color: colorOf(buying),
-          design: designOf(buying),
-          quantity: 1,
-          customerName: form.name.trim(),
-          customerEmail: form.email.trim(),
-          shippingAddress: {
-            line1: form.line1.trim(),
-            line2: form.line2.trim(),
-            city: form.city.trim(),
-            state: form.state.trim().toUpperCase(),
-            zip: form.zip.trim(),
-            country: "US",
-          },
-          returnOrigin: window.location.origin,
+      const r = await startPayPal({
+        customer: {
+          name: form.name.trim(),
+          email: form.email.trim(),
+          address1: form.line1.trim(),
+          address2: form.line2.trim(),
+          city: form.city.trim(),
+          state: form.state.trim().toUpperCase(),
+          zip: form.zip.trim(),
         },
+        items: [{ slug: merchSlug(buying.sku, colorOf(buying), designOf(buying), size), size, qty: 1 }],
+        gift_wrap: false,
+        gift_note: "",
       });
-      if (err || !data?.approvalUrl) throw new Error(data?.error || err?.message || "Couldn't start checkout");
-      window.location.href = data.approvalUrl;
+      if (!r?.approve_url) throw new Error("Couldn't start checkout");
+      window.location.href = r.approve_url;
     } catch (ex) {
       setError(ex instanceof Error ? ex.message : "Something went wrong. Please try again.");
       setBusy(false);
@@ -147,7 +141,7 @@ export default function PodcastShop({ all = false }: { all?: boolean }) {
               <DialogHeader>
                 <DialogTitle className="text-xl">Where should we ship it?</DialogTitle>
                 <DialogDescription className="text-white/60">
-                  {buying.title}{buying.designs && designOf(buying) === "podcast" ? " (Podcast Shop design)" : ""} · {COLORS.find((c) => c.id === colorOf(buying))?.label} · Size {size} · {merchMoney(merchPrice(buying.sku, size))}. You'll pay on PayPal next.
+                  {buying.title}{buying.designs && designOf(buying) === "podcast" ? " (Podcast design)" : ""} · {COLORS.find((c) => c.id === colorOf(buying))?.label} · Size {size} · {merchMoney(merchPrice(buying.sku, size))} + $5.99 shipping. You'll pay on PayPal next.
                 </DialogDescription>
               </DialogHeader>
               <form onSubmit={submit} className="space-y-3">

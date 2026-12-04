@@ -1,8 +1,9 @@
 // MetsXMFanZone's own gear. Prices are charged by size.
-// IMPORTANT: the same price/option table lives in supabase/functions/create-shop-order/index.ts
-// (the server recomputes the price, so the page can never set its own price).
+// Checkout runs on the Cloudflare shop (mets-shop worker + D1). Every option below is a product row
+// in D1 named by merchSlug(); the server prices the order from that row, so the page can't set a price.
+// Change a price here AND in D1 (products where slug LIKE 'mxf-gear-%').
 
-export type MerchSku = "tshirt" | "longsleeve" | "hoodie" | "jacket" | "cap";
+export type MerchSku = "tshirt" | "longsleeve" | "hoodie" | "jacket" | "cap" | "jersey";
 
 export const COLORS = [
   { id: "royal", label: "Royal Blue", hex: "#1c4fc8" },
@@ -24,18 +25,19 @@ export type MerchItem = {
 const ADULT = ["S", "M", "L", "XL", "2XL", "3XL"];
 const DESIGNS = [
   { id: "logo" as const, label: "Logo" },
-  { id: "podcast" as const, label: "Podcast Shop" },
+  { id: "podcast" as const, label: "Podcast" },
 ];
 
 export const MERCH: MerchItem[] = [
   { sku: "tshirt", title: "MetsXMFanZone T-Shirt", blurb: "Soft tee with the MetsXMFanZone logo.", sizes: ADULT },
   { sku: "hoodie", title: "MetsXMFanZone Hoodie", blurb: "Pullover hoodie, one price in every size.", sizes: ADULT, designs: DESIGNS },
-  { sku: "jacket", title: "MetsXMFanZone Jacket", blurb: "Button-up varsity jacket, one price in every size.", sizes: ADULT },
+  { sku: "jersey", title: "MetsXMFanZone Jersey", blurb: "Button-up baseball jersey with the MetsXMFanZone badge.", sizes: ADULT },
   { sku: "cap", title: "MetsXMFanZone Cap", blurb: "Snapback cap with the logo.", sizes: ["One size"], designs: DESIGNS },
   { sku: "longsleeve", title: "MetsXMFanZone Long Sleeve", blurb: "Long sleeve tee.", sizes: ADULT, hidden: true },
 ];
 
 export function merchImage(sku: MerchSku, color: string, design: string = "logo") {
+  if (sku === "jersey") return `https://media.metsxmfanzone.com/merch/jersey-${color}.jpg`;
   const base = sku === "longsleeve" ? "tshirt" : sku;
   return `/merch/${base}${design === "podcast" ? "-podcast" : ""}-${color}.jpg`;
 }
@@ -48,9 +50,18 @@ export function merchPrice(sku: MerchSku, size: string): number {
     case "hoodie":
     case "jacket":
       return 40;
+    case "jersey":
+      return 45;
     case "cap":
       return 15;
   }
+}
+
+/** The D1 product that checkout charges for this choice. */
+export function merchSlug(sku: MerchSku, color: string, design: string, size: string) {
+  const d = sku === "hoodie" || sku === "cap" ? design : "logo";
+  const big = sku === "tshirt" && ["2XL", "3XL"].includes(size) ? "-big" : "";
+  return `mxf-gear-${sku}-${d}-${color}${big}`;
 }
 
 export const merchFrom = (item: MerchItem) => Math.min(...item.sizes.map((s) => merchPrice(item.sku, s)));

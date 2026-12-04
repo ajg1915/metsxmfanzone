@@ -187,7 +187,8 @@ export function ShopCatalog({ shop = "mets" }: { shop?: "mets" | "merch" }) {
   const [cart, setCartState] = useState<CartLine[]>(() => loadCart());
   const [cartOpen, setCartOpen] = useState(false);
   const setCart = (c: CartLine[]) => { setCartState(c); saveCart(c); };
-  const products = useMemo(() => (data ?? []).filter((p) => (p.category === "merch") === (shop === "merch")), [data, shop]);
+  // mxf-gear-* rows are the gear options sold through the gear picker (PodcastShop), not separate cards.
+  const products = useMemo(() => (data ?? []).filter((p) => (p.category === "merch") === (shop === "merch") && !p.slug.startsWith("mxf-gear-")), [data, shop]);
   const count = cart.reduce((t, l) => t + l.qty, 0);
   const add = (line: CartLine) => {
     const i = cart.findIndex((l) => l.slug === line.slug && l.size === line.size);
