@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { playerPhoto, useMetsPhotos } from "@/lib/playerPhotos";
 import { Link } from "react-router-dom";
 import { Award, Flame, Newspaper, Search, Snowflake, Users, FileText, ExternalLink } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -13,8 +14,6 @@ const MLB = "https://statsapi.mlb.com/api/v1";
 const METS_ID = 121;
 const SEASON = new Date().getFullYear();
 
-const headshot = (id: number | string, w = 180) =>
-  `https://img.mlbstatic.com/mlb-photos/image/upload/d_people:generic:headshot:67:current.png/w_${w},q_auto:best/v1/people/${id}/headshot/67/current`;
 
 type Group = "Pitchers" | "Catchers" | "Infield" | "Outfield" | "DH";
 const GROUPS: Group[] = ["Pitchers", "Catchers", "Infield", "Outfield", "DH"];
@@ -105,6 +104,7 @@ function statLine(p: RosterPlayer) {
 
 // ---- Player Watch: the site's hot / cold calls, newest first ----
 function PlayerWatch({ onOpen, byName }: { onOpen: (id: number) => void; byName: Map<string, number> }) {
+  const photos = useMetsPhotos();
   const { data } = useQuery({
     queryKey: ["roster-player-watch"],
     staleTime: 5 * 60 * 1000,
@@ -139,7 +139,7 @@ function PlayerWatch({ onOpen, byName }: { onOpen: (id: number) => void; byName:
               className="flex w-[82%] shrink-0 snap-start gap-3 rounded-xl border border-border bg-card p-3 text-left transition hover:border-primary/60 disabled:cursor-default sm:w-auto"
             >
               <img
-                src={r.player_image_url || (id ? headshot(id, 120) : "")}
+                src={r.player_image_url || playerPhoto(photos, r.player_name, id, 120)}
                 alt=""
                 loading="lazy"
                 className="h-14 w-14 shrink-0 rounded-full bg-muted object-cover sm:h-16 sm:w-16"
@@ -243,6 +243,7 @@ function pitchingItems(s?: Record<string, any>): [string, any][] {
 }
 
 function PlayerDialog({ player, onClose }: { player: RosterPlayer | null; onClose: () => void }) {
+  const photos = useMetsPhotos();
   const id = player?.id;
   const { data: awards, isLoading: awardsLoading } = useQuery({
     queryKey: ["player-awards", id],
@@ -299,7 +300,7 @@ function PlayerDialog({ player, onClose }: { player: RosterPlayer | null; onClos
       <DialogContent className="max-h-[88vh] w-[calc(100vw-1.5rem)] max-w-2xl overflow-y-auto rounded-xl p-4 sm:p-6">
         <DialogHeader>
           <div className="flex items-center gap-3 sm:gap-4">
-            <img src={headshot(player.id, 240)} alt="" className="h-16 w-16 shrink-0 rounded-full bg-muted object-cover sm:h-24 sm:w-24" />
+            <img src={playerPhoto(photos, player.name, player.id, 240)} alt="" className="h-16 w-16 shrink-0 rounded-full bg-muted object-cover sm:h-24 sm:w-24" />
             <div className="min-w-0 text-left">
               <DialogTitle className="text-xl leading-tight sm:text-2xl">{player.name}</DialogTitle>
               <DialogDescription>
@@ -414,6 +415,7 @@ function PlayerDialog({ player, onClose }: { player: RosterPlayer | null; onClos
 
 // ---- The section ----
 const MetsRoster = () => {
+  const photos = useMetsPhotos();
   const [type, setType] = useState<"40Man" | "active">("40Man");
   const [group, setGroup] = useState<Group | "All">("All");
   const [query, setQuery] = useState("");
@@ -501,7 +503,7 @@ const MetsRoster = () => {
               onClick={() => setOpenId(p.id)}
               className="group flex items-center gap-3 rounded-xl border border-border bg-card p-2.5 text-left transition hover:border-primary/60 hover:shadow-md sm:flex-col sm:p-3 sm:text-center"
             >
-              <img src={headshot(p.id)} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-full bg-muted object-cover sm:h-24 sm:w-24" />
+              <img src={playerPhoto(photos, p.name, p.id, 180)} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-full bg-muted object-cover sm:h-24 sm:w-24" />
               <span className="min-w-0 flex-1 sm:mt-2 sm:w-full sm:flex-none">
                 <span className="block truncate font-semibold">{p.name}</span>
                 <span className="block text-xs text-muted-foreground">

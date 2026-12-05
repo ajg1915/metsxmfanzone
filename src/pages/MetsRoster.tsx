@@ -11,6 +11,7 @@ import { Search, RefreshCw, User, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import rosterLogo from "@/assets/metsxmfanzone-logo-roster.png";
+import { playerPhoto, useMetsPhotos } from "@/lib/playerPhotos";
 
 interface Player {
   id: number;
@@ -49,6 +50,7 @@ interface RosterData {
 const METS_TEAM_ID = 121; // MLB team ID for New York Mets
 
 const MetsRoster = () => {
+  const photos = useMetsPhotos();
   const navigate = useNavigate();
   const [rosterData, setRosterData] = useState<RosterData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -313,7 +315,7 @@ const MetsRoster = () => {
                             {/* Player Headshot */}
                             <div className="relative w-20 h-20 rounded-full overflow-hidden bg-gradient-to-br from-primary/20 to-primary/5 border-2 border-primary/20 flex-shrink-0">
                               <img
-                                src={`https://img.mlbstatic.com/mlb-photos/image/upload/d_people:generic:headshot:67:current.png/w_213,q_auto:best/v1/people/${player.id}/headshot/67/current`}
+                                src={playerPhoto(photos, player.fullName, player.id, 213)}
                                 alt={player.fullName}
                                 className="w-full h-full object-cover"
                                 onError={(e) => {

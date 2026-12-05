@@ -10,6 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowLeft, User, Calendar, MapPin, Ruler, Scale } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { playerPhoto, useMetsPhotos } from "@/lib/playerPhotos";
 
 interface PlayerInfo {
   id: number;
@@ -87,6 +88,7 @@ interface SeasonStats {
 }
 
 const PlayerStats = () => {
+  const photos = useMetsPhotos();
   const { playerId } = useParams<{ playerId: string }>();
   const navigate = useNavigate();
   const [playerInfo, setPlayerInfo] = useState<PlayerInfo | null>(null);
@@ -227,7 +229,7 @@ const PlayerStats = () => {
                     {/* Player Photo */}
                     <div className="relative w-32 h-32 rounded-full overflow-hidden bg-gradient-to-br from-primary/30 to-primary/10 border-4 border-primary/30 flex-shrink-0">
                       <img
-                        src={`https://img.mlbstatic.com/mlb-photos/image/upload/d_people:generic:headshot:67:current.png/w_426,q_auto:best/v1/people/${playerInfo.id}/headshot/67/current`}
+                        src={playerPhoto(photos, playerInfo.fullName, playerInfo.id, 426)}
                         alt={playerInfo.fullName}
                         className="w-full h-full object-cover"
                         onError={(e) => {
