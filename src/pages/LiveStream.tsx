@@ -154,7 +154,7 @@ const LiveStream = () => {
           canonical={`https://metsxmfanzone.com/live/${stream.id}`}
           keywords="live stream, mets, baseball, watch live"
           ogType="video.other"
-          ogImage={stream.thumbnail_url || "/share/metsxmfanzone.jpg"}
+          ogImage={stream.thumbnail_url || "/share/metsxmfanzone.jpg?v=5"}
           ogImageAlt={`${stream.title} live on MetsXMFanZone`}
         />
         <Navigation />

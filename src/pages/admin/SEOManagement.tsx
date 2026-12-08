@@ -836,7 +836,7 @@ export default function SEOManagement() {
             <div className="space-y-1.5">
               <Label className="text-xs">OG Image URL</Label>
               <Input
-                placeholder="https://www.metsxmfanzone.com/og-image.png?v=4"
+                placeholder="https://www.metsxmfanzone.com/og-image.png?v=5"
                 value={currentSetting?.og_image || ""}
                 onChange={(e) => setCurrentSetting({ ...currentSetting, og_image: e.target.value })}
                 className="h-8 text-xs"

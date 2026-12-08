@@ -29,7 +29,7 @@ interface SEOHeadProps {
 }
 
 const BASE_URL = "https://metsxmfanzone.com";
-const DEFAULT_IMAGE = `${BASE_URL}/og-image.png?v=4`;
+const DEFAULT_IMAGE = `${BASE_URL}/og-image.png?v=5`;
 const SITE_NAME = "MetsXMFanZone";
 const TWITTER_HANDLE = "@metsxmfanzone";
 

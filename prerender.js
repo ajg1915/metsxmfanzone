@@ -13,8 +13,8 @@ const SITE_URL = process.env.PUBLIC_SITE_URL || 'https://metsxmfanzone.com';
 const SUPABASE_URL = 'https://rdmrxeplasttewtlfetc.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJkbXJ4ZXBsYXN0dGV3dGxmZXRjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE3NTIyNjAsImV4cCI6MjA3NzMyODI2MH0.P5msjdR8tgbx-rL2ifeSjqW1jvFzKtPNT4oapJIAkJA';
-const FALLBACK_IMAGE = `${SITE_URL}/og-image.png?v=4`;
-const SOCIAL_IMAGE = `${SITE_URL}/og-image.png?v=4`;
+const FALLBACK_IMAGE = `${SITE_URL}/og-image.png?v=5`;
+const SOCIAL_IMAGE = `${SITE_URL}/og-image.png?v=5`;
 
 function escapeHtml(input) {
   return String(input ?? '').replace(/[&<>"']/g, (match) => (
@@ -373,8 +373,8 @@ async function prerenderGameRecaps(template) {
     const description = String(recap.summary || stripHtml(recap.body || '') || recap.title).slice(0, 160);
     const head = buildHead({
       title: `${recap.title} | Mets Game Recap`, description, canonical,
-      image: resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg'), type: 'article',
-      extraJsonLd: { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: recap.title, description, image: [resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg')], datePublished: recap.published_at, mainEntityOfPage: canonical },
+      image: resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg?v=5'), type: 'article',
+      extraJsonLd: { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: recap.title, description, image: [resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg?v=5')], datePublished: recap.published_at, mainEntityOfPage: canonical },
     });
     writeHtmlForRoute(template, `/mets-game-recaps/${slug}`, head);
   }
@@ -391,7 +391,7 @@ async function prerenderLiveStreams(template) {
     const description = String(stream.description || `Watch ${stream.title} live on MetsXMFanZone`).slice(0, 160);
     writeHtmlForRoute(template, `/live/${stream.id}`, buildHead({
       title, description, canonical,
-      image: resolveImage(stream.thumbnail_url || '/share/metsxmfanzone.jpg'), type: 'video.other',
+      image: resolveImage(stream.thumbnail_url || '/share/metsxmfanzone.jpg?v=5'), type: 'video.other',
     }));
   }
   return streams.length;
@@ -612,12 +612,12 @@ async function postprocessAll() {
         routePath: `/mets-game-recaps/${slug}`,
         body: buildArticleBody({
           title: recap.title, description, contentHtml: recap.body || '', publishedTime: recap.published_at,
-          image: resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg'), canonical,
+          image: resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg?v=5'), canonical,
         }),
         head: buildHead({
           title: `${recap.title} | Mets Game Recap`, description, canonical,
-          image: resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg'), type: 'article',
-          extraJsonLd: { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: recap.title, description, image: [resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg')], datePublished: recap.published_at, mainEntityOfPage: canonical },
+          image: resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg?v=5'), type: 'article',
+          extraJsonLd: { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: recap.title, description, image: [resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg?v=5')], datePublished: recap.published_at, mainEntityOfPage: canonical },
         }),
       });
     }
@@ -636,7 +636,7 @@ async function postprocessAll() {
         routePath: `/live/${stream.id}`,
         head: buildHead({
           title, description, canonical,
-          image: resolveImage(stream.thumbnail_url || '/share/metsxmfanzone.jpg'), type: 'video.other',
+          image: resolveImage(stream.thumbnail_url || '/share/metsxmfanzone.jpg?v=5'), type: 'video.other',
         }),
       });
     }
