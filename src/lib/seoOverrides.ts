@@ -16,9 +16,10 @@ export interface SeoOverride {
   og_image: string | null;
   canonical_url: string | null;
   robots: string | null;
+  updated_at?: string | null;
 }
 
-const CACHE_KEY = "seo-overrides-v1";
+const CACHE_KEY = "seo-overrides-v2";
 const CACHE_MS = 5 * 60 * 1000;
 
 export const normalizeSeoPath = (p: string) => {
@@ -55,7 +56,7 @@ function load() {
 
   supabase
     .from("seo_settings")
-    .select("page_path, title, description, keywords, og_title, og_description, og_image, canonical_url, robots")
+    .select("page_path, title, description, keywords, og_title, og_description, og_image, canonical_url, robots, updated_at")
     .then(({ data, error }) => {
       if (error || !data) { loaded = true; listeners.forEach((l) => l()); return; }
       setRows(data as SeoOverride[]);
@@ -87,3 +88,12 @@ export function clearSeoOverrideCache() {
   started = false;
   load();
 }
+
+/**
+ * Pages in src/data/share-pages.json carry SEO that was checked against what each page shows
+ * (Dec 8, 2026). Admin rows saved before that are older copies and no longer win on those pages;
+ * anything saved in Admin → SEO Settings after it still does.
+ */
+export const SHARE_PAGES_CHECKED_AT = Date.parse("2026-12-08T15:00:00Z");
+export const isFreshOverride = (o?: SeoOverride) =>
+  !!o && !!o.updated_at && Date.parse(o.updated_at) > SHARE_PAGES_CHECKED_AT;

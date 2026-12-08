@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import sharePages from "@/data/share-pages.json";
-import { useSeoOverride } from "@/lib/seoOverrides";
+import { isFreshOverride, normalizeSeoPath, useSeoOverride } from "@/lib/seoOverrides";
 
 interface SEOHeadProps {
   title: string;
@@ -34,22 +34,38 @@ const SITE_NAME = "MetsXMFanZone";
 const TWITTER_HANDLE = "@metsxmfanzone";
 
 export default function SEOHead(props: SEOHeadProps) {
-  // Settings saved in Admin → SEO Settings win over the values hard-coded in each page.
+  // One source per page: pages listed in share-pages.json always use the title, description,
+  // card and address from that list (the same ones link previews and search engines get).
+  // Admin → SEO Settings still wins: on listed pages only for rows saved after the Dec 8 check.
   const path = typeof window !== "undefined" ? window.location.pathname : "/";
+  const key = normalizeSeoPath(path);
+  const page = sharePages.find((p) => normalizeSeoPath(p.path) === key);
   const o = useSeoOverride(path);
-  if (!o) return <SEOHeadInner {...props} />;
+  const base: SEOHeadProps = page
+    ? {
+        ...props,
+        title: page.title,
+        description: page.description,
+        canonical: `${BASE_URL}${page.path === "/" ? "/" : page.path}`,
+        ogImage: page.image,
+        ogImageAlt: props.ogImageAlt || `${page.label} — ${SITE_NAME}`,
+        ogTitle: undefined,
+        ogDescription: undefined,
+      }
+    : props;
+  if (!o || (page && !isFreshOverride(o))) return <SEOHeadInner {...base} />;
   const robots = (o.robots || "").toLowerCase();
   return (
     <SEOHeadInner
-      {...props}
-      title={o.title || props.title}
-      description={o.description || props.description}
-      keywords={o.keywords || props.keywords}
-      canonical={o.canonical_url || props.canonical}
-      ogImage={o.og_image || props.ogImage}
+      {...base}
+      title={o.title || base.title}
+      description={o.description || base.description}
+      keywords={o.keywords || base.keywords}
+      canonical={o.canonical_url || base.canonical}
+      ogImage={o.og_image || base.ogImage}
       ogTitle={o.og_title || undefined}
       ogDescription={o.og_description || undefined}
-      noindex={robots ? robots.includes("noindex") : props.noindex}
+      noindex={robots ? robots.includes("noindex") : base.noindex}
     />
   );
 }

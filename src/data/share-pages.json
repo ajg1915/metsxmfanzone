@@ -17,7 +17,7 @@
     "path": "/community",
     "label": "Community",
     "title": "Mets Fan Community | MetsXMFanZone",
-    "description": "Connect with New York Mets fans, share your takes, photos, and game-day reactions.",
+    "description": "The MetsXMFanZone members' community: share your takes, photos and game-day reactions with other Mets fans.",
     "image": "/share/community.jpg?v=6"
   },
   {
@@ -86,8 +86,8 @@
   {
     "path": "/podcast",
     "label": "Podcast",
-    "title": "Mets Podcast | MetsXMFanZone",
-    "description": "Listen to MetsXMFanZone for game recaps, interviews, and unfiltered New York Mets fan takes.",
+    "title": "The Mets Fan Podcast | MetsXMFanZone",
+    "description": "Listen to The Mets Fan Podcast from MetsXMFanZone, follow the show on TikTok, YouTube, Instagram, X and Facebook, and shop the gear.",
     "image": "/share/podcast.jpg?v=6"
   },
   {
@@ -107,22 +107,22 @@
   {
     "path": "/business-partner",
     "label": "Partners",
-    "title": "Partner with MetsXMFanZone",
-    "description": "Reach an engaged New York Mets audience through a MetsXMFanZone business partnership.",
+    "title": "Advertise with MetsXMFanZone | Business Partners",
+    "description": "Advertise your business to an engaged New York Mets audience with a MetsXMFanZone business partnership.",
     "image": "/share/business-partner.jpg?v=6"
   },
   {
     "path": "/rewards/claim",
     "label": "Rewards",
-    "title": "Claim Your MetsXMFanZone Reward",
-    "description": "Claim your eligible MetsXMFanZone member reward.",
+    "title": "Claim Your Free T-Shirt | MetsXMFanZone",
+    "description": "Claim your free MetsXMFanZone T-shirt reward and send us your shipping info.",
     "image": "/share/rewards-claim.jpg?v=6"
   },
   {
     "path": "/highlights",
     "label": "Highlights",
-    "title": "Mets Highlights | MetsXMFanZone",
-    "description": "Watch New York Mets game highlights on MetsXMFanZone.",
+    "title": "Mets Game Highlights | MetsXMFanZone",
+    "description": "Relive the best Mets moments with game highlights and memorable performances on demand.",
     "image": "/share/replay-games.jpg?v=6"
   },
   {
@@ -184,7 +184,7 @@
   {
     "path": "/game-center",
     "label": "Game Center",
-    "title": "Mets Game Center — Lineups, Players to Watch, Stats & Replays | MetsXMFanZone",
+    "title": "Mets Game Center: Lineups, Stats & Highlights | MetsXMFanZone",
     "description": "Everything for game day in one place: Mets lineups, players to watch, stats, series, Spring Training games and full-game replays.",
     "image": "/share/gameday-live.jpg?v=6"
   },
@@ -198,15 +198,15 @@
   {
     "path": "/mets-history",
     "label": "Mets History",
-    "title": "New York Mets History | MetsXMFanZone",
-    "description": "Relive championships, legends, milestones, and unforgettable moments in Mets history.",
+    "title": "Mets History: Blast from the Past | MetsXMFanZone",
+    "description": "Relive Mets history: the 1969 and 1986 World Champions, NL pennants, legends and unforgettable moments.",
     "image": "/share/mets-history.jpg?v=6"
   },
   {
     "path": "/metsxmfanzone",
     "label": "Live Network",
-    "title": "MetsXMFanZone Live Network",
-    "description": "Watch fan-driven New York Mets coverage and live programming all season.",
+    "title": "MetsXMFanZone TV | Live Mets Shows & Streams",
+    "description": "Watch MetsXMFanZone TV: live Mets shows, fan discussions and upcoming streams, all in one place.",
     "image": "/share/metsxmfanzone.jpg?v=6"
   },
   {
@@ -219,36 +219,36 @@
   {
     "path": "/gameday-live",
     "label": "Game Day Live",
-    "title": "Mets Game Day Live | MetsXMFanZone",
-    "description": "Follow the Mets on game day with live coverage, updates, and fan conversation.",
+    "title": "MetsXMFanZone Radio Network | Voice Rooms & Live Shows",
+    "description": "Live voice rooms, scheduled podcast shows and the social hub for MetsXMFanZone premium members.",
     "image": "/share/gameday-live.jpg?v=6"
   },
   {
     "path": "/apple-tv",
     "label": "Apple TV",
-    "title": "Apple TV | MetsXMFanZone",
-    "description": "Watch Mets game events live on Apple TV. Premium, included with every paid plan.",
+    "title": "Apple TV Live: Mets Game Events | MetsXMFanZone",
+    "description": "Watch Mets game events live on Apple TV. Premium, included with every paid MetsXMFanZone plan.",
     "image": "/share/apple-tv.jpg?v=6"
   },
   {
     "path": "/prime-video",
     "label": "Prime Video",
-    "title": "Prime Video | MetsXMFanZone",
-    "description": "Watch Mets game events live on Prime Video. Premium, included with every paid plan.",
+    "title": "Prime Video Live: Mets Game Events | MetsXMFanZone",
+    "description": "Watch Mets game events live on Prime Video. Premium, included with every paid MetsXMFanZone plan.",
     "image": "/share/prime-video.jpg?v=6"
   },
   {
     "path": "/peacock",
     "label": "Peacock",
-    "title": "Peacock | MetsXMFanZone",
-    "description": "Watch Mets game events live on Peacock. Premium, included with every paid plan.",
+    "title": "Peacock Live: Mets Game Events | MetsXMFanZone",
+    "description": "Watch Mets game events live on Peacock. Premium, included with every paid MetsXMFanZone plan.",
     "image": "/share/peacock.jpg?v=6"
   },
   {
     "path": "/tv",
     "label": "TV Mode",
-    "title": "MetsXMFanZone TV",
-    "description": "Open the MetsXMFanZone big-screen experience for live games and Mets content.",
+    "title": "MetsXMFanZone TV Mode",
+    "description": "Watch MetsXMFanZone on the big screen with TV Mode for Monthly and Yearly members: live games, highlights and replays.",
     "image": "/share/tv.jpg?v=6"
   },
   {
@@ -457,29 +457,29 @@
   {
     "path": "/shop",
     "label": "Mets Shop",
-    "title": "Mets T-Shirts & Fan Gear | MetsXMFanZone Shop",
-    "description": "Shop New York Mets T-shirts and fan gear in men's, women's and kids' sizes. $5.99 flat U.S. shipping and free gift wrap.",
+    "title": "Mets T-Shirts & Gear | MetsXMFanZone Shop",
+    "description": "New York Mets T-shirts and fan gear from the MetsXMFanZone shop. $5.99 flat shipping, free gift wrap.",
     "image": "/share/shop.jpg?v=6"
   },
   {
     "path": "/merch",
     "label": "Merch",
-    "title": "MetsXMFanZone Merch | Official Fan Zone Gear",
-    "description": "Official MetsXMFanZone tees and hoodies for fans of the show. Secure PayPal checkout and fast shipping.",
+    "title": "MetsXMFanZone Merch | Tees, Hoodies, Jerseys & Caps",
+    "description": "Official MetsXMFanZone tees, hoodies, jerseys and caps with the MetsXMFanZone logo. Pick your color and size; secure PayPal checkout.",
     "image": "/share/merch.jpg?v=6"
   },
   {
     "path": "/game-events",
     "label": "Game Events",
-    "title": "Mets Game Events & Watch Parties | MetsXMFanZone",
-    "description": "Upcoming MetsXMFanZone game events, watch parties and live shows for New York Mets fans.",
+    "title": "MetsXMFanZone Game Events | Live Non-Mets Games & Events",
+    "description": "Stream live game events on MetsXMFanZone: non-Mets games, special events and extra live sports coverage beyond the Mets.",
     "image": "/share/game-events.jpg?v=6"
   },
   {
     "path": "/spring-training-live",
     "label": "Spring Training",
     "title": "Mets Spring Training Live | MetsXMFanZone",
-    "description": "Follow New York Mets spring training with live coverage, schedules and updates on MetsXMFanZone.",
+    "description": "Countdown to Mets Spring Training, then live coverage, schedules and updates from camp on MetsXMFanZone.",
     "image": "/share/spring-training-live.jpg?v=6"
   }
 ]
