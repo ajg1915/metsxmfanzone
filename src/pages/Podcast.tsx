@@ -41,7 +41,7 @@ const Podcast = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="MetsXMFanZone Podcast & Radio"
+        title="MetsXMFanZone Podcast | Recaps, Interviews & Fan Takes"
         description="Listen to the MetsXMFanZone podcast, follow us on TikTok, YouTube, Instagram, X and Facebook, and shop MetsXMFanZone gear."
         keywords="Mets podcast, MetsXMFanZone podcast, Mets radio, Mets fan podcast, Mets TikTok live"
         canonical="https://www.metsxmfanzone.com/podcast"
@@ -69,7 +69,7 @@ const Podcast = () => {
                 <p className="mx-eyebrow mb-3 !text-[#ff8a5c] lg:justify-start">Mets talk · News · Live shows</p>
               )}
               <h1 className="mx-wordmark text-[44px] uppercase leading-[0.92] text-white drop-shadow-lg sm:text-6xl lg:text-7xl">
-                The Mets Fan <span className="text-primary">Podcast</span>
+                MetsXMFanZone <span className="text-primary">Podcast</span>
               </h1>
               <p className="mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-white/75 sm:text-lg lg:mx-0">
                 {isLive
