@@ -373,8 +373,8 @@ async function prerenderGameRecaps(template) {
     const description = String(recap.summary || stripHtml(recap.body || '') || recap.title).slice(0, 160);
     const head = buildHead({
       title: `${recap.title} | Mets Game Recap`, description, canonical,
-      image: resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg?v=5'), type: 'article',
-      extraJsonLd: { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: recap.title, description, image: [resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg?v=5')], datePublished: recap.published_at, mainEntityOfPage: canonical },
+      image: resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg?v=6'), type: 'article',
+      extraJsonLd: { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: recap.title, description, image: [resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg?v=6')], datePublished: recap.published_at, mainEntityOfPage: canonical },
     });
     writeHtmlForRoute(template, `/mets-game-recaps/${slug}`, head);
   }
@@ -391,7 +391,7 @@ async function prerenderLiveStreams(template) {
     const description = String(stream.description || `Watch ${stream.title} live on MetsXMFanZone`).slice(0, 160);
     writeHtmlForRoute(template, `/live/${stream.id}`, buildHead({
       title, description, canonical,
-      image: resolveImage(stream.thumbnail_url || '/share/metsxmfanzone.jpg?v=5'), type: 'video.other',
+      image: resolveImage(stream.thumbnail_url || '/share/metsxmfanzone.jpg?v=6'), type: 'video.other',
     }));
   }
   return streams.length;
@@ -612,12 +612,12 @@ async function postprocessAll() {
         routePath: `/mets-game-recaps/${slug}`,
         body: buildArticleBody({
           title: recap.title, description, contentHtml: recap.body || '', publishedTime: recap.published_at,
-          image: resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg?v=5'), canonical,
+          image: resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg?v=6'), canonical,
         }),
         head: buildHead({
           title: `${recap.title} | Mets Game Recap`, description, canonical,
-          image: resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg?v=5'), type: 'article',
-          extraJsonLd: { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: recap.title, description, image: [resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg?v=5')], datePublished: recap.published_at, mainEntityOfPage: canonical },
+          image: resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg?v=6'), type: 'article',
+          extraJsonLd: { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: recap.title, description, image: [resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg?v=6')], datePublished: recap.published_at, mainEntityOfPage: canonical },
         }),
       });
     }
@@ -636,7 +636,7 @@ async function postprocessAll() {
         routePath: `/live/${stream.id}`,
         head: buildHead({
           title, description, canonical,
-          image: resolveImage(stream.thumbnail_url || '/share/metsxmfanzone.jpg?v=5'), type: 'video.other',
+          image: resolveImage(stream.thumbnail_url || '/share/metsxmfanzone.jpg?v=6'), type: 'video.other',
         }),
       });
     }

@@ -176,7 +176,7 @@ const Index = () => {
         keywords="Mets live streams, New York Mets, Mets highlights, Mets podcast, Mets fan community, MLB streams, Mets games, baseball live stream, Spring Training, Francisco Lindor, Pete Alonso, Citi Field"
         canonical="https://metsxmfanzone.com/"
         ogType="website"
-        ogImage="https://metsxmfanzone.com/share/home.jpg?v=5"
+        ogImage="https://metsxmfanzone.com/share/home.jpg?v=6"
         ogImageAlt="MetsXMFanZone - The Ultimate Destination Where The Fans Go"
         structuredData={combinedSchemas}
         pageType="home"

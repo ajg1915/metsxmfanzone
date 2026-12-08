@@ -68,7 +68,7 @@ export default function MetsGameRecaps() {
           description={r?.summary || "Mets game recap"}
           canonical={`https://metsxmfanzone.com/mets-game-recaps/${encodeURIComponent(slug)}`}
           ogType="article"
-          ogImage={r?.hero_image_url || "/share/mets-game-recaps.jpg?v=5"}
+          ogImage={r?.hero_image_url || "/share/mets-game-recaps.jpg?v=6"}
           ogImageAlt={r?.title || "Mets game recap"}
           publishedTime={r?.published_at || undefined}
         />
@@ -126,7 +126,7 @@ export default function MetsGameRecaps() {
         title="Mets Game Recaps | MetsXMFanZone"
         description="Read the latest New York Mets game recaps with scores, highlights, and analysis."
         canonical="https://metsxmfanzone.com/mets-game-recaps"
-        ogImage="/share/mets-game-recaps.jpg?v=5"
+        ogImage="/share/mets-game-recaps.jpg?v=6"
         ogImageAlt="Mets game recaps from MetsXMFanZone"
       />
       <Navigation />
