@@ -18,6 +18,7 @@ import {
   countPublished,
   daysWaiting,
   deletePost,
+  deleteRejectedDraft,
   draftCounts,
   draftStamp,
   isPostDraftId,
@@ -73,6 +74,7 @@ export default function DraftsPage({
   const [busyId, setBusyId] = useState<string | null>(null);
   const [sharePost, setSharePost] = useState<PublishedPost | null>(null);
   const [deleting, setDeleting] = useState<PublishedPost | null>(null);
+  const [deletingDraft, setDeletingDraft] = useState<DraftSummary | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -127,6 +129,22 @@ export default function DraftsPage({
     try {
       await deletePost(post.postId);
       toast({ title: "Article deleted" });
+      await load();
+    } catch (e) {
+      toast({ title: "Could not delete", description: e instanceof Error ? e.message : undefined, variant: "destructive" });
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const removeDraft = async () => {
+    const d = deletingDraft;
+    if (!d) return;
+    setDeletingDraft(null);
+    setBusyId(d.id);
+    try {
+      await deleteRejectedDraft(d.id);
+      toast({ title: "Deleted" });
       await load();
     } catch (e) {
       toast({ title: "Could not delete", description: e instanceof Error ? e.message : undefined, variant: "destructive" });
@@ -329,6 +347,17 @@ export default function DraftsPage({
                     {tab === "pending" ? "Read & approve" : "View"}
                     <ChevronRight className="h-[18px] w-[18px]" />
                   </Link>
+                  {tab === "rejected" && (
+                    <button
+                      type="button"
+                      aria-label={`Delete ${d.title}`}
+                      disabled={busy}
+                      onClick={() => setDeletingDraft(d)}
+                      className="flex min-h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-red-400/50 text-red-300 active:bg-red-500/10 disabled:opacity-50"
+                    >
+                      <Trash2 className="h-[18px] w-[18px]" />
+                    </button>
+                  )}
                 </div>
               </li>
             );
@@ -355,6 +384,21 @@ export default function DraftsPage({
             : null
         }
       />
+
+      <AlertDialog open={!!deletingDraft} onOpenChange={(o) => !o && setDeletingDraft(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete this rejected article for good?</AlertDialogTitle>
+            <AlertDialogDescription>
+              "{deletingDraft?.title}" is removed and can't be brought back.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Keep it</AlertDialogCancel>
+            <AlertDialogAction onClick={removeDraft}>Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <AlertDialog open={!!deleting} onOpenChange={(o) => !o && setDeleting(null)}>
         <AlertDialogContent>

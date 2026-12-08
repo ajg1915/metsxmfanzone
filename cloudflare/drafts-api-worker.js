@@ -34,6 +34,7 @@
 //   GET  /drafts/<id>                               one full draft
 //   PUT  /drafts/<id>                               edit a pending draft
 //   POST /drafts/<id>/status                        { status, published_post_id? }
+//   DELETE /drafts/<id>                             delete a rejected draft for good
 //   POST /ingest                                    save a new pending draft (INGEST_TOKEN)
 //   POST /check                                     { text, sources[] } originality check against the
 //                                                   source articles (nothing is saved)
@@ -50,7 +51,7 @@ const TIME_ZONE = "America/New_York";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, PUT, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
   "Access-Control-Allow-Headers": "content-type, authorization",
 };
 
@@ -566,6 +567,14 @@ async function moveDraft(env, id, request) {
   return json({ draft: next });
 }
 
+async function removeDraft(env, id) {
+  const found = await findDraft(env, id);
+  if (!found) return json({ ok: true, deleted: false });
+  if (found.status !== "rejected") return json({ error: "Only rejected drafts can be deleted" }, 409);
+  await env.DRAFTS.delete(keyFor("rejected", id));
+  return json({ ok: true, deleted: true });
+}
+
 async function ingest(env, request) {
   if (!env.INGEST_TOKEN) return json({ error: "Saving drafts through /ingest is disabled" }, 503);
   const auth = request.headers.get("Authorization") || "";
@@ -657,6 +666,7 @@ export default {
           return draft ? json({ draft }) : json({ error: "Draft not found" }, 404);
         }
         if (request.method === "PUT") return await editDraft(env, id, request);
+        if (request.method === "DELETE") return await removeDraft(env, id);
         return json({ error: "Method not allowed" }, 405);
       }
 

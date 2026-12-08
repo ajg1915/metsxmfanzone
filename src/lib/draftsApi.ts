@@ -229,6 +229,32 @@ export async function deletePost(postId: string): Promise<void> {
   }
 }
 
+/** Deletes a rejected draft for good (a blog-table article or a Worker draft in R2). */
+export async function deleteRejectedDraft(id: string): Promise<void> {
+  if (isPostDraftId(id)) {
+    const current = await getManagedArticle(postUuid(id)).catch(() => null);
+    if (!current) return; // already gone
+    if (current.published || current.approval_status !== "rejected") {
+      throw new Error("Only rejected articles can be deleted here");
+    }
+    try {
+      await deleteArticle(postUuid(id));
+    } catch {
+      throw new Error("Could not delete the article");
+    }
+    return;
+  }
+  try {
+    await request(`/drafts/${encodeURIComponent(id)}`, { method: "DELETE" });
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : "";
+    if (/Method not allowed/i.test(msg)) {
+      throw new Error("The drafts service needs its update before it can delete. Paste the new drafts-api code in Cloudflare.");
+    }
+    throw e;
+  }
+}
+
 const workerList = (status: DraftStatus) =>
   request<{ drafts: DraftSummary[] }>(`/drafts?status=${status}`).then((r) => r.drafts);
 

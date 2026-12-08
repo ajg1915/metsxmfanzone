@@ -16,6 +16,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import {
+  deleteRejectedDraft,
   draftStamp,
   getDraft,
   htmlToText,
@@ -180,6 +181,23 @@ export default function DraftReview({
       else await load();
     } catch (e) {
       fail("Could not update the draft", e);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const remove = async () => {
+    if (!draft) return;
+    setDeleteOpen(false);
+    setBusy(true);
+    try {
+      await deleteRejectedDraft(draft.id);
+      onChanged?.();
+      toast({ title: "Deleted" });
+      navigate("/admin/drafts", { state: { tab: "rejected" } });
+    } catch (e) {
+      fail("Could not delete", e);
     } finally {
       setBusy(false);
     }
@@ -365,9 +383,19 @@ export default function DraftReview({
             )}
           </>
         ) : draft.status === "rejected" ? (
-          <button type="button" disabled={busy} onClick={() => move("pending")} className={`${ghostBtn} w-full`}>
-            Move back to Waiting
-          </button>
+          <div className="flex gap-2.5">
+            <button type="button" disabled={busy} onClick={() => move("pending")} className={ghostBtn}>
+              Move back to Waiting
+            </button>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => setDeleteOpen(true)}
+              className="flex min-h-12 flex-1 items-center justify-center rounded-xl border border-red-400/50 text-[16px] font-extrabold text-red-300 active:bg-red-500/10 disabled:opacity-50"
+            >
+              Delete
+            </button>
+          </div>
         ) : (
           <p className="text-center text-[14px] text-slate-200">
             Published to the site
@@ -382,6 +410,19 @@ export default function DraftReview({
           </p>
         )}
       </div>
+
+      <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete this rejected article for good?</AlertDialogTitle>
+            <AlertDialogDescription>"{draft.title}" is removed and can't be brought back.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Keep it</AlertDialogCancel>
+            <AlertDialogAction onClick={remove}>Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <AlertDialogContent>
