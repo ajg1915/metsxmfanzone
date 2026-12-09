@@ -15,7 +15,7 @@ function AppVersion({ kind }: { kind: AppKind }) {
 }
 
 // Account: the Android app and the TV app, for paid members only.
-const TV_CODE = "1297199";
+const TV_CODE = "6750144";
 const ANDROID_URL = "https://metsxmfanzone.com/android-app";
 const TV_URL = "https://metsxmfanzone.com/tv-app";
 
@@ -83,7 +83,7 @@ export default function MemberApps() {
             </div>
             <ol className="list-decimal space-y-1 pl-5 text-sm text-muted-foreground">
               <li>On your TV, install the free <b className="text-foreground">Downloader</b> app.</li>
-              <li>Open it, type <b className="text-foreground">{TV_CODE}</b> and press Go. If the code doesn't start the download, type <b className="text-foreground">metsxmfanzone.com/tv-app</b> instead.</li>
+              <li>Open it, type <b className="text-foreground">{TV_CODE}</b> and press Go. Or type <b className="text-foreground">metsxmfanzone.com/tv-app</b>.</li>
               <li>Install, open MetsXMFanZone TV and sign in.</li>
             </ol>
             <a href={TV_URL} className="mt-auto inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary text-sm font-bold text-primary-foreground hover:opacity-90">
