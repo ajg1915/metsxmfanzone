@@ -571,6 +571,8 @@ export default function LiveStreamManagement() {
         .eq("status", "scheduled")
         .eq("published", true)
         .lte("scheduled_start", now)
+        // Never auto-start old games: only ones whose start time was in the last 12 hours.
+        .gte("scheduled_start", new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString())
         .not("scheduled_start", "is", null);
 
       if (toGoLive && toGoLive.filter(isAutoStartMetsGame).length > 0) {
