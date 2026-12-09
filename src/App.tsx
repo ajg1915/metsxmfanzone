@@ -210,8 +210,9 @@ const queryClient = new QueryClient({
 // Loading fallback component
 // Loading screen: the same badge-on-navy screen everywhere (site and apps), so pages open without flashing.
 const PageLoader = () => (
-  <div className="flex min-h-screen items-center justify-center bg-[#07111d]">
+  <div className="flex min-h-screen flex-col items-center justify-center gap-[14px] bg-[#07111d]">
     <img src="/metsxmfanzone-logo.png" alt="" className="w-[150px]" />
+    <p className="mxf-tagline">Ultimate Destination<br />Where The Fans Go</p>
   </div>
 );
 
