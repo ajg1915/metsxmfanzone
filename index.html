@@ -17,8 +17,35 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="theme-color" content="#1a1a1a" />
     <!-- No flash while the site loads: show only the badge on navy until the app is ready (no text page or skeleton flash). Visitors without JavaScript still see the text page. -->
-    <style>html,body{background:#07111d}html.booting .seo-shell{display:none}html.booting body{background:#07111d url(/metsxmfanzone-logo.png) center/150px no-repeat}</style>
-    <script>(function(){var d=document.documentElement,u=navigator.userAgent;d.className+=" booting";if(u.indexOf("MetsXMFanZoneApp")>-1||u.indexOf("MetsXMFanZoneTV")>-1){d.className+=" in-app";}setTimeout(function(){d.classList.remove("booting")},8000);})();</script>
+    <style>html,body{background:#07111d}html.booting .seo-shell{display:none}#boot-splash{display:none}html.splash #boot-splash{display:flex;position:fixed;inset:0;z-index:2147483647;align-items:center;justify-content:center;background:#07111d;opacity:1;transition:opacity .3s ease}html.splash #boot-splash.out{opacity:0}#boot-splash img{width:150px;height:auto}</style>
+    <script>
+    // Launch screen: the badge on navy covers the page until it has finished loading
+    // (first screen drawn and no data still coming in), then fades out once.
+    // Visitors without JavaScript (and search engines reading the HTML) still get the text page.
+    (function(){
+      var d=document.documentElement,u=navigator.userAgent,t0=Date.now();
+      d.className+=" booting splash";
+      if(u.indexOf("MetsXMFanZoneApp")>-1||u.indexOf("MetsXMFanZoneTV")>-1){d.className+=" in-app";}
+      var active=0,quietSince=Date.now(),f=window.fetch;
+      if(f){window.fetch=function(){active++;var p=f.apply(this,arguments);var done=function(){active--;if(active<=0){active=0;quietSince=Date.now();}};p.then(done,done);return p;};}
+      var finished=false;
+      function hide(){
+        if(finished)return;finished=true;
+        d.classList.remove("booting");
+        var el=document.getElementById("boot-splash");
+        if(!el){d.classList.remove("splash");return;}
+        el.className="out";setTimeout(function(){d.classList.remove("splash");},320);
+      }
+      window.__mxfHideSplash=hide;
+      (function check(){
+        if(finished)return;
+        var now=Date.now();
+        // Ready: the app has drawn, nothing has loaded for 500ms, and at least 600ms have passed. Never longer than 5s.
+        if(now-t0>5000||(window.__mxfRendered&&active===0&&now-quietSince>500&&now-t0>600)){hide();return;}
+        setTimeout(check,100);
+      })();
+    })();
+    </script>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=6" />
 
     <!-- Google Search Console verification -->
@@ -233,6 +260,7 @@
   </head>
 
   <body>
+    <div id="boot-splash" aria-hidden="true"><img src="/metsxmfanzone-logo.png" alt="" /></div>
     <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
     <script src="https://js.pusher.com/beams/2.1.0/push-notifications-cdn.js"></script>

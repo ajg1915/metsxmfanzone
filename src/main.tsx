@@ -69,5 +69,6 @@ createRoot(rootElement).render(
     </BrowserRouter>
   </HelmetProvider>
 );
-// The app has drawn its first screen: drop the launch background (site and apps).
-requestAnimationFrame(() => document.documentElement.classList.remove("booting"));
+// The app has drawn its first screen. The launch screen (see index.html) fades out once
+// the page has also finished loading its data, so the page appears all at once.
+requestAnimationFrame(() => { (window as any).__mxfRendered = true; });
