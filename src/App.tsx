@@ -5,7 +5,6 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Routes, Route, useLocation, useNavigate, useParams, Navigate } from "react-router-dom";
-import LiveEventBanner from "@/components/LiveEventBanner";
 import { PullToRefresh } from "@/components/PullToRefresh";
 import { useAutoRefresh } from "@/hooks/useAutoRefresh";
 import { useSessionExpiryWarning } from "@/hooks/useSessionExpiryWarning";
@@ -17,7 +16,6 @@ import { StreamExitDialog } from "@/components/StreamExitDialog";
 import { LiveStreamToast } from "@/components/LiveStreamToast";
 import SocialMediaBar from "@/components/SocialMediaBar";
 import MobileGuide from "@/components/MobileGuide";
-import LiveEventPopup from "@/components/LiveEventPopup";
 import { TVModeWrapper } from "@/components/TVModeWrapper";
 import { SweepstakesWheel } from "@/components/SweepstakesWheel";
 
@@ -327,14 +325,12 @@ const AppContent = () => {
       <PullToRefresh>
         <Toaster />
         <Sonner />
-        {/* Removed: ExitIntentPopup, most toasts. Only Live/Offline kept */}
+        {/* Removed: ExitIntentPopup, toasts, and the in-app LIVE NOW banner/popup. Live alerts go out by push and email only. */}
         <StreamExitDialog />
-        <LiveEventBanner />
         <HolidayDecor />
         <ListenMiniPlayer />
         <SocialMediaBar />
         <MobileGuide />
-        <LiveEventPopup />
         <SweepstakesWheel />
         <RouteShareMetadata />
         

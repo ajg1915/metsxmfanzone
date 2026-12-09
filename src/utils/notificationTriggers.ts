@@ -121,32 +121,8 @@ const handleRealtimeEvent = (table: string, eventType: string, payload: any) => 
       break;
 
     case 'live_streams':
-      if (eventType === 'INSERT' && newRecord?.published && newRecord?.status === 'live') {
-        queueNotification(async () => {
-          const title = '🔴 LIVE NOW!';
-          await sendPushNotification(title, newRecord.title, '/metsxmfanzone', 'live-stream');
-          await sendSMSNotification(`🔴 LIVE NOW: ${newRecord.title}`);
-          await sendEmailNotification(title, newRecord.description || newRecord.title, 'live_stream', '/metsxmfanzone');
-          showBrowserNotification(title, newRecord.title);
-        });
-      } else if (eventType === 'UPDATE') {
-        if (oldRecord?.status !== 'live' && newRecord?.status === 'live' && newRecord?.published) {
-          queueNotification(async () => {
-            const title = '🔴 LIVE NOW!';
-            await sendPushNotification(title, newRecord.title, '/metsxmfanzone', 'live-stream');
-            await sendSMSNotification(`🔴 LIVE NOW: ${newRecord.title}`);
-            await sendEmailNotification(title, newRecord.description || newRecord.title, 'live_stream', '/metsxmfanzone');
-            showBrowserNotification(title, newRecord.title);
-          });
-        } else if (oldRecord?.status === 'live' && (newRecord?.status === 'ended' || newRecord?.status === 'offline')) {
-          queueNotification(async () => {
-            const title = '📴 Stream Ended';
-            const message = `${newRecord.title} has ended. Thanks for watching!`;
-            await sendPushNotification(title, message, '/', 'stream-ended');
-            showBrowserNotification(title, message);
-          });
-        }
-      }
+      // Live alerts are sent once by the server (auto-stream-status): push + email only.
+      // Visitors' browsers no longer send or show their own live alerts.
       break;
 
     case 'stream_alerts':
