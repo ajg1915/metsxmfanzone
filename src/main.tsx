@@ -69,5 +69,5 @@ createRoot(rootElement).render(
     </BrowserRouter>
   </HelmetProvider>
 );
-// The app has drawn its first screen: drop the launch background (apps only).
+// The app has drawn its first screen: drop the launch background (site and apps).
 requestAnimationFrame(() => document.documentElement.classList.remove("booting"));

@@ -16,9 +16,9 @@
     <meta name="application-name" content="MetsXMFanZone" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="theme-color" content="#1a1a1a" />
-    <!-- No white flash while the site loads. Inside the apps: show only the badge until the app is ready (no text page flash). -->
-    <style>html,body{background:#07111d}html.in-app.booting .seo-shell{display:none}html.in-app.booting body{background:#07111d url(/metsxmfanzone-logo.png) center/150px no-repeat}</style>
-    <script>(function(){var u=navigator.userAgent;if(u.indexOf("MetsXMFanZoneApp")>-1||u.indexOf("MetsXMFanZoneTV")>-1){document.documentElement.className+=" in-app booting";}})();</script>
+    <!-- No flash while the site loads: show only the badge on navy until the app is ready (no text page or skeleton flash). Visitors without JavaScript still see the text page. -->
+    <style>html,body{background:#07111d}html.booting .seo-shell{display:none}html.booting body{background:#07111d url(/metsxmfanzone-logo.png) center/150px no-repeat}</style>
+    <script>(function(){var d=document.documentElement,u=navigator.userAgent;d.className+=" booting";if(u.indexOf("MetsXMFanZoneApp")>-1||u.indexOf("MetsXMFanZoneTV")>-1){d.className+=" in-app";}setTimeout(function(){d.classList.remove("booting")},8000);})();</script>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=6" />
 
     <!-- Google Search Console verification -->

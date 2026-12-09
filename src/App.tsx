@@ -23,7 +23,6 @@ import { SweepstakesWheel } from "@/components/SweepstakesWheel";
 
 import { useMaintenanceMode } from "@/hooks/useMaintenanceMode";
 
-import { Skeleton } from "@/components/ui/skeleton";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
 import { RouteErrorBoundary } from "@/components/RouteErrorBoundary";
 import RouteShareMetadata from "@/components/RouteShareMetadata";
@@ -209,20 +208,10 @@ const queryClient = new QueryClient({
 });
 
 // Loading fallback component
-const inApp = typeof navigator !== "undefined" && /MetsXMFanZone(App|TV)/.test(navigator.userAgent);
-const PageLoader = () => inApp ? (
-  // Inside the apps: the same badge-on-navy screen as the app's launch screen, so opening is smooth.
+// Loading screen: the same badge-on-navy screen everywhere (site and apps), so pages open without flashing.
+const PageLoader = () => (
   <div className="flex min-h-screen items-center justify-center bg-[#07111d]">
     <img src="/metsxmfanzone-logo.png" alt="" className="w-[150px]" />
-  </div>
-) : (
-  <div className="min-h-screen bg-background flex items-center justify-center">
-    <div className="space-y-4 w-full max-w-md px-4">
-      <Skeleton className="h-8 w-3/4 mx-auto" />
-      <Skeleton className="h-4 w-full" />
-      <Skeleton className="h-4 w-5/6" />
-      <Skeleton className="h-32 w-full rounded-lg" />
-    </div>
   </div>
 );
 
