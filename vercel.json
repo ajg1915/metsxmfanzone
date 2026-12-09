@@ -109,16 +109,6 @@
       "permanent": true
     },
     {
-      "source": "/android-app",
-      "destination": "https://github.com/ajg1915/metsxmfanzone/releases/download/android-app/MetsXMFanZone.apk",
-      "permanent": false
-    },
-    {
-      "source": "/tv-app",
-      "destination": "https://github.com/ajg1915/metsxmfanzone/releases/download/tv-app/MetsXMFanZone-TV.apk",
-      "permanent": false
-    },
-    {
       "source": "/live",
       "destination": "/metsxmfanzone",
       "permanent": true
@@ -140,6 +130,14 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/tv-app",
+      "destination": "/api/app-download?app=tv"
+    },
+    {
+      "source": "/android-app",
+      "destination": "/api/app-download?app=phone"
+    },
     {
       "source": "/service-feedback/:path*",
       "destination": "https://member-feedback.metsxmfan.workers.dev/:path*"
