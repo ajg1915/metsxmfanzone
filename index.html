@@ -40,8 +40,12 @@
       (function check(){
         if(finished)return;
         var now=Date.now();
-        // Ready: the app has drawn, nothing has loaded for 500ms, and at least 600ms have passed. Never longer than 5s.
-        if(now-t0>5000||(window.__mxfRendered&&active===0&&now-quietSince>500&&now-t0>600)){hide();return;}
+        var r=window.__mxfRendered;
+        // Ready: the app has drawn, nothing has loaded for 500ms, and at least 600ms have passed.
+        // Once drawn, never wait more than 4s more for data. The text page is never uncovered while
+        // the app is still downloading; only if the app fails to start at all (20s) is it shown.
+        if(r&&!window.__mxfRenderedAt)window.__mxfRenderedAt=now;
+        if((r&&(now-window.__mxfRenderedAt>4000||(active===0&&now-quietSince>500&&now-t0>600)))||(!r&&now-t0>20000)){hide();return;}
         setTimeout(check,100);
       })();
     })();
