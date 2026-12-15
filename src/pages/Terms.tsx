@@ -1,6 +1,10 @@
 import { Helmet } from "react-helmet-async";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import policyVersions from "@/data/policy-versions.json";
+
+const policyDate = (ymd: string) =>
+  new Date(`${ymd}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 const Terms = () => {
   return (
@@ -22,7 +26,7 @@ const Terms = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="max-w-4xl mx-auto prose prose-lg dark:prose-invert">
             <h1 className="text-2xl sm:text-3xl font-bold text-primary mb-3 sm:mb-4">Terms of Service</h1>
-            <p className="text-muted-foreground mb-8">Last updated: {new Date().toLocaleDateString()}</p>
+            <p className="text-muted-foreground mb-8">Last updated: {policyDate(policyVersions.terms.updated)}</p>
 
             <section className="mb-8">
               <h2 className="text-2xl font-semibold text-foreground mb-4">Agreement to Terms</h2>

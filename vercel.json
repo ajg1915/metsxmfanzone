@@ -131,6 +131,10 @@
   ],
   "rewrites": [
     {
+      "source": "/policy-versions.json",
+      "destination": "/api/policy-versions"
+    },
+    {
       "source": "/tv-app",
       "destination": "/api/app-download?app=tv"
     },

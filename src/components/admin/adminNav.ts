@@ -201,6 +201,7 @@ export const ADMIN_HUBS: AdminHub[] = [
           { title: "Newsletter", url: "/admin/newsletter", icon: Mail },
           { title: "Email Editor", url: "/admin/email-editor", icon: Send },
           { title: "Email Templates", url: "/admin/email-templates", icon: Palette },
+          { title: "Policy Updates", url: "/admin/policy-updates", icon: FileText },
         ],
       },
       { title: "Member Feedback", items: [{ title: "Member Feedback", url: "/admin/feedback", icon: MessageSquareHeart }] },

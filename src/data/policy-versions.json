@@ -1,0 +1,14 @@
+{
+  "terms": {
+    "name": "Terms of Service",
+    "path": "/terms",
+    "updated": "2026-11-21",
+    "summary": "Updated what each plan includes (Weekly, Monthly and Yearly) and renamed Member Center to Account."
+  },
+  "privacy": {
+    "name": "Privacy Policy",
+    "path": "/privacy",
+    "updated": "2026-11-03",
+    "summary": "Added a section confirming we do not sell your data and named the outside services we use."
+  }
+}
