@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { NewPostAlert } from "./NewPostAlert";
 import ClapprPlayer from "./ClapprPlayer";
+import { PlayerActionBar } from "./player/PlayerActionBar";
 import { getNYTeamStreamUrl } from "@/lib/nyTeamStreamCheck";
 import { STREAMS_REFRESH_EVENT } from "@/lib/forceRefresh";
 
@@ -135,6 +136,7 @@ export function StreamPlayer({ pageName, pageTitle, pageDescription }: StreamPla
           streamId={stream.id}
         />
       </div>
+      <PlayerActionBar />
     </div>
   );
 }

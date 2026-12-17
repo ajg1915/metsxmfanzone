@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { ClapprPlayer } from "@/components/ClapprPlayer";
+import { PlayerActionBar } from "@/components/player/PlayerActionBar";
 import { MLBScoresTicker } from "@/components/MLBScoresTicker";
 import { NewPostAlert } from "@/components/NewPostAlert";
 import StreamTimeLimit from "@/components/StreamTimeLimit";
@@ -189,6 +190,8 @@ const MetsXMFanZone = () => {
                   />
                   <NewPostAlert />
                 </div>
+
+                <PlayerActionBar />
 
                 {/* Status bar under the player */}
                 <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-0">

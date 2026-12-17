@@ -20,8 +20,12 @@ interface CastButtonProps {
   source: string;
   title?: string;
   poster?: string;
-  /** "menu" renders a row for the player settings menu instead of the floating pill. */
-  variant?: "pill" | "menu";
+  /**
+   * "menu": a row for the player settings menu. "icon": a round button for the player's control bar.
+   * "wide": the big "Cast to TV" button under the player. "pill": the old floating badge.
+   */
+  variant?: "pill" | "menu" | "icon" | "wide";
+  className?: string;
 }
 
 const CAST_FRAMEWORK_SRC =
@@ -90,7 +94,7 @@ function loadCastFramework(): Promise<boolean> {
   return frameworkReady;
 }
 
-export function CastButton({ source, title, poster, variant = "pill" }: CastButtonProps) {
+export function CastButton({ source, title, poster, variant = "pill", className = "" }: CastButtonProps) {
   const [ready, setReady] = useState(false);
   const [connected, setConnected] = useState(false);
   const contextRef = useRef<any>(null);
@@ -271,6 +275,49 @@ export function CastButton({ source, title, poster, variant = "pill" }: CastButt
   if (!ready && !castSupported && !nativeCast() && variant !== "menu") return null;
   const isNative = !!nativeCast();
   const unsupported = !ready && !castSupported && !isNative;
+
+  // The click surface: Google's launcher on the web, our own handler in the app or when casting.
+  const surface = (
+    <span className="absolute inset-0 overflow-hidden rounded-[inherit]">
+      {ready && !isNative && !connected && window.self === window.top ? (
+        <google-cast-launcher aria-label="Cast to TV" title="Cast to TV" className="cast-launcher-overlay" />
+      ) : (
+        <span className="absolute inset-0 cursor-pointer" onClick={handleCast} />
+      )}
+    </span>
+  );
+
+  if (variant === "icon" || variant === "wide") {
+    // Only offered where casting can actually work (the Cast SDK loaded, or the phone app).
+    if (!ready && !isNative) return null;
+    if (variant === "icon") {
+      return (
+        <button
+          type="button"
+          data-guide="stream-cast"
+          className={`relative flex shrink-0 items-center justify-center rounded-full text-white/90 hover:text-white ${className}`}
+          aria-label={connected ? "Stop casting" : "Cast to TV"}
+          title={connected ? "Stop casting" : "Cast to TV"}
+        >
+          <Cast className={`h-6 w-6 ${connected ? "text-primary" : ""}`} />
+          {surface}
+        </button>
+      );
+    }
+    return (
+      <button
+        type="button"
+        className={`relative flex min-h-[48px] items-center justify-center gap-2 overflow-hidden rounded-xl border text-sm font-bold ${
+          connected ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground"
+        } ${className}`}
+        aria-label={connected ? "Stop casting" : "Cast to TV"}
+      >
+        <Cast className="h-5 w-5" />
+        {connected ? "Stop casting" : "Cast to TV"}
+        {surface}
+      </button>
+    );
+  }
 
   if (variant === "menu") {
     return (

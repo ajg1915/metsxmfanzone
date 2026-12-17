@@ -1,7 +1,6 @@
 import { memo, useRef, useEffect, useState, useCallback } from "react";
 import Hls from "hls.js";
 import { Loader2, AlertCircle, RotateCw, Play, Pause, Volume2, Headphones, Tv, X } from "lucide-react";
-import logoImage from "@/assets/metsxmfanzone-logo.png";
 import { registerPanelHost, startListening, stopListening, togglePlay as toggleListenPlay, useListenSession } from "@/lib/listenSession";
 import { StreamIssueDialog } from "./StreamIssueDialog";
 import { StreamControls } from "./player/StreamControls";
@@ -12,6 +11,7 @@ import { toSecureStreamUrl, toCorsProxyUrl, isInsecureUrl } from "@/lib/streamPr
 import { TVStreamOverlay } from "./tv/TVStreamOverlay";
 import { STREAMS_REFRESH_EVENT } from "@/lib/forceRefresh";
 import { playWithSound, unmuteFromTap } from "@/lib/playerSound";
+import { setPlayerState, clearPlayerState } from "@/lib/playerBridge";
 
 interface ClapprPlayerProps {
   pageTitle?: string;
@@ -49,11 +49,8 @@ export const ClapprPlayer = memo(function ClapprPlayer({
   // Listen-only mode lives in a shared session (lib/listenSession.ts) so the audio keeps playing when the
   // viewer leaves this page, locks the phone or switches apps.
   const listen = useListenSession();
-  // Phones and tablets only (never TV mode).
-  const canListen =
-    typeof window !== "undefined" &&
-    !document.documentElement.classList.contains("tv-mode") &&
-    (isMobile || isIos() || window.matchMedia?.("(pointer: coarse)").matches);
+  // Everywhere but the TV app.
+  const canListen = typeof window !== "undefined" && !document.documentElement.classList.contains("tv-mode");
 
   const hlsRef = useRef<Hls | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
@@ -390,6 +387,13 @@ export const ClapprPlayer = memo(function ClapprPlayer({
     };
   }, [activeSource, onStandby, effectiveSource, standbySource, retryKey, notifyAdmins, listening]);
 
+  // Tell the Watch / Listen, Cast to TV and Full screen buttons under the player what is playing.
+  const liveReady = (status === "ready" || listening) && !!effectiveSource && !onStandby;
+  useEffect(() => {
+    setPlayerState({ source: liveReady && canListen ? effectiveSource : "", title: pageTitle, ready: liveReady });
+  }, [liveReady, canListen, effectiveSource, pageTitle]);
+  useEffect(() => () => clearPlayerState(), []);
+
   // While the big Listening panel is on screen, the floating mini player stays hidden.
   useEffect(() => {
     if (!listening) return;
@@ -479,56 +483,44 @@ export const ClapprPlayer = memo(function ClapprPlayer({
 
       {tvFull && <TVStreamOverlay title={pageTitle} streamId={streamId} />}
 
-      {status === "ready" && canListen && !listening && !!effectiveSource && !onStandby && (
-        <button
-          type="button"
-          onClick={() => startListening({ source: effectiveSource, title: pageTitle })}
-          data-guide="stream-listen"
-          className="absolute left-2 top-2 z-20 flex min-h-[40px] items-center gap-1.5 rounded-full bg-black/60 px-3.5 py-2 text-xs font-bold text-white shadow-lg backdrop-blur-sm active:scale-95"
-          aria-label="Listen only: keep the audio playing without the video"
-        >
-          <Headphones className="h-4 w-4" /> Listen
-        </button>
-      )}
-
       {listening && (
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 overflow-hidden bg-gradient-to-b from-[hsl(var(--mets-blue))] to-[hsl(var(--mets-blue-dark))] px-3 py-2 text-center text-white sm:gap-3">
-          <div className="absolute inset-x-0 top-0 h-1 bg-primary" />
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-1.5 overflow-hidden bg-gradient-to-b from-[hsl(var(--mets-blue))] to-[hsl(var(--mets-blue-dark))] px-3 py-2 text-center text-white sm:gap-3">
           <button
             type="button"
             onClick={() => stopListening()}
-            className="absolute right-2 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/50 text-white active:scale-95"
+            className="absolute right-2 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/40 text-white active:scale-95"
             aria-label="Close listen mode and watch the video"
           >
-            <X className="h-6 w-6" />
+            <X className="h-5 w-5" />
           </button>
-          <img src={logoImage} alt="MetsXMFanZone" className="h-11 w-auto max-w-[70%] object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] sm:h-16" />
-          <div className="min-w-0 max-w-full">
-            <p className="flex items-center justify-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-primary sm:text-[11px]">
-              <Headphones className="h-3.5 w-3.5" /> Listening live
-            </p>
-            <p className="mt-0.5 line-clamp-1 text-xs font-bold sm:text-base">{pageTitle}</p>
+          <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-primary bg-primary/10 sm:h-24 sm:w-24">
+            <Headphones className="h-7 w-7 text-primary sm:h-10 sm:w-10" />
           </div>
+          <div className={`mxf-eq flex h-5 items-end gap-[3px] sm:h-7 ${listen.playing ? "" : "mxf-eq-paused"}`} aria-hidden="true">
+            {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+              <span key={i} className="w-[4px] rounded-full bg-primary" style={{ animationDelay: `${i * 0.12}s` }} />
+            ))}
+          </div>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-primary sm:text-xs">
+            {listen.status === "loading" ? "Connecting…" : listen.playing ? "Listening live" : "Paused"}
+          </p>
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => toggleListenPlay()}
-              className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xl shadow-black/40 active:scale-95 sm:h-14 sm:w-14"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xl shadow-black/40 active:scale-95 sm:h-14 sm:w-14"
               aria-label={listen.playing ? "Pause" : "Play"}
             >
-              {listen.status === "loading" ? <Loader2 className="h-6 w-6 animate-spin" /> : listen.playing ? <Pause className="h-6 w-6" fill="currentColor" /> : <Play className="ml-0.5 h-6 w-6" fill="currentColor" />}
+              {listen.status === "loading" ? <Loader2 className="h-5 w-5 animate-spin" /> : listen.playing ? <Pause className="h-5 w-5" fill="currentColor" /> : <Play className="ml-0.5 h-5 w-5" fill="currentColor" />}
             </button>
             <button
               type="button"
               onClick={() => stopListening()}
-              className="flex min-h-[40px] items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-bold active:scale-95"
+              className="flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-4 text-xs font-bold active:scale-95"
             >
-              <Tv className="h-4 w-4" /> Watch video
+              <Tv className="h-4 w-4" /> Back to the video
             </button>
           </div>
-          <p className="hidden max-w-[320px] text-[11px] text-white/60 sm:block">
-            Audio keeps playing when you lock your screen or switch apps.
-          </p>
         </div>
       )}
 
@@ -541,6 +533,7 @@ export const ClapprPlayer = memo(function ClapprPlayer({
           channelLabel={pageTitle}
           source={activeSource}
           streamId={streamId}
+          onListen={canListen && !!effectiveSource && !onStandby ? () => startListening({ source: effectiveSource, title: pageTitle }) : undefined}
         />
       )}
 

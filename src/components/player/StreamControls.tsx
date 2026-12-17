@@ -16,11 +16,13 @@ import {
   BarChart3,
   SlidersHorizontal,
   AlertTriangle,
+  Headphones,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { rememberSound } from "@/lib/playerSound";
 import { CastButton } from "@/components/CastButton";
 import { StreamIssueDialog } from "@/components/StreamIssueDialog";
+import { PLAYER_FULLSCREEN_EVENT } from "@/lib/playerBridge";
 
 interface StreamControlsProps {
   videoRef: React.RefObject<HTMLVideoElement>;
@@ -31,6 +33,8 @@ interface StreamControlsProps {
   /** Stream address, used by the Cast item in the settings menu. */
   source?: string;
   streamId?: string;
+  /** Switch to listen-only (audio) mode. Leave out where listening isn't offered. */
+  onListen?: () => void;
 }
 
 type MenuView = "closed" | "main" | "quality";
@@ -47,7 +51,9 @@ export function StreamControls({
   channelLabel,
   source,
   streamId,
+  onListen,
 }: StreamControlsProps) {
+  const tvMode = typeof document !== "undefined" && document.documentElement.classList.contains("tv-mode");
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [volume, setVolume] = useState(1);
@@ -265,10 +271,24 @@ export function StreamControls({
     }
   }, [containerRef, videoRef]);
 
-  // Controls can mount after the player already went full screen (TV mode), so pick that up.
+  // Controls can mount after the player already went full screen (TV mode, or a phone turned
+  // sideways), so follow the player's full screen class as well as the Fullscreen API.
   useEffect(() => {
-    if (containerRef.current?.classList.contains("ios-pseudo-fullscreen")) setFullscreen(true);
+    const el = containerRef.current;
+    if (!el) return;
+    const sync = () => setFullscreen(!!document.fullscreenElement || el.classList.contains("ios-pseudo-fullscreen"));
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(el, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
   }, [containerRef]);
+
+  // The "Full screen" button under the player.
+  useEffect(() => {
+    const onRequest = () => void toggleFullscreen();
+    window.addEventListener(PLAYER_FULLSCREEN_EVENT, onRequest);
+    return () => window.removeEventListener(PLAYER_FULLSCREEN_EVENT, onRequest);
+  }, [toggleFullscreen]);
 
   // YouTube keyboard shortcuts while the pointer is over (or focus is inside) this player.
   useEffect(() => {
@@ -337,6 +357,29 @@ export function StreamControls({
       onOpenChange={setIssueOpen}
       hideTrigger
     />
+    {fullscreen && !tvMode && (
+      <div
+        className={cn(
+          "absolute inset-x-0 top-0 z-20 flex items-center gap-3 bg-gradient-to-b from-black/80 to-transparent px-3 pb-8 pt-3 transition-opacity duration-200 sm:px-6",
+          visible || menuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+        )}
+      >
+        <button
+          type="button"
+          onClick={() => void toggleFullscreen()}
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20"
+          aria-label="Exit full screen"
+        >
+          <ChevronLeft className="h-6 w-6" />
+        </button>
+        <p className="min-w-0 flex-1 truncate font-display text-lg uppercase tracking-wide text-white sm:text-2xl">
+          {channelLabel || "Live Stream"}
+        </p>
+        <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-red-600 px-2.5 py-1 text-[11px] font-extrabold tracking-[0.08em] text-white">
+          <span className="h-1.5 w-1.5 rounded-full bg-white" /> LIVE
+        </span>
+      </div>
+    )}
     <div
       className={cn(
         "absolute inset-x-0 bottom-0 z-20 select-none transition-opacity duration-200",
@@ -481,6 +524,25 @@ export function StreamControls({
           </button>
 
           <div className="flex-1" />
+
+          {onListen && !tvMode && (
+            <button
+              type="button"
+              onClick={onListen}
+              className={cn(
+                "mr-1 flex shrink-0 items-center gap-1.5 rounded-lg bg-white/10 font-bold text-white hover:bg-white/20",
+                compact ? "h-8 px-2 text-xs" : "h-10 px-3 text-[13px]"
+              )}
+              aria-label="Listen only: audio without the video"
+            >
+              <Headphones className="h-4 w-4" />
+              <span className={cn(compact && "hidden sm:inline")}>Listen</span>
+            </button>
+          )}
+
+          {!tvMode && source && (
+            <CastButton source={source} title={channelLabel} variant="icon" className={btn} />
+          )}
 
           <button
             ref={gearRef}

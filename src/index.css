@@ -1649,3 +1649,18 @@ p, li { line-height: 1.6; }
 .auth-modern input:focus { border-color: #FF5910 !important; }
 .auth-modern button[role="checkbox"] { border-color: rgb(255 255 255 / 0.35) !important; }
 .auth-modern button[role="checkbox"][data-state="checked"] { border-color: #FF5910 !important; background: #FF5910; }
+
+/* Listen mode: little bouncing audio bars under the headphones. */
+.mxf-eq span {
+  height: 30%;
+  animation: mxf-eq 0.9s ease-in-out infinite alternate;
+}
+.mxf-eq span:nth-child(odd) { animation-duration: 0.7s; }
+.mxf-eq.mxf-eq-paused span { animation-play-state: paused; }
+@keyframes mxf-eq {
+  from { height: 25%; }
+  to { height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mxf-eq span { animation: none; height: 60%; }
+}
