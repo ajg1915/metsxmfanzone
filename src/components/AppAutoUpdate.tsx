@@ -3,7 +3,7 @@ import { Download, Loader2, X } from "lucide-react";
 import { APP_FILES, useAppUpdate } from "@/lib/appUpdate";
 
 /**
- * Phone app only: when a newer app file is out, download it by itself as soon as the app opens and
+ * Phone and TV apps: when a newer app file is out, download it by itself as soon as the app opens and
  * hand it to Android, which shows its own "Do you want to update this app?" box (one tap: Update).
  * No uninstalling, no going to the website. Android never lets a sideloaded app replace itself without
  * that one tap, and the very first time it also asks to "Allow from this source".
@@ -30,7 +30,7 @@ export function AppAutoUpdate() {
     let listener: any;
     try {
       listener = await plugin.addListener?.("progress", (p: { percent: number }) => setPercent(p.percent));
-      const r = await plugin.install({ url: APP_FILES.phone.download });
+      const r = await plugin.install({ url: APP_FILES[update.kind ?? "phone"].download });
       setPhase(r?.status === "needs-permission" ? "needs-permission" : "ready");
     } catch {
       setPhase("failed");
@@ -40,7 +40,7 @@ export function AppAutoUpdate() {
   };
 
   useEffect(() => {
-    if (update.kind !== "phone" || !update.updateAvailable || started.current || !updater()) return;
+    if (!update.kind || !update.updateAvailable || started.current || !updater()) return;
     // Once per new version per app session.
     const key = `mxf-auto-update-${update.latest?.code}`;
     try {
@@ -66,11 +66,16 @@ export function AppAutoUpdate() {
   }, [phase]);
 
   if (hidden || phase === "idle" || phase === "ready") return null;
+  const tv = update.kind === "tv";
 
   return (
     <div
       role="status"
-      className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+84px)] z-[60] flex items-center gap-3 rounded-2xl border border-border bg-card/95 p-3 shadow-2xl backdrop-blur md:hidden"
+      className={
+        tv
+          ? "fixed bottom-8 right-8 z-[60] flex w-[460px] items-center gap-4 rounded-2xl border border-border bg-card/95 p-4 shadow-2xl"
+          : "fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+84px)] z-[60] flex items-center gap-3 rounded-2xl border border-border bg-card/95 p-3 shadow-2xl backdrop-blur md:hidden"
+      }
     >
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
         {phase === "downloading" ? <Loader2 className="h-5 w-5 animate-spin" /> : <Download className="h-5 w-5" />}
@@ -86,7 +91,15 @@ export function AppAutoUpdate() {
         )}
         {phase === "needs-permission" && (
           <p className="text-sm text-foreground">
-            <b>One-time step:</b> turn on <b>Allow from this source</b>, then come back. The update carries on by itself.
+            {tv ? (
+              <>
+                <b>One-time step:</b> turn on installs for <b>MetsXMFanZone TV</b>, then press Back. The update carries on by itself.
+              </>
+            ) : (
+              <>
+                <b>One-time step:</b> turn on <b>Allow from this source</b>, then come back. The update carries on by itself.
+              </>
+            )}
           </p>
         )}
         {phase === "failed" && <p className="text-sm text-foreground">The update didn't download.</p>}
