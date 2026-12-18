@@ -21,6 +21,12 @@ const permissions = [
   "android.permission.WAKE_LOCK",
   // Lets the app install its own updates (Android shows "Update this app?").
   "android.permission.REQUEST_INSTALL_PACKAGES",
+  // Casting: find Chromecast / Google TV devices on the home Wi-Fi.
+  "android.permission.ACCESS_NETWORK_STATE",
+  "android.permission.ACCESS_WIFI_STATE",
+  "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+  "android.permission.NEARBY_WIFI_DEVICES",
+  "android.permission.ACCESS_LOCAL_NETWORK",
 ];
 for (const name of permissions) {
   if (!xml.includes(name)) {
@@ -68,6 +74,10 @@ if (!xml.includes("android.permission.RECORD_AUDIO")) {
 }
 if (!xml.includes("OPTIONS_PROVIDER_CLASS_NAME") || !gradle.includes("play-services-cast-framework") || !xml.includes("ListenService") || !xml.includes("FOREGROUND_SERVICE_MEDIA_PLAYBACK")) {
   console.error("Background audio patch failed");
+  process.exit(1);
+}
+if (!xml.includes("NEARBY_WIFI_DEVICES")) {
+  console.error("Cast permission patch failed");
   process.exit(1);
 }
 if (!xml.includes("REQUEST_INSTALL_PACKAGES") || !xml.includes(".fileprovider")) {
