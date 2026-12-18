@@ -1,3 +1,4 @@
+import { AppAutoUpdate } from "@/components/AppAutoUpdate";
 import { useEffect, Suspense } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Toaster } from "@/components/ui/toaster";
@@ -315,6 +316,7 @@ const AppContent = () => {
       
       <PullToRefresh>
         <Toaster />
+        <AppAutoUpdate />
         <Sonner />
         {/* Removed: ExitIntentPopup, toasts, and the in-app LIVE NOW banner/popup. Live alerts go out by push and email only. */}
         <StreamExitDialog />
