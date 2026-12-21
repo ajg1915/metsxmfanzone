@@ -1,3 +1,4 @@
+import { FitImage } from "@/components/FitImage";
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -150,12 +151,7 @@ const BlogSection = () => {
             <article className="flex min-w-0 flex-col md:flex-row">
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-card md:aspect-auto md:min-h-[300px] md:w-1/2">
                 {highlightPost.featured_image_url ? (
-                  <img
-                    src={highlightPost.featured_image_url}
-                    alt={highlightPost.title}
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    onError={(e) => { const t = e.currentTarget; if (!t.dataset.fbk) { t.dataset.fbk = "1"; t.src = "/placeholder.svg"; } }}
-                  />
+                  <FitImage src={highlightPost.featured_image_url} alt={highlightPost.title} />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary/20 to-secondary/20">
                     <img src={logo} alt="" className="h-16 w-16 opacity-30" />
@@ -232,12 +228,7 @@ const BlogSection = () => {
             <article className="flex min-w-0 items-stretch gap-3 p-2.5 md:flex-col md:gap-0 md:p-0">
                 <div className="relative h-[84px] w-[112px] shrink-0 overflow-hidden rounded-lg bg-card md:aspect-video md:h-auto md:w-full md:rounded-none">
                   {post.featured_image_url ? (
-                    <img
-                      src={post.featured_image_url}
-                      alt={post.title}
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      onError={(e) => { const t = e.currentTarget; if (!t.dataset.fbk) { t.dataset.fbk = "1"; t.src = "/placeholder.svg"; } }}
-                    />
+                    <FitImage src={post.featured_image_url} alt={post.title} lazy />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/20 to-secondary/20">
                       <img src={logo} alt="" className="h-8 w-8 opacity-30" />

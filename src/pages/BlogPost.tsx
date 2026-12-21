@@ -1,3 +1,4 @@
+import { shareImageUrl } from "@/components/FitImage";
 import { useEffect, useState, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import SEOHead, { generateArticleSchema } from "@/components/SEOHead";
@@ -310,7 +311,7 @@ export default function BlogPost() {
         description={post.excerpt || post.title}
         canonical={canonicalUrl}
         ogType="article"
-        ogImage={post.featured_image_url}
+        ogImage={shareImageUrl(post.featured_image_url)}
         ogImageAlt={post.title}
         twitterCard="summary_large_image"
         publishedTime={post.published_at}

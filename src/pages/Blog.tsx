@@ -1,3 +1,4 @@
+import { FitImage } from "@/components/FitImage";
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -159,7 +160,7 @@ export default function Blog() {
                   className="relative mx-4 mt-3.5 block h-[196px] w-[calc(100%-2rem)] overflow-hidden rounded-[14px] border border-border/50 bg-card text-left"
                 >
                   {filteredPosts[0].featured_image_url && (
-                    <img src={filteredPosts[0].featured_image_url} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                    <FitImage src={filteredPosts[0].featured_image_url} />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/45 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 flex flex-col gap-[5px] px-3.5 pb-3.5">
@@ -180,7 +181,7 @@ export default function Blog() {
                     >
                       <div className="relative h-[78px] w-[104px] shrink-0 overflow-hidden rounded-[10px] border border-border/50 bg-gradient-to-br from-secondary/60 to-card">
                         {post.featured_image_url && (
-                          <img src={post.featured_image_url} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                          <FitImage src={post.featured_image_url} lazy />
                         )}
                       </div>
                       <div className="min-w-0">
@@ -240,12 +241,8 @@ export default function Blog() {
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       {filteredPosts[0].featured_image_url && (
-                        <div className="aspect-video md:aspect-auto md:h-full overflow-hidden">
-                          <img 
-                            src={filteredPosts[0].featured_image_url} 
-                            alt={filteredPosts[0].title}
-                            className="w-full h-full object-cover"
-                          />
+                        <div className="relative aspect-video md:aspect-auto md:h-full md:min-h-[300px] overflow-hidden">
+                          <FitImage src={filteredPosts[0].featured_image_url} alt={filteredPosts[0].title} />
                         </div>
                       )}
                       <div className={`p-6 flex flex-col justify-center ${!filteredPosts[0].featured_image_url ? 'md:col-span-2' : ''}`}>
@@ -287,12 +284,8 @@ export default function Blog() {
                         className="hover:shadow-lg transition-shadow cursor-pointer h-full"
                       >
                         {post.featured_image_url && (
-                          <div className="aspect-video overflow-hidden rounded-t-lg">
-                            <img 
-                              src={post.featured_image_url} 
-                              alt={post.title}
-                              className="w-full h-full object-cover"
-                            />
+                          <div className="relative aspect-video overflow-hidden rounded-t-lg">
+                            <FitImage src={post.featured_image_url} alt={post.title} lazy />
                           </div>
                         )}
                         <CardHeader>

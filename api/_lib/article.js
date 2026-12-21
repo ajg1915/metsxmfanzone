@@ -32,6 +32,14 @@ export function stripHtml(input) {
     .trim();
 }
 
+// The picture shown when an article is shared: the whole photo fitted into a 1200x630 card
+// (api/share-image.js), so social apps don't cut off tall or square photos.
+export function shareImage(url) {
+  const img = resolveImage(url);
+  if (img === FALLBACK_IMAGE) return img;
+  return `${SITE_URL}/api/share-image?src=${encodeURIComponent(img)}`;
+}
+
 export function resolveImage(url) {
   if (!url || String(url).startsWith("data:")) return FALLBACK_IMAGE;
   const fixed = String(url);
@@ -193,9 +201,10 @@ export function buildMetaTags(post, slug, { canonical } = {}) {
   <meta property="og:url" content="${escapeHtml(postUrl)}">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
-  <meta property="og:image" content="${escapeHtml(image)}">
-  <meta property="og:image:secure_url" content="${escapeHtml(image)}">
-  ${image === FALLBACK_IMAGE ? '<meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">' : ""}
+  <meta property="og:image" content="${escapeHtml(shareImage(post.featured_image_url))}">
+  <meta property="og:image:secure_url" content="${escapeHtml(shareImage(post.featured_image_url))}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${escapeHtml(headline)}">
   <meta property="og:locale" content="en_US">
   <meta name="author" content="Anthony Gennaro">
@@ -208,7 +217,7 @@ export function buildMetaTags(post, slug, { canonical } = {}) {
   <meta name="twitter:url" content="${escapeHtml(postUrl)}">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
-  <meta name="twitter:image" content="${escapeHtml(image)}">
+  <meta name="twitter:image" content="${escapeHtml(shareImage(post.featured_image_url))}">
   <link rel="alternate" type="application/rss+xml" title="MetsXMFanZone News" href="${SITE_URL}/rss.xml">
   <script type="application/ld+json">${jsonLd(schema)}</script>
   <script type="application/ld+json">${jsonLd(breadcrumbs)}</script>
