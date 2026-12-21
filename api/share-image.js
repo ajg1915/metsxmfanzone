@@ -4,7 +4,8 @@
 // stretched copy of itself, so nothing gets cut off.
 import { ImageResponse } from "@vercel/og";
 
-export const config = { runtime: "edge" };
+// Runs as a regular (Node) function: the picture library is too big for an Edge function.
+export const config = { runtime: "nodejs", maxDuration: 20 };
 
 // Only our own photos (no one can use this to make pictures from other sites).
 const ALLOWED_HOSTS = ["media.metsxmfanzone.com", "metsxmfanzone.com", "www.metsxmfanzone.com", "rdmrxeplasttewtlfetc.supabase.co"];
@@ -40,7 +41,7 @@ function imageSize(buf) {
   return null;
 }
 
-export default async function handler(req) {
+export async function GET(req) {
   const src = new URL(req.url).searchParams.get("src") || "";
   let url;
   try {
