@@ -45,7 +45,7 @@
         // Once drawn, never wait more than 4s more for data. The text page is never uncovered while
         // the app is still downloading; only if the app fails to start at all (20s) is it shown.
         if(r&&!window.__mxfRenderedAt)window.__mxfRenderedAt=now;
-        if((r&&(now-window.__mxfRenderedAt>4000||(active===0&&now-quietSince>500&&now-t0>600)))||(!r&&now-t0>20000)){hide();return;}
+        if((r&&(now-window.__mxfRenderedAt>4000||(active===0&&now-quietSince>500&&now-t0>(window.__mxfMinSplash||600))))||(!r&&now-t0>20000)){hide();return;}
         setTimeout(check,100);
       })();
     })();
@@ -272,6 +272,16 @@
 
   <body>
     <div id="boot-splash" aria-hidden="true"><img src="/metsxmfanzone-logo.png" alt="" /><p class="mxf-tagline">Ultimate Destination<br />Where The Fans Go</p></div>
+    <script>
+      // Christmas loading screen: the snow-and-lights video replaces the logo through Dec 26, 2026
+      // (until midnight New York time), then the normal logo screen comes back by itself.
+      (function(){
+        if(Date.now()>=Date.UTC(2026,11,27,5,0,0))return;
+        var el=document.getElementById("boot-splash");if(!el)return;
+        window.__mxfMinSplash=2500; // let the video show for a moment
+        el.innerHTML='<video src="/christmas-loading.mp4" autoplay muted loop playsinline preload="auto" style="width:min(100vw,100vh,560px);height:auto;display:block"></video>';
+      })();
+    </script>
     <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
     <script src="https://js.pusher.com/beams/2.1.0/push-notifications-cdn.js"></script>
