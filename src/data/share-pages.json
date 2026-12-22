@@ -14,6 +14,13 @@
     "image": "/share/blog.jpg?v=6"
   },
   {
+    "path": "/newspaper",
+    "label": "Newspaper",
+    "title": "Mets Newspaper: Every Article, Old-School | MetsXMFanZone",
+    "description": "Read every MetsXMFanZone Mets article the old way: a front page with the lead story and a wall of newspaper clippings from the archive.",
+    "image": "/share/blog.jpg?v=6"
+  },
+  {
     "path": "/community",
     "label": "Community",
     "title": "Mets Fan Community | MetsXMFanZone",

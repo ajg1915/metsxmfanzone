@@ -239,7 +239,7 @@ function buildPageBody(route, posts, ctx = {}) {
   const heading = String(route.title || '').replace(/\s*[|—–-]\s*MetsXMFanZone.*$/i, '').trim() || 'MetsXMFanZone';
   let extra = '';
   if (route.path === '/') extra = `<h2>Latest Mets news</h2>${postList(posts, 8)}<p><a href="${SITE_URL}/blog">All Mets news</a></p>`;
-  else if (route.path === '/blog') extra = postList(posts, 30);
+  else if (route.path === '/blog' || route.path === '/newspaper') extra = postList(posts, 30);
   else if (route.path === '/mets-game-recaps') extra = recapList(ctx.recaps) + `<h2>More Mets coverage</h2>${postList(posts, 6)}`;
   else if (route.path === '/mets-roster') extra = rosterTables(ctx.roster) + `<h2>Latest roster news</h2>${postList(posts, 6)}`;
   else if (route.path === '/install') extra = INSTALL_BODY;

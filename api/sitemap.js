@@ -11,6 +11,7 @@ import { SUPABASE_URL, SITE_URL, supabaseGet, fetchPublishedPosts } from "./_lib
 const MAIN_PAGES = [
   "/",
   "/blog",
+  "/newspaper",
   "/community",
   "/podcast",
   "/mets-game-recaps",
@@ -123,7 +124,7 @@ export default async function handler(req, res) {
   const newest = isoDate(posts[0]?.published_at || posts[0]?.updated_at);
   // The old 2026 schedule URL now redirects to 2027: make sure 2027 is listed.
   // Always list these (the shops and event pages aren't in the admin SEO list yet).
-  for (const must of ["/mets-schedule-2027", "/highlights", "/shop", "/merch", "/game-events", "/spring-training-live", "/podcast", "/blog"]) if (!pages.some((pg) => pg.path === must)) pages.push({ path: must, priority: 0.7, updated: null });
+  for (const must of ["/mets-schedule-2027", "/highlights", "/shop", "/merch", "/game-events", "/spring-training-live", "/podcast", "/blog", "/newspaper"]) if (!pages.some((pg) => pg.path === must)) pages.push({ path: must, priority: 0.7, updated: null });
   for (const pg of pages.filter((x) => keepInSitemap(x.path))) {
     const loc = pg.path === "/" ? `${SITE_URL}/` : `${SITE_URL}${pg.path}`;
     if (seen.has(loc)) continue;
@@ -132,8 +133,8 @@ export default async function handler(req, res) {
     const priority = pg.priority != null && !Number.isNaN(Number(pg.priority)) ? pg.priority : isHome ? 1.0 : 0.7;
     // Home and the blog index change whenever a new article goes up.
     // Pages added in code (shops, events...) have no stored date: use when they were last rebuilt.
-    const fresh = isHome || pg.path === "/blog" ? newest : isoDate(pg.updated) || PAGES_REBUILT;
-    lines.push(urlEntry(loc, fresh, priority, isHome || pg.path === "/blog" ? "daily" : "weekly"));
+    const fresh = isHome || pg.path === "/blog" || pg.path === "/newspaper" ? newest : isoDate(pg.updated) || PAGES_REBUILT;
+    lines.push(urlEntry(loc, fresh, priority, isHome || pg.path === "/blog" || pg.path === "/newspaper" ? "daily" : "weekly"));
   }
   for (const p of posts) {
     const slug = String(p?.slug ?? "").trim();

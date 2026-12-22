@@ -74,7 +74,7 @@ const SocialMediaBar = () => {
   };
 
   const isActive = (item: NavItem) =>
-    item.path === "/" ? location.pathname === "/" : location.pathname.startsWith(item.path);
+    item.path === "/" ? location.pathname === "/" : location.pathname.startsWith(item.path) || (item.path === "/blog" && location.pathname === "/newspaper");
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden">

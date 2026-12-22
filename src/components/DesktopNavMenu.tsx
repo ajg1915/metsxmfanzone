@@ -89,7 +89,7 @@ function Row({ e, onGo }: { e: Entry; onGo: (e: Entry) => void }) {
 
 function TopLink({ to, children, onClick }: { to: string; children: React.ReactNode; onClick?: () => void }) {
   const { pathname } = useLocation();
-  const active = to === "/" ? pathname === "/" : pathname.startsWith(to);
+  const active = to === "/" ? pathname === "/" : pathname.startsWith(to) || (to === "/blog" && pathname === "/newspaper");
   return (
     <NavMenu.Item>
       <NavMenu.Link asChild active={active}>

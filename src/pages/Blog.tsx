@@ -9,6 +9,7 @@ import { Search, Calendar, Tag, Rss, X } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
+import BlogTabs from "@/components/blog/BlogTabs";
 
 import { listPublishedArticles } from "@/lib/articlesApi";
 interface BlogPost {
@@ -109,6 +110,7 @@ export default function Blog() {
       
       <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 pt-12 md:pt-24 max-md:!pt-16 max-md:!pb-24 max-w-7xl">
         <div className="w-full">
+          <BlogTabs className="mb-5 md:mb-8" />
 
           {/* Phone layout */}
           <div className="-mx-4 md:hidden">

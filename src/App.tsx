@@ -87,6 +87,7 @@ const MSGNetwork = lazyWithRetry(() => import("./pages/MSGNetwork"), "page-msg-n
 const LiveStream = lazyWithRetry(() => import("./pages/LiveStream"), "page-live-stream");
 const NotFound = lazyWithRetry(() => import("./pages/NotFound"), "page-not-found");
 const Blog = lazyWithRetry(() => import("./pages/Blog"), "page-blog");
+const Newspaper = lazyWithRetry(() => import("./pages/Newspaper"), "page-newspaper");
 const BlogPost = lazyWithRetry(() => import("./pages/BlogPost"), "page-blog-post");
 const BlogRSS = lazyWithRetry(() => import("./pages/BlogRSS"), "page-blog-rss");
 const HelpCenter = lazyWithRetry(() => import("./pages/HelpCenter"), "page-help-center");
@@ -354,6 +355,7 @@ const AppContent = () => {
             <Route path="/dashboard/cancellation-status" element={<CancellationStatus />} />
 
             <Route path="/blog" element={<Blog />} />
+            <Route path="/newspaper" element={<Newspaper />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/blog/rss" element={<BlogRSS />} />
             <Route path="/help-center" element={<HelpCenter />} />
