@@ -206,7 +206,7 @@ export default function ShopProducts() {
                 <div><Label>Shipping weight (oz)</Label><Input inputMode="decimal" value={form.weight_oz} onChange={(e) => set("weight_oz", e.target.value)} /></div>
                 <div><Label>Order in shop (low first)</Label><Input inputMode="numeric" value={form.sort} onChange={(e) => set("sort", e.target.value)} /></div>
               </div>
-              <div className="flex items-center justify-between"><Label>Offer Christmas gift wrap</Label><Switch checked={form.gift_wrap} onCheckedChange={(v) => set("gift_wrap", v)} /></div>
+              <div className="flex items-center justify-between"><Label>Offer gift wrap</Label><Switch checked={form.gift_wrap} onCheckedChange={(v) => set("gift_wrap", v)} /></div>
               <div className="flex items-center justify-between"><Label>Show in the shop</Label><Switch checked={form.published} onCheckedChange={(v) => set("published", v)} /></div>
               <Button className="w-full" onClick={save} disabled={saving || uploading || filling}>{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : form.id ? "Save changes" : "Add product"}</Button>
             </div>

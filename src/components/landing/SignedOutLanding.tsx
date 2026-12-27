@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { sectionStyle, useFrontPageStyles, type SectionStyle } from "@/lib/frontPageSections";
+import { HolidayRibbon } from "@/components/HolidayRibbon";
 import metsLogo from "@/assets/metsxmfanzone-logo.png";
 import PlansSection from "@/components/landing/PlansSection";
 import LatestPostsSection from "@/components/landing/LatestPostsSection";
@@ -180,6 +181,8 @@ export default function SignedOutLanding() {
           ))}
         </div>
       </Section>
+
+      <HolidayRibbon />
 
       {/* Fans + podcast */}
       <Section

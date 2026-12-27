@@ -71,7 +71,7 @@ function ProductDialog({ p, onClose, onAdd }: { p: ShopProduct | null; onClose: 
                 </div>
               </div>
             ))}
-            {p.gift_wrap && <p className="mt-3 flex items-center gap-1.5 text-xs text-white/70"><Gift className="h-3.5 w-3.5 text-primary" /> Free Christmas gift wrap available at checkout</p>}
+            {p.gift_wrap && <p className="mt-3 flex items-center gap-1.5 text-xs text-white/70"><Gift className="h-3.5 w-3.5 text-primary" /> Free gift wrap available at checkout</p>}
             <button type="button" disabled={p.sold_out || !size}
               onClick={() => { onAdd({ slug: p.slug, title: p.title, size, qty: 1, price: p.price, image: p.images[0] || "" }); onClose(); }}
               className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary text-base font-extrabold text-primary-foreground disabled:bg-muted disabled:text-muted-foreground">
@@ -161,7 +161,7 @@ function CartDialog({ open, onClose, cart, setCart }: { open: boolean; onClose: 
               </div>
               <label className="flex cursor-pointer items-center gap-2 pt-1 text-sm">
                 <input type="checkbox" checked={gift} onChange={(e) => setGift(e.target.checked)} className="h-4 w-4 accent-[#FF5910]" />
-                <Gift className="h-4 w-4 text-primary" /> Wrap it as a Christmas gift (free)
+                <Gift className="h-4 w-4 text-primary" /> Wrap it as a gift (free)
               </label>
               {gift && <input className={field} maxLength={300} placeholder="Gift note (optional)" value={note} onChange={(e) => setNote(e.target.value)} />}
             </form>

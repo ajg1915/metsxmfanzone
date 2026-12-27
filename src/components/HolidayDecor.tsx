@@ -9,9 +9,12 @@ const SKIP = ["/admin", "/tv", "/live", "/metsxmfanzone", "/spring-training-live
 const FLAKES: Record<string, string[]> = {
   christmas: ["❄", "❅", "❆"],
   thanksgiving: ["🍂", "🍁", "🍂"],
+  newyear: ["✦", "★", "■"],
 };
+// New Year's confetti: site orange, white, light blue and gold.
+const CONFETTI = ["#FF5910", "#ffffff", "#6FA8FF", "#FFD166"];
 
-// Soft falling snow (Christmas) or leaves (Thanksgiving). Decorative only, never blocks taps.
+// Soft falling snow (Christmas), leaves (Thanksgiving) or confetti (New Year's). Decorative only, never blocks taps.
 // HolidayFall draws it; HolidayDecor decides where it shows on the website. The TV dashboard uses HolidayFall directly.
 export function HolidayFall({ count = 22, big = false }: { count?: number; big?: boolean }) {
   const { search } = useLocation();
@@ -53,8 +56,8 @@ export function HolidayFall({ count = 22, big = false }: { count?: number; big?:
             top: 0,
             left: `${p.left}%`,
             fontSize: p.size,
-            opacity: 0.55,
-            color: "#fff",
+            opacity: holiday === "newyear" ? 0.75 : 0.55,
+            color: holiday === "newyear" ? CONFETTI[i % CONFETTI.length] : "#fff",
             textShadow: holiday === "christmas" ? "0 0 4px rgba(120,170,255,.8)" : undefined,
             animation: `holiday-fall ${p.dur}s linear ${p.delay}s infinite`,
             ["--dx" as string]: `${p.drift}px`,

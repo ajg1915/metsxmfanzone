@@ -8,7 +8,9 @@ export function HolidayRibbon({ tv = false }: { tv?: boolean }) {
   const text =
     h === "thanksgiving"
       ? "🦃 Happy Thanksgiving from MetsXMFanZone 🍂"
-      : "🎄 Happy Holidays from MetsXMFanZone 🎅";
+      : h === "newyear"
+        ? "🎉 Happy New Year from MetsXMFanZone 🎆"
+        : "🎄 Happy Holidays from MetsXMFanZone 🎅";
   return (
     <div
       role="status"
