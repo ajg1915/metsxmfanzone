@@ -137,7 +137,8 @@ export default function FrontPageSections() {
         <p className="text-muted-foreground">Loading…</p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {FRONT_PAGE_SECTIONS.map((sec) => {
+          {/* Only the sections still on the visitor page (trimmed Dec 2026) */}
+          {FRONT_PAGE_SECTIONS.filter((s) => s.key === "features" || s.key === "plans").map((sec) => {
             const st = styles[sec.key] ?? {};
             return (
               <div key={sec.key} className="flex flex-col gap-3 rounded-xl border border-border/50 bg-card/70 p-4">

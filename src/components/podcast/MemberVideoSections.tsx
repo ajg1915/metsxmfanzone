@@ -15,7 +15,7 @@ import logo from "@/assets/metsxmfanzone-logo.png";
 
 const YOUTUBE_URL = "https://www.youtube.com/@MetsXMFanZonePodcast";
 
-type YtVideo = { id: string; title: string; published: string | null; thumbnail: string };
+export type YtVideo = { id: string; title: string; published: string | null; thumbnail: string };
 
 function timeAgo(iso: string | null) {
   if (!iso) return "";
@@ -33,7 +33,7 @@ function timeAgo(iso: string | null) {
 const thumbChain = (id: string, first?: string) =>
   [first, `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, `https://i.ytimg.com/vi/${id}/mqdefault.jpg`, logo].filter(Boolean) as string[];
 
-function VideoThumb({ id, first, alt, className, lazy = true }: { id: string; first?: string; alt: string; className: string; lazy?: boolean }) {
+export function VideoThumb({ id, first, alt, className, lazy = true }: { id: string; first?: string; alt: string; className: string; lazy?: boolean }) {
   const chain = thumbChain(id, first);
   const [i, setI] = useState(0);
   const next = () => setI((n) => Math.min(n + 1, chain.length - 1));
@@ -50,7 +50,7 @@ function VideoThumb({ id, first, alt, className, lazy = true }: { id: string; fi
   );
 }
 
-function Player({ video, onClose }: { video: YtVideo; onClose: () => void }) {
+export function Player({ video, onClose }: { video: YtVideo; onClose: () => void }) {
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", k);

@@ -36,7 +36,7 @@ const PodcastLivePlayer = lazyWithRetry(() => import("@/components/podcast/Podca
 
 const GamecastBanner = lazyWithRetry(() => import("@/components/GamecastBanner"), "home-gamecast-banner");
 const AppInstallSection = lazyWithRetry(() => import("@/components/AppInstallSection"), "home-app-install-section");
-const PhoneJoinSection = lazyWithRetry(() => import("@/components/landing/PhoneJoinSection"), "home-phone-join-section");
+const PastShowsSection = lazyWithRetry(() => import("@/components/landing/PastShowsSection"), "home-past-shows-section");
 const PlansSection = lazyWithRetry(() => import("@/components/landing/PlansSection"), "home-plans-section");
 const NewsletterSection = lazyWithRetry(() => import("@/components/NewsletterSection"), "home-newsletter-section");
 const OffseasonTracker = lazyWithRetry(() => import("@/components/OffseasonTracker"), "home-offseason-tracker");
@@ -317,11 +317,11 @@ const Index = () => {
         <div className="section-divider my-1" />
 
         {/* Join or install, with the follow links */}
-        {/* Phone visitors already see the plans above; they get the fan / podcast / join card instead */}
+        {/* Phone visitors already see the plans above; they get the past shows instead */}
         {phoneVisitor && (
-          <div data-guide="phone-join">
+          <div data-guide="past-shows" className="px-4">
             <Suspense fallback={null}>
-              <PhoneJoinSection />
+              <PastShowsSection />
             </Suspense>
           </div>
         )}
