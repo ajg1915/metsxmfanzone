@@ -1,26 +1,8 @@
 import { Link, useNavigate } from "react-router-dom";
 import { METSXMFANZONE_SOCIALS } from "@/components/SocialLinksSection";
 
-// The handful of links most fans want. Everything else lives in the site menu.
-const QUICK_LINKS: { label: string; to: string; file?: boolean }[] = [
-  { label: "Live", to: "/metsxmfanzone" },
-  { label: "News", to: "/blog" },
-  { label: "Podcast", to: "/podcast" },
-  { label: "Community", to: "/community" },
-  { label: "Schedule", to: "/mets-schedule-2027" },
-  { label: "Scores", to: "/mets-scores" },
-  { label: "RSS", to: "/rss.xml", file: true },
-  { label: "Highlights", to: "/highlights" },
-  { label: "Merch", to: "/merch" },
-  { label: "Plans", to: "/pricing" },
-  { label: "Get the app", to: "/install" },
-  { label: "Help", to: "/help-center" },
-];
-
 // MetsXMFanZone's parent company. Business, sponsor and partner contact goes here, not fan support.
 const ORANGE_AND_BLUE_MEDIA_URL = "https://ajg1915.github.io/orangeandbluemedia/";
-
-const linkCls = "flex min-h-[44px] items-center justify-center bg-[#0b1c35] px-1 text-center text-[13px] font-semibold leading-tight text-foreground/90 transition-colors hover:bg-[#12305c] hover:text-primary";
 
 const Footer = () => {
   const navigate = useNavigate();
@@ -53,24 +35,8 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Quick links */}
-        <nav aria-label="Footer" className="mt-4 grid grid-cols-4 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-6 lg:grid-cols-12">
-          {QUICK_LINKS.map((l) =>
-            l.file ? (
-              // The feed is a file from the server, so it needs a plain link, not an in-app route.
-              <a key={l.to} href={l.to} target="_blank" rel="noopener" title="MetsXMFanZone news feed (RSS)" className={linkCls}>
-                {l.label}
-              </a>
-            ) : (
-              <Link key={l.to} to={l.to} className={linkCls}>
-                {l.label}
-              </Link>
-            ),
-          )}
-        </nav>
-
         {/* Legal */}
-        <div className="mt-4 flex flex-col items-center gap-2 text-xs text-muted-foreground">
+        <div className="mt-4 flex flex-col items-center gap-2 border-t border-white/10 pt-4 text-xs text-muted-foreground">
           <div className="flex w-full flex-nowrap items-center justify-between gap-2 whitespace-nowrap text-[11px] sm:w-auto sm:justify-center sm:gap-4 sm:text-xs">
             <Link to="/privacy" className="transition-colors hover:text-primary">Privacy</Link>
             <Link to="/terms" className="transition-colors hover:text-primary">Terms</Link>
