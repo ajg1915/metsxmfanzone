@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
-import { usePlansConfig, formatPrice } from "@/lib/plansConfig";
 import type { CSSProperties, ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { sectionStyle, useFrontPageStyles, type SectionStyle } from "@/lib/frontPageSections";
 import { HolidayRibbon } from "@/components/HolidayRibbon";
 import metsLogo from "@/assets/metsxmfanzone-logo.png";
+import LightsOn from "@/components/landing/LightsOn";
 import PlansSection from "@/components/landing/PlansSection";
 import LatestPostsSection from "@/components/landing/LatestPostsSection";
 import HomeSpringTrackerSection from "@/components/HomeSpringTrackerSection";
@@ -106,7 +106,6 @@ const H2 = ({ children, className = "" }: { children: ReactNode; className?: str
 const LANDING_WALLPAPER = "/images/landing-wallpaper.jpg";
 
 export default function SignedOutLanding() {
-  const { config: plansCfg } = usePlansConfig();
   const { data: bgs = {} } = useFrontPageStyles();
   const { data: media } = useLandingMedia();
   // The TV picture chosen in the admin, otherwise the MetsXMFanZone fan wallpaper (never a stream thumbnail).
@@ -118,71 +117,13 @@ export default function SignedOutLanding() {
 
   return (
     <div className="bg-[#07101f] text-[#f2f5fa]">
-      {/* Hero */}
-      <Section
-        bg={bgs.hero}
-        className="px-4 pt-24 sm:px-6 sm:pt-28"
-        base={{
-          background:
-            "radial-gradient(60% 80% at 85% 20%, rgba(255,89,16,0.22), transparent 60%), radial-gradient(50% 70% at 0% 100%, rgba(30,80,160,0.35), transparent 60%), repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 44px), #07101f",
-        }}
-      >
-        <svg aria-hidden="true" viewBox="0 0 200 200" className="pointer-events-none absolute -bottom-48 -right-40 h-[520px] w-[520px] opacity-[0.14]">
-          <circle cx="100" cy="100" r="96" fill="#f2f5fa" />
-          <path d="M38 30 C70 70 70 130 38 170" fill="none" stroke="#e11d48" strokeWidth="4" strokeDasharray="7 6" />
-          <path d="M162 30 C130 70 130 130 162 170" fill="none" stroke="#e11d48" strokeWidth="4" strokeDasharray="7 6" />
-        </svg>
-        {/* Netflix-style backdrop: the TV channel picture or video fills the hero, fading into the page */}
-        {(tvPicture || tvVideo) && (
-          <div className="absolute inset-0" style={tvPictureStyle}>
-            {tvVideo && <TvVideo src={tvVideo} />}
-          </div>
-        )}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#07101f]/90 via-[#07101f]/55 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#07101f] to-transparent" />
-
-        <div className="relative mx-auto flex min-h-[clamp(520px,calc(100svh-9rem),820px)] max-w-[1400px] flex-col justify-center gap-5 pb-24">
-          <span className="inline-flex items-center gap-2 self-start rounded-full bg-[#e11d48]/20 px-3.5 py-1.5 text-sm font-bold uppercase tracking-wider text-[#ff8fa3]">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#e11d48]" /> Live every game day
-          </span>
-          <h1 className="max-w-[min(56rem,90%)] text-balance font-display text-[clamp(2.75rem,6.4vw,6.5rem)] uppercase leading-[0.95] text-white drop-shadow-lg">
-            Every Mets game. Every moment. With the fans.
-          </h1>
-          <p className="hero-description max-w-[min(40rem,90%)] text-[clamp(1.05rem,1.4vw,1.4rem)] leading-relaxed text-[#dbe4f1] drop-shadow">
-            Live games and our own MetsXMFanZone TV channel, full replays, highlights, the podcast and daily Mets news. On your phone, computer and TV.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link to="/auth?mode=signup" className="inline-flex min-h-[56px] items-center rounded-md bg-[#ff5910] px-8 text-[18px] font-bold text-white hover:opacity-90">
-              Join from {formatPrice(plansCfg.weekly.price)} a week
-            </Link>
-            <a href="#what" className="inline-flex min-h-[56px] items-center rounded-md bg-white/15 px-7 text-[18px] font-semibold text-white backdrop-blur-sm hover:bg-white/25">
-              See what's included
-            </a>
-          </div>
-          <p className="text-base text-[#dbe4f1]">
-            Already a member?{" "}
-            <Link to="/auth?mode=login" className="font-bold text-[#ff7a3d] hover:underline">
-              Sign in
-            </Link>
-          </p>
-          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#c4cfdf]">
-            <span>✓ Secure PayPal checkout</span>
-            <span>✓ Cancel anytime</span>
-            <span>✓ Phone, computer and TV</span>
-          </div>
-        </div>
-
-        {/* Channel row along the bottom of the hero */}
-        <div className="absolute inset-x-4 bottom-6 mx-auto flex max-w-[1400px] flex-wrap items-center gap-3 sm:inset-x-6">
-          <img src={metsLogo} alt="" className="h-9 w-auto" />
-          <span className="rounded-full bg-[#e11d48] px-2.5 py-0.5 text-[11px] font-extrabold">LIVE</span>
-          {["MetsXMFanZone", "Apple TV", "Prime Video", "Peacock"].map((c, i) => (
-            <span key={c} className={`rounded-md bg-black/55 px-3 py-1.5 text-sm font-semibold backdrop-blur-sm ${i === 0 ? "outline outline-2 outline-white" : ""}`}>{c}</span>
-          ))}
-        </div>
-      </Section>
+      {/* The "Lights On" opening */}
+      <LightsOn variant="home" />
 
       <HolidayRibbon />
+
+      {/* Latest articles, right under the opening */}
+      <LatestPostsSection />
 
       {/* Fans + podcast */}
       <Section
@@ -308,9 +249,6 @@ export default function SignedOutLanding() {
 
       {/* Spring Training (Mets Tracker removed) */}
       <HomeSpringTrackerSection />
-
-      {/* Latest blog posts */}
-      <LatestPostsSection />
 
       {/* Plans */}
       <PlansSection bg={bgs.plans} />

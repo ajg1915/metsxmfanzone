@@ -10,8 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { withTimeout } from "@/utils/asyncTimeout";
 import { isStaleBuildAuthError, recoverFromStaleBuild } from "@/utils/staleBuildRecovery";
 import { trackFailedLogin } from "@/utils/securityAlerts";
-import { useBackgroundSettings } from "@/hooks/useBackgroundSettings";
-import heroStadium from "@/assets/auth-citi-field.jpg";
+import LightsOn from "@/components/landing/LightsOn";
 
 const phoneRegex = /^(\+1)?[\s.-]?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/;
 const SIGNUP_DRAFT_KEY = "metsxm_signup_draft";
@@ -49,13 +48,6 @@ const Auth = () => {
   const mode = searchParams.get("mode") || "login";
   const isSignup = mode === "signup";
   const isRecovery = mode === "reset";
-  const { data: modeArtwork } = useBackgroundSettings(isSignup ? "auth_signup" : "auth_login");
-  // Dec 2026: the new Citi Field + badge photo is the background on sign-in and join.
-  // Only artwork picked in admin for "Sign in" or "Join" specifically replaces it.
-  const authArtwork = modeArtwork;
-  const heroImage = authArtwork?.background_type === "image"
-    ? authArtwork.background_value.trim().replace(/^url\((['"]?)(.*)\1\)$/, "$2")
-    : heroStadium;
 
   const [forgotPassword, setForgotPassword] = useState(false);
   const [signupStep, setSignupStep] = useState(1);
@@ -374,11 +366,10 @@ const Auth = () => {
   const subtitle = isRecovery
     ? "Choose a secure password for your account."
     : forgotPassword ? "We’ll send a secure reset link to your email."
-      : isSignup ? (signupStep === 1 ? "Create your free account. You'll choose a plan after confirming your email." : "Add your phone so we can reach you on game day.")
+      : isSignup ? (signupStep === 1 ? "Create your account. You'll choose a plan after confirming your email." : "Add your phone so we can reach you on game day.")
         : "Sign in to your MetsXMFanZone account.";
 
   const showTabs = !forgotPassword && !isRecovery;
-  const perks = ["Live shows & streams", "Watch on phone, computer & TV", "Cancel anytime"];
 
   return (
     <div className="auth-modern relative min-h-[100dvh] bg-[#050b18] text-white lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
@@ -389,30 +380,15 @@ const Auth = () => {
         <link rel="canonical" href="https://metsxmfanzone.com/auth" />
       </Helmet>
 
-      {/* Stadium panel: full height on computers, a short header on phones */}
-      <aside className="relative h-[200px] overflow-hidden sm:h-[240px] lg:sticky lg:top-0 lg:h-[100dvh]">
-        <img src={heroImage} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-[50%_50%] lg:origin-top lg:-translate-y-[9%] lg:scale-[1.04]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#050b18]/25 to-[#050b18] lg:bg-gradient-to-t lg:from-[#050b18] lg:via-[#050b18]/35 lg:to-transparent" />
-        <div className="absolute inset-y-0 right-0 hidden w-40 bg-gradient-to-r from-transparent to-[#050b18] lg:block" />
-                <Link to="/" className="absolute left-4 top-[max(1rem,env(safe-area-inset-top))] z-10 inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-xs font-semibold text-white/90 backdrop-blur-md hover:bg-black/50 lg:left-8 lg:top-8">
+      {/* "Lights On" ballpark: full height on computers, a header with the whole badge on phones */}
+      <aside className="relative">
+        <LightsOn variant="login" />
+        <Link to="/" className="absolute left-4 top-[max(1rem,env(safe-area-inset-top))] z-10 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-3 py-1.5 text-xs font-semibold text-white/90 hover:bg-black/60 lg:left-8 lg:top-8">
           <ArrowLeft className="h-3.5 w-3.5" /> Home
         </Link>
-        <div className="absolute inset-x-0 bottom-0 hidden p-8 xl:p-10 lg:block">
-          <h1 className="max-w-lg font-display text-4xl uppercase leading-[0.95] tracking-wide xl:text-5xl">
-            Your Mets home,<br /><span className="text-[#FF5910]">on every screen.</span>
-          </h1>
-          <p className="mt-4 max-w-md text-base leading-7 text-white/75">News, live shows, the community and streaming, all in one account.</p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {perks.map((p) => (
-              <span key={p} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold backdrop-blur-md">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#FF5910]" />{p}
-              </span>
-            ))}
-          </div>
-        </div>
       </aside>
 
-      <main className="relative z-10 -mt-6 flex min-w-0 justify-center px-4 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6 lg:mt-0 lg:items-center lg:py-12">
+      <main className="relative z-10 mt-4 flex min-w-0 justify-center px-4 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6 lg:mt-0 lg:items-center lg:py-12">
         <div className="w-full max-w-[440px]">
 
           <div className="rounded-[28px] border border-white/10 bg-white/[0.04] p-5 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)] backdrop-blur-xl sm:p-8 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-0">

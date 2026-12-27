@@ -2,6 +2,7 @@ import { Suspense, useEffect, useState } from "react";
 import SEOHead from "@/components/SEOHead";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
+import LightsOn from "@/components/landing/LightsOn";
 import { HolidayRibbon } from "@/components/HolidayRibbon";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -194,8 +195,11 @@ const Index = () => {
         </main>
       ) : (
       <main className="relative z-10 homepage-broadcast-feed">
-        <div className="hidden sm:block sm:h-[72px]" aria-hidden="true" />
-        <div data-guide="home-hero"><Hero /></div>
+        {user && <div className="hidden sm:block sm:h-[72px]" aria-hidden="true" />}
+        {/* Members keep the article slider; visitors get the "Lights On" opening */}
+        <div data-guide="home-hero">
+          {user ? <Hero /> : authLoading ? <div className="h-[calc(100svh-8.5rem)] min-h-[460px] bg-[#040a19]" aria-busy="true" /> : <LightsOn variant="home" />}
+        </div>
         <HolidayRibbon />
 
         {/* "How is the service?" for members after 3 days (hides itself otherwise) */}
@@ -224,6 +228,15 @@ const Index = () => {
             </Suspense>
           </div>
         )}
+
+        {/* Latest articles, right under Live Streams (visitors have no Live Streams, so right under the opening) */}
+        <div data-guide="blog">
+          <LazySection fallback={<SectionSkeleton />}>
+            <Suspense fallback={<SectionSkeleton />}>
+              <BlogSection />
+            </Suspense>
+          </LazySection>
+        </div>
 
         {/* Today's lineup (hidden until turned on in Admin > Lineup Card) */}
         <div data-guide="lineup-row">
@@ -271,18 +284,7 @@ const Index = () => {
           </div>
         )}
 
-        <div className="section-divider my-1" />
-
-        {/* Latest articles */}
-        <div data-guide="blog">
-          <LazySection fallback={<SectionSkeleton />}>
-            <Suspense fallback={<SectionSkeleton />}>
-              <BlogSection />
-            </Suspense>
-          </LazySection>
-        </div>
-
-        {/* Offseason tracker, right under the articles: signed-out visitors only */}
+        {/* Offseason tracker: signed-out visitors only */}
         {!authLoading && !user && (
           <div data-guide="offseason-tracker">
             <Suspense fallback={<SectionSkeleton />}>

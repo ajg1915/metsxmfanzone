@@ -1,0 +1,74 @@
+/* "Lights On" opening: stadium lights switch on, a ball flies through, the badge lands. Plays once per visit,
+   and only transform and opacity move, so it stays smooth on phones. */
+.lo { position: relative; overflow: hidden; background: #040a19; color: #fff; }
+.lo-scene, .lo-dim, .lo-shade, .lo-flash, .lo-ball { position: absolute; inset: 0; pointer-events: none; }
+.lo-scene svg { display: block; }
+.lo-dim { background: #02060f; opacity: 0; animation: lo-dim 2.1s linear both; }
+@keyframes lo-dim { 0%, 18% { opacity: .86; } 20%, 36% { opacity: .62; } 38%, 54% { opacity: .4; } 56%, 76% { opacity: .18; } 80%, 100% { opacity: 0; } }
+.lo-lamp { animation: lo-lamp .5s both; }
+.lo-beam { animation: lo-lamp .5s both, lo-breathe 5s ease-in-out 5s infinite; }
+@keyframes lo-lamp { 0% { opacity: 0; } 20% { opacity: 1; } 35% { opacity: .25; } 55%, 100% { opacity: 1; } }
+@keyframes lo-breathe { 50% { opacity: .62; } }
+.lo-ball { opacity: 0; animation: lo-fly .85s cubic-bezier(.3, .1, .6, 1) 2.2s both; }
+.lo-ball i { position: absolute; left: calc(50% - 23px); top: calc(50% - 23px); width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 40%, #cfd6e2); }
+.lo-ball b { position: absolute; right: 50%; top: calc(50% - 13px); width: 300px; height: 26px; border-radius: 99px; background: linear-gradient(90deg, #ff591000, #ff5910 70%, #ffd0a8); }
+@keyframes lo-fly { 0% { opacity: 1; transform: translate(-75%, 62%) rotate(-24deg); } 96% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--bx), var(--by)) rotate(-24deg); } }
+.lo-flash { opacity: 0; background: radial-gradient(circle at var(--fx) var(--fy), #fff, #ffb27a 22%, #ff591000 60%); animation: lo-flash .7s 3.05s both; }
+@keyframes lo-flash { 0% { opacity: 0; } 18% { opacity: .95; } 100% { opacity: 0; } }
+.lo-badge { animation: lo-land .6s cubic-bezier(.2, 1.5, .4, 1) 2.95s both; }
+.lo-badge img { display: block; width: 100%; height: auto; }
+@keyframes lo-land { 0% { opacity: 0; transform: scale(2.3) rotate(-9deg); } 55% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+.lo-txt > * { animation: lo-up .6s both; }
+.lo-txt > :nth-child(1) { animation-delay: 3.4s; } .lo-txt > :nth-child(2) { animation-delay: 3.55s; } .lo-txt > :nth-child(3) { animation-delay: 3.7s; }
+.lo-txt > :nth-child(4) { animation-delay: 3.85s; } .lo-txt > :nth-child(5) { animation-delay: 4s; }
+@keyframes lo-up { from { opacity: 0; transform: translateY(22px); } }
+.lo-txt h1 { font-family: "Bebas Neue", Barlow, system-ui, sans-serif; font-weight: 400; text-transform: uppercase; line-height: .94; text-wrap: balance; margin: 0; }
+.lo-cta { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 12px; background: #d43700; color: #fff; font-size: 17px; font-weight: 700; box-shadow: 0 10px 36px -8px #ff5910b3; }
+.lo-cta:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.lo-cta::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 70px; background: linear-gradient(90deg, #fff0, #ffffff90, #fff0); transform: translateX(-120px) skewX(-18deg); animation: lo-shine 5s 5s infinite; }
+@keyframes lo-shine { 0% { transform: translateX(-120px) skewX(-18deg); } 22%, 100% { transform: translateX(620px) skewX(-18deg); } }
+.lo-count { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; text-align: center; background: #050d1fd9; border: 1px solid #ffffff2e; border-radius: 14px; padding: 8px; }
+.lo-count p { grid-column: 1 / -1; font-weight: 700; font-size: 14px; }
+.lo-count b { display: block; font: 400 32px/1 "Bebas Neue", Barlow, sans-serif; font-variant-numeric: tabular-nums; }
+.lo-count span { font-size: 13px; color: #c5d3ea; }
+
+/* phones: badge on top, words at the bottom */
+.lo-home { height: calc(100svh - 8.5rem); min-height: 690px; max-height: 800px; }
+.lo-home .lo-badge { position: absolute; top: 78px; left: 50%; width: clamp(150px, 50vw, 208px); margin-left: calc(clamp(150px, 50vw, 208px) / -2); }
+.lo-home .lo-shade { top: 31%; background: linear-gradient(#050d1f00, #050d1fd9 26%, #050d1ff0 40%, #050d1f); }
+.lo-home .lo-txt { position: absolute; left: 18px; right: 18px; bottom: 14px; max-width: 440px; margin-inline: auto; text-align: center; }
+.lo-home h1 { font-family: Oswald, "Bebas Neue", sans-serif; font-weight: 700; font-style: italic; letter-spacing: -.02em; line-height: 1; font-size: clamp(30px, 9.6vw, 42px); }
+.lo-home .lo-sub { margin: 8px 0 14px; font-size: 16px; line-height: 1.4; font-weight: 500; color: #e4ecfa; }
+.lo-home .lo-member { min-height: 44px; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+/* tablets and computers: words on the left, badge on the right */
+@media (min-width: 768px) {
+  .lo-home { height: clamp(620px, calc(100svh - 3rem), 860px); min-height: 0; max-height: none; }
+  .lo-home .lo-badge { top: calc(50% + 28px); right: 7%; left: auto; width: min(38vw, 64svh, 520px); margin: 0; translate: 0 -50%; }
+  .lo-home .lo-shade { top: 0; background: linear-gradient(90deg, #050d1ff5 12%, #050d1fb0 42%, #050d1f00 66%); }
+  .lo-home .lo-txt { left: max(4.5vw, calc(50% - 700px)); right: auto; bottom: clamp(28px, 6vh, 64px); width: min(46vw, 580px); max-width: none; margin: 0; text-align: left; }
+  .lo-home h1 { font-family: "Bebas Neue", Barlow, sans-serif; font-weight: 400; font-style: normal; letter-spacing: 0; line-height: .94; font-size: clamp(44px, 6.3vw, 92px); }
+  .lo-cta { display: inline-flex; min-width: 300px; min-height: 56px; padding: 0 32px; border-radius: 6px; background: #ff5910; font-size: 18px; }
+  .lo-home .lo-sub { font-size: clamp(16px, 1.5vw, 20px); }
+  .lo-home .lo-member { justify-content: flex-start; }
+  .lo-count b { font-size: 40px; }
+}
+
+/* sign-in and join pages */
+.lo-login { height: 290px; }
+.lo-login .lo-badge { position: absolute; left: 50%; top: 58px; width: 200px; margin-left: -100px; }
+.lo-login .lo-txt { display: none; }
+@media (min-width: 640px) { .lo-login { height: 340px; } .lo-login .lo-badge { width: 250px; margin-left: -125px; } }
+@media (min-width: 1024px) {
+  .lo-login { position: sticky; top: 0; height: 100dvh; }
+  .lo-login .lo-badge { top: 13%; width: min(29vw, 50vh); margin-left: calc(min(29vw, 50vh) / -2); }
+  .lo-login .lo-shade { top: 52%; background: linear-gradient(#050b1800, #050b18); }
+  .lo-login .lo-txt { display: block; position: absolute; inset: auto 40px 44px; text-align: center; }
+  .lo-login h1 { font-size: clamp(38px, 4.2vw, 62px); }
+  .lo-login .lo-sub { margin-top: 10px; font-size: 18px; color: #e4ecfa; }
+}
+
+/* Held dark until the loading screen is gone, then it plays. "still" = already seen on this visit. */
+.lo-wait *, .lo-wait *::after { animation-play-state: paused !important; }
+.lo-still *:not(.lo-beam), .lo-still *::after { animation: none !important; }
+.lo-still .lo-beam { animation: lo-breathe 5s ease-in-out 1s infinite !important; }
+@media (prefers-reduced-motion: reduce) { .lo *, .lo *::after { animation: none !important; } }
