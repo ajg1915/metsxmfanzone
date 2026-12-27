@@ -350,7 +350,7 @@ export default function BlogPost() {
                 <img 
                   src={post.featured_image_url} 
                   alt={post.title}
-                  className="w-full h-auto rounded-lg"
+                  className="max-h-[82svh] w-full h-auto rounded-lg object-cover object-[50%_5%]"
                 />
               </div>
             )}

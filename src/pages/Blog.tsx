@@ -163,7 +163,7 @@ export default function Blog() {
                 >
                   {/* Headline goes under the photo, never on top of a face */}
                   {filteredPosts[0].featured_image_url && (
-                    <div className="relative aspect-video overflow-hidden">
+                    <div className="relative aspect-[4/3] overflow-hidden">
                       <FitImage src={filteredPosts[0].featured_image_url} />
                     </div>
                   )}
@@ -245,7 +245,7 @@ export default function Blog() {
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       {filteredPosts[0].featured_image_url && (
-                        <div className="relative aspect-video md:aspect-auto md:h-full md:min-h-[300px] overflow-hidden">
+                        <div className="relative aspect-[4/3] md:aspect-auto md:h-full md:min-h-[380px] overflow-hidden">
                           <FitImage src={filteredPosts[0].featured_image_url} alt={filteredPosts[0].title} />
                         </div>
                       )}
@@ -288,7 +288,7 @@ export default function Blog() {
                         className="hover:shadow-lg transition-shadow cursor-pointer h-full"
                       >
                         {post.featured_image_url && (
-                          <div className="relative aspect-video overflow-hidden rounded-t-lg">
+                          <div className="relative aspect-[3/2] overflow-hidden rounded-t-lg">
                             <FitImage src={post.featured_image_url} alt={post.title} lazy />
                           </div>
                         )}

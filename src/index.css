@@ -298,10 +298,6 @@ All colors MUST be HSL.
   }
 
   @media (max-width: 639px) {
-    .homepage-broadcast-feed {
-      padding-bottom: 5.5rem;
-    }
-
     .homepage-broadcast-feed section:not(.home-hero-shell) {
       padding-top: 1rem;
       padding-bottom: 1rem;

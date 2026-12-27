@@ -33,7 +33,6 @@ export const GUIDE_SECTIONS: { key: string; label: string; path: string; group: 
   { group: "Home sections", key: "lineup-row", label: "Today's Lineup", path: "/" },
   { group: "Home sections", key: "spring-training", label: "Spring Training", path: "/" },
   { group: "Home sections", key: "spring-watch-live", label: "Spring Training · Watch live link", path: "/" },
-  { group: "Home sections", key: "scores", label: "Scores strip", path: "/" },
   { group: "Home sections", key: "game-series", label: "Game Series", path: "/" },
   { group: "Home sections", key: "sports-networks", label: "Included Premium Services (TV mode strip)", path: "/" },
   { group: "Home sections", key: "plans", label: "Plans (phone visitors)", path: "/" },

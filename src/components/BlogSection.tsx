@@ -149,7 +149,7 @@ const BlogSection = () => {
           >
             <Link to={`/blog/${highlightPost.slug}`} className="block">
             <article className="flex min-w-0 flex-col md:flex-row">
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-card md:aspect-auto md:min-h-[300px] md:w-1/2">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-card md:aspect-auto md:min-h-[380px] md:w-1/2">
                 {highlightPost.featured_image_url ? (
                   <FitImage src={highlightPost.featured_image_url} alt={highlightPost.title} />
                 ) : (
@@ -158,14 +158,14 @@ const BlogSection = () => {
                   </div>
                 )}
                 
-                <div className="absolute left-3 top-3">
+                <div className="absolute bottom-3 left-3">
                   <Badge className="border-0 bg-primary px-2 py-0.5 text-xs text-primary-foreground shadow-lg">
                     <Sparkles className="mr-1 h-3 w-3" />
                     Featured
                   </Badge>
                 </div>
                 {isFresh(highlightPost.published_at || highlightPost.created_at) && (
-                  <NewBadge kind="article" className="absolute right-3 top-3" />
+                  <NewBadge kind="article" className="absolute bottom-3 right-3" />
                 )}
               </div>
                 {/* phones: title goes under the picture, never on top of a face */}
@@ -226,7 +226,7 @@ const BlogSection = () => {
             >
               <Link to={`/blog/${post.slug}`} className="block">
             <article className="flex min-w-0 items-stretch gap-3 p-2.5 md:flex-col md:gap-0 md:p-0">
-                <div className="relative h-[84px] w-[112px] shrink-0 overflow-hidden rounded-lg bg-card md:aspect-video md:h-auto md:w-full md:rounded-none">
+                <div className="relative h-[84px] w-[112px] shrink-0 overflow-hidden rounded-lg bg-card md:aspect-[3/2] md:h-auto md:w-full md:rounded-none">
                   {post.featured_image_url ? (
                     <FitImage src={post.featured_image_url} alt={post.title} lazy />
                   ) : (
@@ -235,7 +235,7 @@ const BlogSection = () => {
                     </div>
                   )}
                   {isFresh(post.published_at || post.created_at) && (
-                    <NewBadge kind="article" small className="absolute left-1 top-1" />
+                    <NewBadge kind="article" small className="absolute bottom-1 left-1" />
                   )}
                 </div>
 

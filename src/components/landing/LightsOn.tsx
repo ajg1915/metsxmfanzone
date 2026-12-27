@@ -96,7 +96,7 @@ export default function LightsOn({ variant }: { variant: "home" | "login" }) {
         <p className="lo-sub">Live shows, streams, the podcast and daily Mets news.</p>
         {variant === "home" && (
           <>
-            <Link to="/auth?mode=signup" className="lo-cta">Join from {formatPrice(config.weekly.price)} a week</Link>
+            <Link to="/auth?mode=signup" className="lo-cta">Join for {formatPrice(config.premium.price)} a month</Link>
             <p className="lo-member">Already a member?&nbsp;<Link to="/auth?mode=login" className="py-2 font-extrabold underline">Log in</Link></p>
             <Countdown />
           </>

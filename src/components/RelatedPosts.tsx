@@ -51,7 +51,7 @@ export default function RelatedPosts({ currentPostId, category, tags }: RelatedP
           <Link key={post.id} to={`/blog/${post.slug}`} className="group">
             <Card className="h-full hover:border-primary/30 transition-all overflow-hidden">
               {post.featured_image_url && (
-                <div className="relative aspect-video overflow-hidden">
+                <div className="relative aspect-[3/2] overflow-hidden">
                   <FitImage src={post.featured_image_url} alt={post.title} lazy />
                 </div>
               )}

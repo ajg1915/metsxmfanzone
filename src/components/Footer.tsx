@@ -1,5 +1,4 @@
 import { Link, useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
 import { METSXMFANZONE_SOCIALS } from "@/components/SocialLinksSection";
 
 // The handful of links most fans want. Everything else lives in the site menu.
@@ -14,32 +13,31 @@ const QUICK_LINKS: { label: string; to: string; file?: boolean }[] = [
   { label: "Highlights", to: "/highlights" },
   { label: "Merch", to: "/merch" },
   { label: "Plans", to: "/pricing" },
+  { label: "Get the app", to: "/install" },
   { label: "Help", to: "/help-center" },
 ];
 
 // MetsXMFanZone's parent company. Business, sponsor and partner contact goes here, not fan support.
 const ORANGE_AND_BLUE_MEDIA_URL = "https://ajg1915.github.io/orangeandbluemedia/";
 
+const linkCls = "flex min-h-[44px] items-center justify-center bg-[#0b1c35] px-1 text-center text-[13px] font-semibold leading-tight text-foreground/90 transition-colors hover:bg-[#12305c] hover:text-primary";
+
 const Footer = () => {
   const navigate = useNavigate();
 
   return (
-    <motion.footer
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-      className="relative border-t border-border/60 bg-card/80 backdrop-blur-md"
-    >
-      <div className="container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-10 pb-24 md:py-14">
+    // Same colors as the bottom bar, so the page runs straight into it. "sticky top-[100vh]" keeps the footer at the
+    // bottom of the screen on short pages, with nothing showing under it.
+    <footer className="sticky top-[100vh] z-10 border-t border-primary/50 bg-gradient-to-b from-[#0d2342] to-[#07111d]">
+      <div className="mx-auto max-w-[1240px] px-4 pb-[calc(5.25rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 md:px-8 md:pb-8 md:pt-8">
         {/* Brand, socials, app */}
-        <div className="flex flex-col items-center gap-3 text-center md:gap-6 md:flex-row md:justify-between md:text-left">
+        <div className="flex items-center justify-between gap-3">
           <div>
             <h3 className="text-lg font-bold text-primary">MetsXMFanZone</h3>
-            <p className="mt-0.5 text-sm text-muted-foreground">Fan-run coverage of the New York Mets</p>
+            <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">Fan-run coverage of the New York Mets</p>
           </div>
 
-          <div className="flex items-center gap-1" aria-label="Follow MetsXMFanZone">
+          <div className="flex shrink-0 items-center" aria-label="Follow MetsXMFanZone">
             {METSXMFANZONE_SOCIALS.map(({ name, url, Icon }) => (
               <a
                 key={name}
@@ -56,15 +54,15 @@ const Footer = () => {
         </div>
 
         {/* Quick links */}
-        <nav aria-label="Footer" className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-y border-border/50 py-3 md:mt-8 md:gap-x-6 md:py-5">
+        <nav aria-label="Footer" className="mt-4 grid grid-cols-4 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-6 lg:grid-cols-12">
           {QUICK_LINKS.map((l) =>
             l.file ? (
               // The feed is a file from the server, so it needs a plain link, not an in-app route.
-              <a key={l.to} href={l.to} target="_blank" rel="noopener" title="MetsXMFanZone news feed (RSS)" className="text-sm text-foreground/80 transition-colors hover:text-primary">
+              <a key={l.to} href={l.to} target="_blank" rel="noopener" title="MetsXMFanZone news feed (RSS)" className={linkCls}>
                 {l.label}
               </a>
             ) : (
-              <Link key={l.to} to={l.to} className="text-sm text-foreground/80 transition-colors hover:text-primary">
+              <Link key={l.to} to={l.to} className={linkCls}>
                 {l.label}
               </Link>
             ),
@@ -72,7 +70,7 @@ const Footer = () => {
         </nav>
 
         {/* Legal */}
-        <div className="mt-3 flex flex-col items-center gap-1.5 text-xs md:mt-5 md:gap-2 text-muted-foreground">
+        <div className="mt-4 flex flex-col items-center gap-2 text-xs text-muted-foreground">
           <div className="flex w-full flex-nowrap items-center justify-between gap-2 whitespace-nowrap text-[11px] sm:w-auto sm:justify-center sm:gap-4 sm:text-xs">
             <Link to="/privacy" className="transition-colors hover:text-primary">Privacy</Link>
             <Link to="/terms" className="transition-colors hover:text-primary">Terms</Link>
@@ -124,7 +122,7 @@ const Footer = () => {
           </p>
         </div>
       </div>
-    </motion.footer>
+    </footer>
   );
 };
 

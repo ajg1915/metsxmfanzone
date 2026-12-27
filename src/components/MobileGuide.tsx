@@ -32,7 +32,7 @@ export function useUnseenGuideItems(): GuideItem[] {
     window.addEventListener("mxfz:guide-seen", h);
     return () => window.removeEventListener("mxfz:guide-seen", h);
   }, []);
-  return (data || []).filter((i) => i.highlight_new && seen[i.id] !== i.updated_at);
+  return (data || []).filter((i) => i.highlight_new && i.section !== "scores" && seen[i.id] !== i.updated_at);
 }
 
 
@@ -206,7 +206,9 @@ export default function MobileGuide() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const { data: items = [], device } = useGuideItems();
+  const { data: allItems = [], device } = useGuideItems();
+  // The scores strip was taken off the home page (Dec 2026), so skip any guide item that still points at it.
+  const items = allItems.filter((i) => i.section !== "scores");
   const unseen = useUnseenGuideItems();
   const { search } = useLocation();
   const picking = new URLSearchParams(search).get("guidepick") === "1";

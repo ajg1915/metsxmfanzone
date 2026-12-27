@@ -89,7 +89,7 @@ export default function MetsGameRecaps() {
           ) : (
             <article className="space-y-8">
               {r.hero_image_url && (
-                <img src={r.hero_image_url} alt={r.title} className="w-full h-auto rounded-lg" />
+                <img src={r.hero_image_url} alt={r.title} className="max-h-[82svh] w-full h-auto rounded-lg object-cover object-[50%_5%]" />
               )}
               <div className="flex flex-wrap gap-2">
                 {r.result && (

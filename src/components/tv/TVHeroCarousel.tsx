@@ -65,7 +65,7 @@ export function TVHeroCarousel({ slides }: TVHeroCarouselProps) {
           key={slide.id}
           src={slide.image}
           alt=""
-          className={`absolute right-0 top-0 h-full w-[74%] ${slide.kind === "article" ? "object-contain object-right" : "object-cover"} animate-in fade-in duration-700`}
+          className={`absolute right-0 top-0 h-full w-[74%] ${slide.kind === "article" ? "object-cover object-[50%_5%]" : "object-cover"} animate-in fade-in duration-700`}
         />
       )}
       {/* Fade to the page colour on the left and bottom so the text always reads */}

@@ -6,7 +6,6 @@ import LightsOn from "@/components/landing/LightsOn";
 import { HolidayRibbon } from "@/components/HolidayRibbon";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
-import NYScoresStrip from "@/components/NYScoresStrip";
 import SportsNetworksStrip from "@/components/tv/SportsNetworksStrip";
 
 
@@ -245,14 +244,32 @@ const Index = () => {
           </Suspense>
         </div>
 
-        {/* Spring Training, right under Live Streams, then the scores */}
+        {/* Spring Training, then the premium services */}
         <div data-guide="spring-training">
           <Suspense fallback={<SectionSkeleton />}>
             <SpringTrainingSection />
           </Suspense>
         </div>
 
-        <div data-guide="scores"><NYScoresStrip /></div>
+        {/* Included Premium Services, under Spring Training; it takes that spot once Spring Training is over */}
+        {member && (
+          <div data-guide="related-streams">
+            <LazySection fallback={<SectionSkeleton />}>
+              <Suspense fallback={<SectionSkeleton />}>
+                <RelatedStreamsSection />
+              </Suspense>
+            </LazySection>
+          </div>
+        )}
+
+        {/* Offseason tracker: signed-out visitors only */}
+        {!authLoading && !user && (
+          <div data-guide="offseason-tracker">
+            <Suspense fallback={<SectionSkeleton />}>
+              <OffseasonTracker />
+            </Suspense>
+          </div>
+        )}
 
         {/* Game series: every Mets series, one card each */}
         {member && (
@@ -270,25 +287,6 @@ const Index = () => {
           <div data-guide="plans">
             <Suspense fallback={<SectionSkeleton />}>
               <PlansSection />
-            </Suspense>
-          </div>
-        )}
-
-        {member && (
-          <div data-guide="related-streams">
-            <LazySection fallback={<SectionSkeleton />}>
-              <Suspense fallback={<SectionSkeleton />}>
-                <RelatedStreamsSection />
-              </Suspense>
-            </LazySection>
-          </div>
-        )}
-
-        {/* Offseason tracker: signed-out visitors only */}
-        {!authLoading && !user && (
-          <div data-guide="offseason-tracker">
-            <Suspense fallback={<SectionSkeleton />}>
-              <OffseasonTracker />
             </Suspense>
           </div>
         )}
@@ -340,7 +338,7 @@ const Index = () => {
       </main>
       )}
       {/* Newsletter signup, above the footer for everyone */}
-      <div className="relative z-10 mb-16 sm:mb-20">
+      <div className="relative z-10">
         <div data-guide="newsletter">
           <LazySection fallback={<SectionSkeleton height="h-48" />}>
             <Suspense fallback={<SectionSkeleton height="h-48" />}>

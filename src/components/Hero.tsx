@@ -25,17 +25,14 @@ interface HeroSlide {
 }
 
 /**
- * Article photo in the hero: the WHOLE photo is shown in `boxClass` (faces are never cut off), and a blurred
- * copy of it fills the rest of the hero. Only the blurred copy zooms.
+ * Article photo in the hero: it fills `boxClass`, centered and held near the top so faces stay in view, and its
+ * edges fade into the page. No blurred bars at the sides.
  */
-function HeroPhoto({ src, lazy, active, boxClass, fitClass }: { src: string; lazy: boolean; active: boolean; boxClass: string; fitClass: string }) {
+function HeroPhoto({ src, lazy, boxClass, fade }: { src: string; lazy: boolean; boxClass: string; fade: string }) {
   return (
     <div className="absolute inset-0 overflow-hidden bg-[#07111d]">
-      <div className="absolute -inset-8 opacity-60 blur-2xl">
-        <img src={src} alt="" aria-hidden="true" loading={lazy ? "lazy" : "eager"} className={`h-full w-full object-cover ${active ? "mx-hero-zoom" : ""}`} />
-      </div>
-      <div className={`absolute ${boxClass}`}>
-        <img src={src} alt="" loading={lazy ? "lazy" : "eager"} className={`h-full w-full object-contain ${fitClass}`} />
+      <div className={`absolute ${boxClass}`} style={{ maskImage: fade, WebkitMaskImage: fade }}>
+        <img src={src} alt="" loading={lazy ? "lazy" : "eager"} className="h-full w-full object-cover object-[50%_5%]" />
       </div>
     </div>
   );
@@ -198,7 +195,7 @@ const Hero = () => {
             ) : /\.(mp4|webm|mov|m4v)(\?|$)/i.test(sl.image) ? (
               <video src={sl.image} autoPlay muted loop playsInline preload={i === current ? "auto" : "metadata"} className="absolute inset-0 h-full w-full object-cover" />
             ) : (
-              <HeroPhoto src={sl.image} lazy={i !== 0} active={i === current} boxClass="inset-x-0 top-[76px] h-[40%]" fitClass="object-center" />
+              <HeroPhoto src={sl.image} lazy={i !== 0} boxClass="inset-x-0 top-[70px] h-[52%]" fade="linear-gradient(to bottom, #000 72%, transparent)" />
             )}
           </div>
         ))}
@@ -324,7 +321,7 @@ const Hero = () => {
                   );
                 }
                 return url ? (
-                  <HeroPhoto src={url} lazy={index !== 0} active={current === index} boxClass="inset-y-0 right-0 w-[72%]" fitClass="object-right-top lg:object-right" />
+                  <HeroPhoto src={url} lazy={index !== 0} boxClass="inset-y-0 right-0 w-[72%]" fade="linear-gradient(to right, transparent, #000 34%)" />
                 ) : (
                   <div className="absolute inset-0 bg-gradient-to-br from-[#0b3e75] to-[#07111d]" />
                 );

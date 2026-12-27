@@ -205,6 +205,9 @@ export function SpringTrainingSection() {
   const upcoming = games.filter((g) => +new Date(g.date) > now - 6 * 3_600_000);
   const first = games[0];
   const days = daysUntil(first?.date ?? FALLBACK_OPENER, now);
+  // Once the last Spring Training game has been played, this row goes away and the premium services move into its place.
+  const over = games.length > 0 ? upcoming.length === 0 : now > Date.UTC(SEASON, 3, 5);
+  if (over) return null;
 
   return (
     <section className="relative py-6 sm:py-8" aria-label="Spring Training">

@@ -7,7 +7,7 @@ export interface TVRailItem {
   badge?: string;
   subtitle?: string;
   isLive?: boolean;
-  /** "contain": logos and portraits, whole image with a margin. "whole": article photos, edge to edge but never cropped. */
+  /** "contain": logos and portraits, whole image with a margin. "whole": article photos, fill the card and keep the top (faces) in view. */
   fit?: "cover" | "contain" | "whole";
   bg?: string;
 }
@@ -69,7 +69,7 @@ export function TVContentRail({ title, note, items: rawItems, accent, onItemClic
                 src={item.thumbnail}
                 alt=""
                 loading="lazy"
-                className={item.fit === "contain" ? "h-full w-full object-contain p-[6%]" : item.fit === "whole" ? "h-full w-full object-contain" : "h-full w-full object-cover"}
+                className={item.fit === "contain" ? "h-full w-full object-contain p-[6%]" : item.fit === "whole" ? "h-full w-full object-cover object-[50%_5%]" : "h-full w-full object-cover"}
               />
               {item.badge && (
                 <span
