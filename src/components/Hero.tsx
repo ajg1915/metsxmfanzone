@@ -24,6 +24,23 @@ interface HeroSlide {
   show_reminder: boolean | null;
 }
 
+/**
+ * Article photo in the hero: the WHOLE photo is shown in `boxClass` (faces are never cut off), and a blurred
+ * copy of it fills the rest of the hero. Only the blurred copy zooms.
+ */
+function HeroPhoto({ src, lazy, active, boxClass, fitClass }: { src: string; lazy: boolean; active: boolean; boxClass: string; fitClass: string }) {
+  return (
+    <div className="absolute inset-0 overflow-hidden bg-[#07111d]">
+      <div className="absolute -inset-8 opacity-60 blur-2xl">
+        <img src={src} alt="" aria-hidden="true" loading={lazy ? "lazy" : "eager"} className={`h-full w-full object-cover ${active ? "mx-hero-zoom" : ""}`} />
+      </div>
+      <div className={`absolute ${boxClass}`}>
+        <img src={src} alt="" loading={lazy ? "lazy" : "eager"} className={`h-full w-full object-contain ${fitClass}`} />
+      </div>
+    </div>
+  );
+}
+
 const HERO_SLIDE_MS = 15000;
 
 const Hero = () => {
@@ -181,11 +198,11 @@ const Hero = () => {
             ) : /\.(mp4|webm|mov|m4v)(\?|$)/i.test(sl.image) ? (
               <video src={sl.image} autoPlay muted loop playsInline preload={i === current ? "auto" : "metadata"} className="absolute inset-0 h-full w-full object-cover" />
             ) : (
-              <img src={sl.image} alt="" loading={i === 0 ? "eager" : "lazy"} className={`absolute inset-0 h-full w-full object-cover object-[50%_8%] origin-top ${i === current ? "mx-hero-zoom" : ""}`} />
+              <HeroPhoto src={sl.image} lazy={i !== 0} active={i === current} boxClass="inset-x-0 top-[76px] h-[40%]" fitClass="object-center" />
             )}
           </div>
         ))}
-        <div className="absolute inset-0" style={{ backgroundImage: "linear-gradient(to bottom, hsl(var(--background) / 0.25) 0%, hsl(var(--background) / 0) 20%, hsl(var(--background) / 0.35) 45%, hsl(var(--background) / 0.92) 75%, hsl(var(--background)) 100%)" }} />
+        <div className="absolute inset-0" style={{ backgroundImage: "linear-gradient(to bottom, hsl(var(--background) / 0.25) 0%, hsl(var(--background) / 0) 14%, hsl(var(--background) / 0) 45%, hsl(var(--background) / 0.92) 75%, hsl(var(--background)) 100%)" }} />
 
         <div className="absolute inset-x-5 bottom-3 flex flex-col">
           {user ? (
@@ -307,17 +324,14 @@ const Hero = () => {
                   );
                 }
                 return url ? (
-                  <div
-                    className={`absolute inset-0 bg-cover bg-[center_top] bg-no-repeat origin-top ${current === index ? "mx-hero-zoom" : ""}`}
-                    style={{ backgroundImage: `url(${url})` }}
-                  />
+                  <HeroPhoto src={url} lazy={index !== 0} active={current === index} boxClass="inset-y-0 right-0 w-[72%]" fitClass="object-right-top lg:object-right" />
                 ) : (
                   <div className="absolute inset-0 bg-gradient-to-br from-[#0b3e75] to-[#07111d]" />
                 );
               })()}
 
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/45 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/20 to-transparent" />
 
               {/* Content overlay — bottom-left like Netflix */}
               <div

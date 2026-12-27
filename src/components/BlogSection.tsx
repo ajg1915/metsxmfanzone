@@ -157,7 +157,7 @@ const BlogSection = () => {
                     <img src={logo} alt="" className="h-16 w-16 opacity-30" />
                   </div>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-card/40" />
+                
                 <div className="absolute left-3 top-3">
                   <Badge className="border-0 bg-primary px-2 py-0.5 text-xs text-primary-foreground shadow-lg">
                     <Sparkles className="mr-1 h-3 w-3" />
@@ -167,8 +167,9 @@ const BlogSection = () => {
                 {isFresh(highlightPost.published_at || highlightPost.created_at) && (
                   <NewBadge kind="article" className="absolute right-3 top-3" />
                 )}
-                {/* phones: title sits on the picture */}
-                <div className="absolute inset-x-0 bottom-0 min-w-0 p-3.5 md:hidden">
+              </div>
+                {/* phones: title goes under the picture, never on top of a face */}
+                <div className="min-w-0 p-3.5 pb-0 md:hidden">
                   {highlightPost.category && (
                     <Badge className="mb-1.5 border-0 bg-white/20 px-2 py-0 text-[11px] text-white backdrop-blur-sm">
                       {highlightPost.category}
@@ -178,7 +179,6 @@ const BlogSection = () => {
                     {highlightPost.title}
                   </h3>
                 </div>
-              </div>
 
               {/* tablets / desktop: text beside the picture */}
               <div className="hidden min-w-0 flex-1 flex-col justify-center p-6 md:flex">

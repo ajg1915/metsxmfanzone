@@ -494,7 +494,7 @@ export default function DraftEditor() {
         <div className="space-y-2">
           <p className={label}>COVER IMAGE</p>
           {form.featured_image_url ? (
-            <img src={form.featured_image_url} alt="" className="h-48 w-full rounded-2xl object-cover" />
+            <img src={form.featured_image_url} alt="" className="h-48 w-full rounded-2xl bg-black/30 object-contain" />
           ) : (
             <div className="flex h-40 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/35 bg-[#14223F] px-4 text-center text-slate-300">
               <ImagePlus className="h-8 w-8" />
@@ -685,7 +685,6 @@ export default function DraftEditor() {
 
       <ImageCropDialog
         file={cropReq?.file ?? null}
-        defaultAspect={cropReq?.kind === "cover" ? 16 / 9 : null}
         coverMode={cropReq?.kind === "cover"}
         onCancel={() => setCropReq(null)}
         onDone={(cropped) => { const k = cropReq?.kind ?? "inline"; setCropReq(null); void finishUpload(cropped, k); }}

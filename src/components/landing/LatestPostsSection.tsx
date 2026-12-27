@@ -1,3 +1,4 @@
+import { FitImage } from "@/components/FitImage";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -46,8 +47,8 @@ export default function LatestPostsSection({ bg }: { bg?: SectionStyle }) {
         <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))]">
           {posts.map((p) => (
             <Link key={p.id} to={`/blog/${p.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1a2e] hover:border-[#ff5910]/60">
-              <div className="aspect-video bg-gradient-to-br from-[#1b3d6b] to-[#13233d]">
-                {p.featured_image_url && <img src={p.featured_image_url} alt="" loading="lazy" className="h-full w-full object-cover" />}
+              <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-[#1b3d6b] to-[#13233d]">
+                {p.featured_image_url && <FitImage src={p.featured_image_url} lazy />}
               </div>
               <div className="flex flex-1 flex-col gap-2 p-4">
                 <h3 className="line-clamp-3 text-[17px] font-bold leading-snug text-white">{p.title}</h3>

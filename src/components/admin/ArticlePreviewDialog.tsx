@@ -69,7 +69,7 @@ export default function ArticlePreviewDialog({
           >
             <article className={cn(device === "phone" ? "p-4" : device === "tablet" ? "p-6" : "p-10")}>
               {featuredImage && (
-                <img src={featuredImage} alt="" className="w-full aspect-video object-cover rounded-lg mb-4" />
+                <img src={featuredImage} alt="" className="w-full h-auto rounded-lg mb-4" />
               )}
               <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-1">{category}</p>
               <h1 className={cn("font-bold leading-tight mb-2", device === "phone" ? "text-2xl" : "text-4xl")}>

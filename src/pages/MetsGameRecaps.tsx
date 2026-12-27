@@ -1,3 +1,4 @@
+import { FitImage, shareImageUrl } from "@/components/FitImage";
 import { useParams, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useQuery } from "@tanstack/react-query";
@@ -68,7 +69,7 @@ export default function MetsGameRecaps() {
           description={r?.summary || "Mets game recap"}
           canonical={`https://metsxmfanzone.com/mets-game-recaps/${encodeURIComponent(slug)}`}
           ogType="article"
-          ogImage={r?.hero_image_url || "/share/mets-game-recaps.jpg?v=6"}
+          ogImage={shareImageUrl(r?.hero_image_url) || "/share/mets-game-recaps.jpg?v=6"}
           ogImageAlt={r?.title || "Mets game recap"}
           publishedTime={r?.published_at || undefined}
         />
@@ -88,7 +89,7 @@ export default function MetsGameRecaps() {
           ) : (
             <article className="space-y-8">
               {r.hero_image_url && (
-                <img src={r.hero_image_url} alt={r.title} className="w-full rounded-lg aspect-video object-cover" />
+                <img src={r.hero_image_url} alt={r.title} className="w-full h-auto rounded-lg" />
               )}
               <div className="flex flex-wrap gap-2">
                 {r.result && (
@@ -155,11 +156,9 @@ export default function MetsGameRecaps() {
               <Link key={r.id} to={`/mets-game-recaps/${r.slug}`} className="group">
                 <Card className="overflow-hidden bg-card/90 backdrop-blur hover:shadow-[0_0_24px_-6px_hsl(var(--primary)/0.5)] transition-all h-full">
                   {r.hero_image_url ? (
-                    <img
-                      src={r.hero_image_url}
-                      alt={r.title}
-                      className="w-full aspect-video object-cover group-hover:scale-[1.02] transition-transform"
-                    />
+                    <div className="relative w-full aspect-video overflow-hidden">
+                      <FitImage src={r.hero_image_url} alt={r.title} lazy />
+                    </div>
                   ) : (
                     <div className="w-full aspect-video bg-gradient-to-br from-primary/30 to-orange-500/30 flex items-center justify-center">
                       <Trophy className="w-10 h-10 text-primary-foreground/70" />

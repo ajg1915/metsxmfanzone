@@ -1,3 +1,4 @@
+import { FitImage } from "@/components/FitImage";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -50,13 +51,8 @@ export default function RelatedPosts({ currentPostId, category, tags }: RelatedP
           <Link key={post.id} to={`/blog/${post.slug}`} className="group">
             <Card className="h-full hover:border-primary/30 transition-all overflow-hidden">
               {post.featured_image_url && (
-                <div className="aspect-video overflow-hidden">
-                  <img
-                    src={post.featured_image_url}
-                    alt={post.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    loading="lazy"
-                  />
+                <div className="relative aspect-video overflow-hidden">
+                  <FitImage src={post.featured_image_url} alt={post.title} lazy />
                 </div>
               )}
               <CardContent className="p-4">

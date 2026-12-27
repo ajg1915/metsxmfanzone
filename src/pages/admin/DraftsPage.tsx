@@ -234,7 +234,7 @@ export default function DraftsPage({
           {published.map((p) => (
             <li key={p.id} className="space-y-2.5 rounded-2xl border border-white/10 bg-[#14223F] p-3">
               {p.featured_image_url ? (
-                <img src={p.featured_image_url} alt="" loading="lazy" className="h-32 w-full rounded-xl object-cover" />
+                <img src={p.featured_image_url} alt="" loading="lazy" className="h-32 w-full rounded-xl bg-black/30 object-contain" />
               ) : (
                 <div className="flex h-24 w-full items-center justify-center rounded-xl bg-[#1b2d52] text-slate-400">
                   <ImageIcon className="h-7 w-7" />

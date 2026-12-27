@@ -159,13 +159,15 @@ export default function Blog() {
               <>
                 <Link
                   to={`/blog/${filteredPosts[0].slug}`}
-                  className="relative mx-4 mt-3.5 block h-[196px] w-[calc(100%-2rem)] overflow-hidden rounded-[14px] border border-border/50 bg-card text-left"
+                  className="relative mx-4 mt-3.5 block w-[calc(100%-2rem)] overflow-hidden rounded-[14px] border border-border/50 bg-card text-left"
                 >
+                  {/* Headline goes under the photo, never on top of a face */}
                   {filteredPosts[0].featured_image_url && (
-                    <FitImage src={filteredPosts[0].featured_image_url} />
+                    <div className="relative aspect-video overflow-hidden">
+                      <FitImage src={filteredPosts[0].featured_image_url} />
+                    </div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/45 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 flex flex-col gap-[5px] px-3.5 pb-3.5">
+                  <div className="flex flex-col gap-[5px] px-3.5 pb-3.5 pt-3">
                     <span className="text-[11px] font-extrabold tracking-[0.2em] text-primary">FEATURED</span>
                     <span className="line-clamp-3 text-[23px] font-bold uppercase italic leading-[1.05] text-foreground" style={{ fontFamily: "'Oswald','Bebas Neue',sans-serif" }}>
                       {filteredPosts[0].title}

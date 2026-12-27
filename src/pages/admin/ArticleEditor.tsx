@@ -1,3 +1,4 @@
+import { FitImage } from "@/components/FitImage";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -351,7 +352,6 @@ export default function ArticleEditor() {
       }} />
       <ImageCropDialog
         file={cropReq?.file ?? null}
-        defaultAspect={cropReq?.kind === "featured" ? 16 / 9 : null}
         coverMode={cropReq?.kind === "featured"}
         onCancel={() => setCropReq(null)}
         onDone={(cropped) => { const k = cropReq?.kind ?? "inline"; setCropReq(null); void finishImage(cropped, k); }}
@@ -494,7 +494,7 @@ export default function ArticleEditor() {
                 </Button>
               </div>
               {form.featured_image_url && (
-                <img src={form.featured_image_url} alt="" className="w-full max-h-48 rounded-md object-cover" />
+                <img src={form.featured_image_url} alt="" className="w-full max-h-48 rounded-md bg-muted object-contain" />
               )}
             </div>
           </>
@@ -568,8 +568,8 @@ export default function ArticleEditor() {
               <p className="text-[11px] font-medium text-muted-foreground mb-2">How it looks when shared</p>
               <div className="rounded-lg border border-border/40 overflow-hidden">
                 {form.featured_image_url && (
-                  <div className="aspect-[1200/630] bg-muted overflow-hidden">
-                    <img src={form.featured_image_url} alt="" className="w-full h-full object-cover" />
+                  <div className="relative aspect-[1200/630] bg-muted overflow-hidden">
+                    <FitImage src={form.featured_image_url} />
                   </div>
                 )}
                 <div className="p-2.5 bg-background/50">

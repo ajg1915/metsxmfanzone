@@ -471,7 +471,7 @@ export default function WriterArticleEditor() {
                   <img 
                     src={featuredImageUrl} 
                     alt="Featured" 
-                    className="w-32 h-20 object-cover rounded-lg"
+                    className="w-32 h-20 bg-muted object-contain rounded-lg"
                   />
                 )}
                 <label className="cursor-pointer">
@@ -624,7 +624,6 @@ export default function WriterArticleEditor() {
 
       <ImageCropDialog
         file={cropFile}
-        defaultAspect={16 / 9}
         coverMode
         onCancel={() => setCropFile(null)}
         onDone={(cropped) => { setCropFile(null); void uploadFeatured(cropped); }}

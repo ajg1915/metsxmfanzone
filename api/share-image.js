@@ -1,44 +1,38 @@
 // /api/share-image?src=<photo url> — the picture Facebook, X, iMessage, WhatsApp, etc. show for a shared
 // article. Those apps cut every link picture to a wide 1200x630 box, so a tall or square phone photo
-// loses heads and feet. Here the WHOLE photo is placed in the middle of a 1200x630 card, over a dimmed,
-// stretched copy of itself, so nothing gets cut off.
-import { ImageResponse } from "@vercel/og";
+// loses heads and feet. Here the WHOLE photo is placed in the middle of a 1200x630 card, over a blurred,
+// dimmed copy of itself, so nothing gets cut off. Handles JPG, PNG, WebP, GIF and AVIF, and phone photos
+// saved sideways (EXIF rotation).
+import sharp from "sharp";
 
-// Runs as a regular (Node) function: the picture library is too big for an Edge function.
 export const config = { runtime: "nodejs", maxDuration: 20 };
 
 // Only our own photos (no one can use this to make pictures from other sites).
+// Keep in step with OWN_IMAGE_HOSTS in api/_lib/article.js and src/components/FitImage.tsx.
 const ALLOWED_HOSTS = ["media.metsxmfanzone.com", "metsxmfanzone.com", "www.metsxmfanzone.com", "rdmrxeplasttewtlfetc.supabase.co"];
 const W = 1200;
 const H = 630;
+const BAR = 8; // orange line along the bottom; the photo sits above it
+const FALLBACK = "https://metsxmfanzone.com/og-image.png?v=5";
 
-function toDataUrl(buf, type) {
-  let bin = "";
-  const bytes = new Uint8Array(buf);
-  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-  return `data:${type};base64,${btoa(bin)}`;
-}
-
-// Width and height straight from the file header (JPEG or PNG).
-function imageSize(buf) {
-  const b = new Uint8Array(buf);
-  if (b[0] === 0x89 && b[1] === 0x50) {
-    const v = new DataView(buf);
-    return { w: v.getUint32(16), h: v.getUint32(20) };
-  }
-  if (b[0] === 0xff && b[1] === 0xd8) {
-    let i = 2;
-    while (i < b.length) {
-      if (b[i] !== 0xff) { i++; continue; }
-      const m = b[i + 1];
-      const len = (b[i + 2] << 8) | b[i + 3];
-      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) {
-        return { h: (b[i + 5] << 8) | b[i + 6], w: (b[i + 7] << 8) | b[i + 8] };
-      }
-      i += 2 + len;
-    }
-  }
-  return null;
+export async function makeCard(input) {
+  // Turn the photo upright first, then work from that.
+  const upright = await sharp(input, { failOn: "none" })
+    .rotate()
+    .resize(1600, 1600, { fit: "inside", withoutEnlargement: true })
+    .flatten({ background: "#07111d" })
+    .png({ compressionLevel: 1 })
+    .toBuffer();
+  const photo = await sharp(upright).resize(W, H - BAR, { fit: "inside" }).png({ compressionLevel: 1 }).toBuffer({ resolveWithObject: true });
+  const backdrop = await sharp(upright).resize(W, H, { fit: "cover" }).blur(28).modulate({ brightness: 0.5 }).toBuffer();
+  const bar = { create: { width: W, height: BAR, channels: 3, background: "#FF5910" } };
+  return sharp(backdrop)
+    .composite([
+      { input: photo.data, left: Math.round((W - photo.info.width) / 2), top: Math.round((H - BAR - photo.info.height) / 2) },
+      { input: bar, left: 0, top: H - BAR },
+    ])
+    .jpeg({ quality: 86, mozjpeg: true })
+    .toBuffer();
 }
 
 export async function GET(req) {
@@ -53,63 +47,15 @@ export async function GET(req) {
     return new Response("Not our picture", { status: 400 });
   }
 
-  const res = await fetch(url.toString());
-  if (!res.ok) return Response.redirect("https://metsxmfanzone.com/og-image.png?v=5", 302);
-  const type = (res.headers.get("content-type") || "").split(";")[0].trim();
-  const buf = await res.arrayBuffer();
-  const size = imageSize(buf);
-  // Anything we can't draw (WebP and the like): share the photo as it is.
-  if (!size || !/^image\/(jpeg|jpg|png)$/.test(type)) return Response.redirect(url.toString(), 302);
-
-  // Already wide like a share card: use it as is, a little cropping is fine.
-  const ratio = size.w / size.h;
-  const photo = toDataUrl(buf, type === "image/jpg" ? "image/jpeg" : type);
-
-  // Fit the whole photo inside the card.
-  const scale = Math.min(W / size.w, H / size.h);
-  const pw = Math.round(size.w * scale);
-  const ph = Math.round(size.h * scale);
-
-  const node = {
-    type: "div",
-    props: {
-      style: { width: W, height: H, display: "flex", position: "relative", backgroundColor: "#07111d", overflow: "hidden" },
-      children: [
-        ratio < 1.75
-          ? {
-              type: "img",
-              props: {
-                src: photo,
-                width: W,
-                height: Math.round((W / size.w) * size.h),
-                style: { position: "absolute", left: 0, top: Math.round((H - (W / size.w) * size.h) / 2), opacity: 0.35 },
-              },
-            }
-          : null,
-        {
-          type: "div",
-          props: { style: { position: "absolute", left: 0, top: 0, width: W, height: H, backgroundColor: "rgba(7,17,29,0.45)" } },
-        },
-        {
-          type: "img",
-          props: {
-            src: photo,
-            width: pw,
-            height: ph,
-            style: { position: "absolute", left: Math.round((W - pw) / 2), top: Math.round((H - ph) / 2), boxShadow: "0 10px 40px rgba(0,0,0,0.6)" },
-          },
-        },
-        {
-          type: "div",
-          props: { style: { position: "absolute", left: 0, bottom: 0, width: W, height: 8, backgroundColor: "#FF5910" } },
-        },
-      ].filter(Boolean),
-    },
-  };
-
-  return new ImageResponse(node, {
-    width: W,
-    height: H,
-    headers: { "Cache-Control": "public, max-age=86400, s-maxage=31536000, immutable" },
-  });
+  try {
+    const res = await fetch(url.toString());
+    if (!res.ok) return Response.redirect(FALLBACK, 302);
+    const card = await makeCard(Buffer.from(await res.arrayBuffer()));
+    return new Response(card, {
+      headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=86400, s-maxage=31536000, immutable" },
+    });
+  } catch (e) {
+    console.error("share-image failed", url.toString(), e?.message);
+    return Response.redirect(url.toString(), 302);
+  }
 }

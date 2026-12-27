@@ -1,3 +1,4 @@
+import { FitImage } from "@/components/FitImage";
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { getStoryBgStyle } from "@/lib/storyBackgrounds";
@@ -797,12 +798,8 @@ const Community = () => {
                     {item.type === 'blog' ? (
                       <div>
                         {item.featured_image_url && (
-                          <Link to={`/blog/${item.slug}`} className="relative block">
-                            <img
-                              src={item.featured_image_url}
-                              alt={item.title}
-                              className="w-full h-52 sm:h-64 object-cover"
-                            />
+                          <Link to={`/blog/${item.slug}`} className="relative block aspect-video w-full overflow-hidden">
+                            <FitImage src={item.featured_image_url} alt={item.title} lazy />
                             {isNewItem && (
                               <span className="absolute top-3 left-3 rounded-full bg-[#c93b00] text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1">
                                 New article

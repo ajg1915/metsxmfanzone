@@ -1,3 +1,4 @@
+import { FitImage } from "@/components/FitImage";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -248,9 +249,9 @@ const CommunityPreviewSection = () => {
               className={cardClass}
             >
               <div className={frameClass}>
-                <div className="aspect-video relative bg-gradient-to-br from-muted to-secondary">
+                <div className="aspect-video relative overflow-hidden bg-gradient-to-br from-muted to-secondary">
                   {article.featured_image_url && (
-                    <img src={article.featured_image_url} alt="" loading="lazy" className="w-full h-full object-cover" />
+                    <FitImage src={article.featured_image_url} lazy />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-70" />
                   {articleIsNew && <NewBadge kind="article" className="absolute top-2 left-2" />}
@@ -311,12 +312,12 @@ const CommunityPreviewSection = () => {
               aria-label={`Post by ${authorName(post)}`}
             >
               <div className={frameClass}>
-                <div className="aspect-video relative bg-gradient-to-br from-secondary via-muted to-background">
+                <div className="aspect-video relative overflow-hidden bg-gradient-to-br from-secondary via-muted to-background">
                   {post.image_url ? (
                     isVideoUrl(post.image_url) ? (
                       <video src={`${post.image_url}#t=0.1`} muted playsInline preload="metadata" className="w-full h-full object-cover" />
                     ) : (
-                      <img src={post.image_url} alt="" loading="lazy" className="w-full h-full object-cover" />
+                      <FitImage src={post.image_url} lazy />
                     )
                   ) : (
                     post.content && (

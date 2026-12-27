@@ -32,7 +32,7 @@ export default async function handler(req, res) {
         const title = cleanText(post.title) || "Untitled";
         // Full article for feed readers: picture on top, then the story, then a link back.
         const fullHtml = [
-          image ? `<p><img src="${escapeHtml(image)}" alt="${escapeHtml(title)}" width="1200" height="630" /></p>` : "",
+          image ? `<p><img src="${escapeHtml(image)}" alt="${escapeHtml(title)}" /></p>` : "",
           sanitizeArticleHtml(post.content) || `<p>${escapeHtml(description)}</p>`,
           `<p><a href="${escapeHtml(link)}">Read it on MetsXMFanZone</a></p>`,
         ].join("\n");

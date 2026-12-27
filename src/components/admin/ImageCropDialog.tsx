@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Loader2, RotateCcw, RotateCw } from "lucide-react";
 
 /**
- * Crop an image before it is uploaded. Opens when `file` is set.
+ * Check an image before it is uploaded. Opens when `file` is set. Starts on the WHOLE photo, so nothing is
+ * cut off unless the person picks a shape or drags a corner.
  * - onDone gets the cropped image as a JPEG File (max 1600px wide)
  * - onCancel closes without uploading anything
  * - coverMode: article cover photos are saved at least 1200px wide, the size
@@ -18,7 +19,7 @@ const MIN_CROP = 48; // smallest crop side, in source pixels
 const EDGE_ROOM = 24; // space kept around the photo so the corner handles stay visible
 
 const SHAPES: { label: string; aspect: number | null }[] = [
-  { label: "Free", aspect: null },
+  { label: "Whole photo", aspect: null },
   { label: "16:9", aspect: 16 / 9 },
   { label: "Share card", aspect: 1200 / 630 },
   { label: "4:3", aspect: 4 / 3 },
@@ -68,8 +69,8 @@ export default function ImageCropDialog({ file, defaultAspect = null, coverMode 
 
   const fitCrop = useCallback((a: number | null, w0: number, h0: number) => {
     let w: number; let h: number;
-    if (!a) { w = w0 * 0.9; h = h0 * 0.9; }
-    else { w = Math.min(w0 * 0.92, h0 * 0.92 * a); h = w / a; }
+    if (!a) { w = w0; h = h0; } // the whole photo; drag a corner only if you want to trim it
+    else { w = Math.min(w0, h0 * a); h = w / a; }
     setCrop({ x: (w0 - w) / 2, y: (h0 - h) / 2, w, h });
   }, []);
 
@@ -165,6 +166,7 @@ export default function ImageCropDialog({ file, defaultAspect = null, coverMode 
   };
 
   const cropW = Math.round(crop.w);
+  const whole = nat.w > 0 && crop.w >= nat.w - 1 && crop.h >= nat.h - 1;
   const outW = Math.round(
     crop.w > MAX_OUTPUT_WIDTH ? MAX_OUTPUT_WIDTH : coverMode && crop.w > 0 && crop.w < SHARE_MIN_WIDTH ? SHARE_MIN_WIDTH : crop.w,
   );
@@ -203,7 +205,7 @@ export default function ImageCropDialog({ file, defaultAspect = null, coverMode 
     <Dialog open={!!file} onOpenChange={(o) => { if (!o && !busy) onCancel(); }}>
       <DialogContent className="flex h-[100dvh] max-h-[100dvh] w-screen max-w-none flex-col gap-2 overflow-hidden rounded-none p-3 sm:h-[92dvh] sm:max-h-[92dvh] sm:max-w-4xl sm:rounded-lg sm:p-5 [@media(max-height:520px)]:h-[100dvh] [@media(max-height:520px)]:max-h-[100dvh] [@media(max-height:520px)]:max-w-none [@media(max-height:520px)]:rounded-none [@media(max-height:520px)]:p-2">
         <DialogHeader className="shrink-0 [@media(max-height:520px)]:sr-only">
-          <DialogTitle>Crop image</DialogTitle>
+          <DialogTitle>Add photo</DialogTitle>
         </DialogHeader>
 
         <div className="flex min-h-0 flex-1 flex-col gap-2 [@media(max-height:520px)]:flex-row">
@@ -263,7 +265,7 @@ export default function ImageCropDialog({ file, defaultAspect = null, coverMode 
           </p>
           {tooSmall && (
             <p role="status" className="shrink-0 rounded-md border border-orange-500/60 bg-orange-500/10 px-3 py-2 text-xs leading-snug text-foreground">
-              <strong className="text-orange-500">Small photo.</strong> Your crop is only {cropW} px wide, so it will be
+              <strong className="text-orange-500">Small photo.</strong> Your photo is only {cropW} px wide, so it will be
               enlarged to {SHARE_MIN_WIDTH} px and may look soft when shared. For a sharp, full-size photo on Facebook
               and X, use a photo at least {SHARE_MIN_WIDTH} px wide.
             </p>
@@ -274,7 +276,7 @@ export default function ImageCropDialog({ file, defaultAspect = null, coverMode 
             <Button type="button" variant="outline" onClick={onCancel} disabled={busy}>Cancel</Button>
             <Button type="button" onClick={finish} disabled={busy || !nat.w}>
               {busy && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-              Crop &amp; upload
+              {whole ? "Use whole photo" : "Crop & upload"}
             </Button>
           </DialogFooter>
           </div>

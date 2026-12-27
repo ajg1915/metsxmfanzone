@@ -338,6 +338,7 @@ const TVDashboard = () => {
       id: a.id,
       title: a.title,
       thumbnail: a.featured_image_url || "/placeholder.svg",
+      fit: "whole" as const,
       subtitle: a.excerpt?.slice(0, 80) || "",
       slug: a.slug,
     })),

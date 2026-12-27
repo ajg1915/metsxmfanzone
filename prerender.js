@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
+import { shareImage } from './api/_lib/article.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, 'dist');
@@ -259,7 +260,7 @@ function buildArticleBody({ title, image, description, contentHtml, publishedTim
     '<article>',
     `<h1>${safeTitle}</h1>`,
     publishedTime ? `<p><time datetime="${escapeHtml(publishedTime)}">${escapeHtml(String(publishedTime).slice(0, 10))}</time> · ${escapeHtml(author)}</p>` : '',
-    image ? `<p><img src="${escapeHtml(image)}" alt="${safeTitle}" width="1200" height="630" /></p>` : '',
+    image ? `<p><img src="${escapeHtml(image)}" alt="${safeTitle}" /></p>` : '',
     description ? `<p>${escapeHtml(description)}</p>` : '',
     `<div>${body}</div>`,
     canonical ? `<p><a href="${escapeHtml(canonical)}">${safeTitle}</a></p>` : '',
@@ -373,7 +374,7 @@ async function prerenderGameRecaps(template) {
     const description = String(recap.summary || stripHtml(recap.body || '') || recap.title).slice(0, 160);
     const head = buildHead({
       title: `${recap.title} | Mets Game Recap`, description, canonical,
-      image: resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg?v=6'), type: 'article',
+      image: recap.hero_image_url ? shareImage(recap.hero_image_url) : resolveImage('/share/mets-game-recaps.jpg?v=6'), type: 'article',
       extraJsonLd: { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: recap.title, description, image: [resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg?v=6')], datePublished: recap.published_at, mainEntityOfPage: canonical },
     });
     writeHtmlForRoute(template, `/mets-game-recaps/${slug}`, head);
@@ -616,7 +617,7 @@ async function postprocessAll() {
         }),
         head: buildHead({
           title: `${recap.title} | Mets Game Recap`, description, canonical,
-          image: resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg?v=6'), type: 'article',
+          image: recap.hero_image_url ? shareImage(recap.hero_image_url) : resolveImage('/share/mets-game-recaps.jpg?v=6'), type: 'article',
           extraJsonLd: { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: recap.title, description, image: [resolveImage(recap.hero_image_url || '/share/mets-game-recaps.jpg?v=6')], datePublished: recap.published_at, mainEntityOfPage: canonical },
         }),
       });

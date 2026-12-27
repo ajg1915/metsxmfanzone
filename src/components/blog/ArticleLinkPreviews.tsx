@@ -97,7 +97,7 @@ export default function ArticleLinkPreviews({ content }: { content: string }) {
                   src={preview.image}
                   alt=""
                   loading="lazy"
-                  className="h-20 w-28 flex-shrink-0 rounded-md object-cover"
+                  className="h-20 w-28 flex-shrink-0 rounded-md bg-muted object-contain"
                   onError={(e) => {
                     (e.currentTarget as HTMLImageElement).style.display = "none";
                   }}
