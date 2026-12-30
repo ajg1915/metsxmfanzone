@@ -1,5 +1,6 @@
 import { Headphones, Maximize, MonitorPlay } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { StreamIssueDialog } from "@/components/StreamIssueDialog";
 import { usePlayerBridge, requestPlayerFullscreen } from "@/lib/playerBridge";
 import { startListening, stopListening, useListenSession } from "@/lib/listenSession";
 
@@ -55,6 +56,9 @@ export function PlayerActionBar({ className }: { className?: string }) {
           </button>
         </div>
       )}
+      <div className="self-center md:ml-auto">
+        <StreamIssueDialog streamId={player.streamId} streamTitle={player.title || "Live Stream"} video={document.querySelector<HTMLVideoElement>(".stream-player video")} />
+      </div>
     </div>
   );
 }

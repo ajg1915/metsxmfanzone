@@ -20,7 +20,6 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { rememberSound } from "@/lib/playerSound";
-import { CastButton } from "@/components/CastButton";
 import { StreamIssueDialog } from "@/components/StreamIssueDialog";
 import { PLAYER_FULLSCREEN_EVENT } from "@/lib/playerBridge";
 
@@ -415,7 +414,6 @@ export function StreamControls({
           {menu === "main" && (
             <>
               <div className="border-b border-white/10 bg-secondary/30 pb-1 mb-1">
-                <CastButton source={source || ""} title={channelLabel} variant="menu" />
                 <button className={menuItem} onClick={() => { setMenu("closed"); setIssueOpen(true); }}>
                   <AlertTriangle className="h-5 w-5" />
                   <span className="flex-1">Report a stream issue</span>
@@ -538,10 +536,6 @@ export function StreamControls({
               <Headphones className="h-4 w-4" />
               <span className={cn(compact && "hidden sm:inline")}>Listen</span>
             </button>
-          )}
-
-          {!tvMode && source && (
-            <CastButton source={source} title={channelLabel} variant="icon" className={btn} />
           )}
 
           <button

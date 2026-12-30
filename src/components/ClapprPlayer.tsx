@@ -4,14 +4,15 @@ import { Loader2, AlertCircle, RotateCw, Play, Pause, Volume2, Headphones, Tv, X
 import { registerPanelHost, startListening, stopListening, togglePlay as toggleListenPlay, useListenSession } from "@/lib/listenSession";
 import { StreamIssueDialog } from "./StreamIssueDialog";
 import { StreamControls } from "./player/StreamControls";
+import { CastButton } from "./CastButton";
 import { Button } from "@/components/ui/button";
 
 import { supabase } from "@/integrations/supabase/client";
 import { toSecureStreamUrl, toCorsProxyUrl, isInsecureUrl } from "@/lib/streamProxy";
 import { TVStreamOverlay } from "./tv/TVStreamOverlay";
 import { STREAMS_REFRESH_EVENT } from "@/lib/forceRefresh";
-import { playWithSound, unmuteFromTap } from "@/lib/playerSound";
-import { setPlayerState, clearPlayerState } from "@/lib/playerBridge";
+import { playWithSound, rememberSound, unmuteFromTap } from "@/lib/playerSound";
+import { setPlayerState, clearPlayerState, PLAYER_FULLSCREEN_EVENT } from "@/lib/playerBridge";
 
 interface ClapprPlayerProps {
   pageTitle?: string;
@@ -38,6 +39,14 @@ const isIos = () => {
   return /iPad|iPhone|iPod/.test(ua) || (/Mac/.test(ua) && (navigator as any).maxTouchPoints > 1);
 };
 
+/** iPhone, iPad and Safari play .m3u8 by themselves, and AirPlay only works that way. */
+const prefersNativeHls = (v: HTMLVideoElement) =>
+  !!v.canPlayType("application/vnd.apple.mpegurl") && "webkitShowPlaybackTargetPicker" in v;
+
+/**
+ * The live player. Everyone gets the browser's own standard video player; the TV app keeps the
+ * remote-friendly controls (StreamControls).
+ */
 export const ClapprPlayer = memo(function ClapprPlayer({
   source,
   fallbackSource,
@@ -59,6 +68,16 @@ export const ClapprPlayer = memo(function ClapprPlayer({
   const [retryKey, setRetryKey] = useState(0);
   const notifiedRef = useRef(false);
   const [tvFull, setTvFull] = useState(false);
+  const [tvMode, setTvMode] = useState(() => typeof document !== "undefined" && document.documentElement.classList.contains("tv-mode"));
+  // The Cast button shows and hides along with the standard player's own controls.
+  const [barVisible, setBarVisible] = useState(true);
+  const barTimer = useRef<number>();
+  const pokeBar = useCallback(() => {
+    setBarVisible(true);
+    window.clearTimeout(barTimer.current);
+    barTimer.current = window.setTimeout(() => setBarVisible(false), 3500);
+  }, []);
+  useEffect(() => () => window.clearTimeout(barTimer.current), []);
 
   const effectiveSource = source?.trim() || "";
   const standbySource = fallbackSource?.trim() || OFFLINE_VIDEO_URL;
@@ -169,6 +188,8 @@ export const ClapprPlayer = memo(function ClapprPlayer({
     let watchdogTimer: number | undefined;
     // Set once real video data arrives, so a paused-by-autoplay player isn't treated as dead.
     let gotMedia = false;
+    // Set once the stream answers: from then on it is only slow, not down.
+    let gotPlaylist = false;
 
     const onPlaying = () => {
       if (destroyed) return;
@@ -234,10 +255,12 @@ export const ClapprPlayer = memo(function ClapprPlayer({
         return;
       }
       video.loop = false;
-      if (!isIos()) video.crossOrigin = "anonymous";
+      const native = prefersNativeHls(video);
+      if (native) video.removeAttribute("crossorigin");
+      else if (!isIos()) video.crossOrigin = "anonymous";
 
-      // Safari / iOS: native HLS support.
-      if (!Hls.isSupported() && video.canPlayType("application/vnd.apple.mpegurl")) {
+      // Safari / iOS (and anything hls.js can't run on): play the link directly.
+      if ((native || !Hls.isSupported()) && video.canPlayType("application/vnd.apple.mpegurl")) {
         video.src = url;
         video.addEventListener("loadedmetadata", () => {
           gotMedia = true;
@@ -280,6 +303,7 @@ export const ClapprPlayer = memo(function ClapprPlayer({
       hls.attachMedia(video);
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
         if (destroyed) return;
+        gotPlaylist = true;
         setStatus("ready");
         tryAutoplay();
       });
@@ -337,7 +361,7 @@ export const ClapprPlayer = memo(function ClapprPlayer({
     // server), move to the standby instead of sitting on a blank player.
     if (quickFail) {
       watchdogTimer = window.setTimeout(() => {
-        if (destroyed || gotMedia) return;
+        if (destroyed || gotMedia || gotPlaylist) return;
         notifyAdmins();
         setStatus("loading");
         setOnStandby(true);
@@ -361,8 +385,9 @@ export const ClapprPlayer = memo(function ClapprPlayer({
           stuckSince = Date.now();
           return;
         }
-        // Never started: offline after 5 seconds. Froze mid-stream: after 10 seconds.
-        if (Date.now() - stuckSince > (everMoved ? 10000 : 5000)) {
+        // Never answered: offline after 5 seconds. Answered but slow to start (weak signal), or
+        // froze mid-stream: give it 15 seconds before switching away from a working stream.
+        if (Date.now() - stuckSince > (everMoved || gotPlaylist || gotMedia ? 15000 : 5000)) {
           window.clearInterval(progressTimer);
           notifyAdmins();
           setStatus("loading");
@@ -390,8 +415,8 @@ export const ClapprPlayer = memo(function ClapprPlayer({
   // Tell the Watch / Listen, Cast to TV and Full screen buttons under the player what is playing.
   const liveReady = (status === "ready" || listening) && !!effectiveSource && !onStandby;
   useEffect(() => {
-    setPlayerState({ source: liveReady && canListen ? effectiveSource : "", title: pageTitle, ready: liveReady });
-  }, [liveReady, canListen, effectiveSource, pageTitle]);
+    setPlayerState({ source: liveReady && canListen ? effectiveSource : "", title: pageTitle, ready: liveReady, streamId });
+  }, [liveReady, canListen, effectiveSource, pageTitle, streamId]);
   useEffect(() => () => clearPlayerState(), []);
 
   // While the big Listening panel is on screen, the floating mini player stays hidden.
@@ -417,11 +442,14 @@ export const ClapprPlayer = memo(function ClapprPlayer({
     // TV mode can switch on after the page opens (once sign-in and membership have loaded),
     // so watch for it as long as this player is on screen instead of checking once.
     const observer = new MutationObserver(enter);
+    const modeObserver = new MutationObserver(() => setTvMode(html.classList.contains("tv-mode")));
+    modeObserver.observe(html, { attributes: true, attributeFilter: ["class"] });
     observer.observe(html, { attributes: true, attributeFilter: ["class"] });
     enter();
     // Show the TV overlay while this player is in TV full screen.
     const sync = () => {
       const el = containerRef.current;
+      setTvMode(html.classList.contains("tv-mode"));
       setTvFull(!!el && el.classList.contains("ios-pseudo-fullscreen") && html.classList.contains("tv-mode"));
     };
     const fsObserver = new MutationObserver(sync);
@@ -430,8 +458,39 @@ export const ClapprPlayer = memo(function ClapprPlayer({
     return () => {
       observer.disconnect();
       fsObserver.disconnect();
+      modeObserver.disconnect();
     };
   }, []);
+
+  // The "Full screen" button under the player (the TV controls handle it themselves).
+  useEffect(() => {
+    if (tvMode) return;
+    const onRequest = () => {
+      const v = videoRef.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
+      if (!v) return;
+      if (v.requestFullscreen) v.requestFullscreen().catch(() => v.webkitEnterFullscreen?.());
+      else v.webkitEnterFullscreen?.();
+    };
+    window.addEventListener(PLAYER_FULLSCREEN_EVENT, onRequest);
+    return () => window.removeEventListener(PLAYER_FULLSCREEN_EVENT, onRequest);
+  }, [tvMode]);
+
+  // Remember the viewer's own volume and mute choices from the standard controls.
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v || tvMode) return;
+    const onVolume = () => {
+      if (v.loop) return; // the offline video is muted on purpose
+      if (v.dataset.autoMuted) {
+        if (v.muted) return;
+        delete v.dataset.autoMuted;
+      }
+      setNeedsSound(false);
+      rememberSound(v);
+    };
+    v.addEventListener("volumechange", onVolume);
+    return () => v.removeEventListener("volumechange", onVolume);
+  }, [tvMode]);
 
   // Admin › Clear cache › Refresh live streams: restart this player with the latest stream.
   useEffect(() => {
@@ -462,12 +521,16 @@ export const ClapprPlayer = memo(function ClapprPlayer({
   }, []);
 
   return (
-    <div ref={containerRef} className="stream-player relative h-full w-full aspect-video overflow-hidden bg-player group">
+    <div ref={containerRef} className="stream-player relative h-full w-full aspect-video overflow-hidden bg-player group" onPointerMove={pokeBar} onPointerDown={pokeBar}>
       <video
         ref={videoRef}
         className="absolute inset-0 h-full w-full object-contain bg-player"
         playsInline
-        onClick={() => {
+        controls={!tvMode && !listening && !needsTap && status === "ready"}
+        controlsList="nodownload noplaybackrate"
+        onPause={() => setBarVisible(true)}
+        onPlay={pokeBar}
+        onClick={!tvMode ? undefined : () => {
           const v = videoRef.current;
           if (!v) return;
           if (v.paused) v.play().catch(() => {});
@@ -479,7 +542,15 @@ export const ClapprPlayer = memo(function ClapprPlayer({
       />
 
 
-      {/* Cast and Report a stream issue now live in the settings (gear) menu of the control bar. */}
+      {/* Top left, so it never covers the logo in the video. */}
+      {!tvMode && !listening && liveReady && (
+        <CastButton
+          source={effectiveSource}
+          title={pageTitle}
+          getVideo={() => videoRef.current}
+          className={`absolute left-3 top-3 z-40 transition-opacity duration-200 ${barVisible || needsTap ? "" : "pointer-events-none opacity-0"}`}
+        />
+      )}
 
       {tvFull && <TVStreamOverlay title={pageTitle} streamId={streamId} />}
 
@@ -524,7 +595,7 @@ export const ClapprPlayer = memo(function ClapprPlayer({
         </div>
       )}
 
-      {status === "ready" && !listening && (
+      {tvMode && status === "ready" && !listening && (
         <StreamControls
           videoRef={videoRef}
           hlsRef={hlsRef}

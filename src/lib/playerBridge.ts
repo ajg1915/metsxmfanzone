@@ -7,6 +7,7 @@ export interface PlayerBridgeState {
   source: string;
   title: string;
   ready: boolean;
+  streamId?: string;
 }
 
 export const PLAYER_FULLSCREEN_EVENT = "mxf:player-fullscreen";
@@ -15,7 +16,7 @@ let state: PlayerBridgeState = { source: "", title: "", ready: false };
 const subs = new Set<() => void>();
 
 export function setPlayerState(next: PlayerBridgeState) {
-  if (next.source === state.source && next.title === state.title && next.ready === state.ready) return;
+  if (next.source === state.source && next.title === state.title && next.ready === state.ready && next.streamId === state.streamId) return;
   state = next;
   subs.forEach((f) => f());
 }
