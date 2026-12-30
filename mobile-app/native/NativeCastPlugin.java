@@ -1,9 +1,12 @@
 package com.metsxmfanzone.app;
 
 import android.Manifest;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
 
 import androidx.mediarouter.app.MediaRouteChooserDialog;
 import androidx.mediarouter.media.MediaRouteSelector;
@@ -144,6 +147,8 @@ public class NativeCastPlugin extends Plugin {
                 CastContext ctx = CastContext.getSharedInstance(getContext());
                 if (selector == null) selector = ctx.getMergedSelector();
                 if (router == null) router = MediaRouter.getInstance(getContext());
+                // Search again from scratch: a search that began before "Nearby devices" was allowed finds nothing.
+                stopScan();
                 startScan();
                 CastSession s = ctx.getSessionManager().getCurrentCastSession();
                 if (s != null && s.isConnected()) {
@@ -153,6 +158,13 @@ public class NativeCastPlugin extends Plugin {
                 }
                 MediaRouteChooserDialog d = new MediaRouteChooserDialog(getActivity());
                 d.setRouteSelector(selector);
+                // Tell the page how it went, so it can explain an empty list instead of staying silent.
+                d.setOnDismissListener(x -> {
+                    JSObject o = new JSObject();
+                    o.put("found", countTvs());
+                    o.put("nearbyAllowed", !needsNearby());
+                    call.resolve(o);
+                });
                 d.show();
                 // Wait for the viewer to pick a TV, then start the stream on it.
                 final long until = System.currentTimeMillis() + 90000;
@@ -165,11 +177,34 @@ public class NativeCastPlugin extends Plugin {
                         if (System.currentTimeMillis() < until) handler.postDelayed(this, 1000);
                     }
                 });
-                call.resolve();
             } catch (Exception e) {
                 call.reject("Cast is not available: " + e.getMessage());
             }
         });
+    }
+
+    private int countTvs() {
+        int n = 0;
+        try {
+            for (MediaRouter.RouteInfo r : router.getRoutes()) {
+                if (!r.isDefaultOrBluetooth() && r.matchesSelector(selector)) n++;
+            }
+        } catch (Exception ignored) {
+        }
+        return n;
+    }
+
+    /** Opens this app's page in Android settings, where "Nearby devices" can be switched on. */
+    @PluginMethod
+    public void openSettings(PluginCall call) {
+        try {
+            Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getContext().getPackageName()));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(i);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("Settings could not be opened");
+        }
     }
 
     @PluginMethod

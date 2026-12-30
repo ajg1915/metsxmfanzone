@@ -147,7 +147,18 @@ export function CastButton({ source, title, getVideo, className = "" }: CastButt
       const plugin = nativeCast();
       try {
         if (connected) { await plugin.stop(); setConnected(false); }
-        else await plugin.cast({ url: isInsecureUrl(source) ? toSecureStreamUrl(source) : source, title: title || "Live Stream" });
+        else {
+          const r = await plugin.cast({ url: isInsecureUrl(source) ? toSecureStreamUrl(source) : source, title: title || "Live Stream" });
+          // Newer app versions report back when the TV list closes.
+          if (r?.found === 0 && r.nearbyAllowed === false) {
+            toast.error("Your phone is hiding your TV. Allow Nearby devices for MetsXMFanZone, then try again.", {
+              duration: 15000,
+              action: { label: "Open settings", onClick: () => plugin.openSettings?.() },
+            });
+          } else if (r?.found === 0) {
+            toast.error("No TV found. Check that your phone and Chromecast are on the same Wi-Fi and any VPN is off, then try again.", { duration: 12000 });
+          }
+        }
       } catch {
         toast.error("Casting isn't available on this device.");
       }
@@ -165,7 +176,7 @@ export function CastButton({ source, title, getVideo, className = "" }: CastButt
       const code = typeof e === "string" ? e : e?.code;
       if (code === "cancel") return; // closed the picker
       console.warn("[Cast] could not start:", code);
-      toast.error("No TV found. Put your phone or computer on the same Wi-Fi as your TV, then try again.");
+      toast.error("No TV found. Use the same Wi-Fi as your TV and turn off any VPN, then try again.");
     }
   };
 
