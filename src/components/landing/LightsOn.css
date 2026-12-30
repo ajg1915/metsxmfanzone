@@ -53,17 +53,15 @@
   .lo-count b { font-size: 40px; }
 }
 
-/* sign-in and join pages */
-.lo-login { height: 290px; }
-.lo-login .lo-badge { position: absolute; left: 50%; top: 58px; width: 200px; margin-left: -100px; }
+/* sign-in and join pages: the box takes whatever height the form leaves (see pages/Auth.css) */
+.lo-login { position: absolute; inset: 0; container-type: size; }
+.lo-login .lo-badge { position: absolute; left: 50%; top: 53%; width: min(300px, 62vw, 92cqh); translate: -50% -50%; }
 .lo-login .lo-txt { display: none; }
-@media (min-width: 640px) { .lo-login { height: 340px; } .lo-login .lo-badge { width: 250px; margin-left: -125px; } }
 @media (min-width: 1024px) {
-  .lo-login { position: sticky; top: 0; height: 100dvh; }
-  .lo-login .lo-badge { top: 13%; width: min(29vw, 50vh); margin-left: calc(min(29vw, 50vh) / -2); }
+  .lo-login .lo-badge { top: 42%; width: min(29vw, 50vh); }
   .lo-login .lo-shade { top: 52%; background: linear-gradient(#050b1800, #050b18); }
-  .lo-login .lo-txt { display: block; position: absolute; inset: auto 40px 44px; text-align: center; }
-  .lo-login h1 { font-size: clamp(38px, 4.2vw, 62px); }
+  .lo-login .lo-txt { display: block; position: absolute; inset: auto 40px clamp(16px, 5vh, 44px); text-align: center; }
+  .lo-login h1 { font-size: clamp(32px, min(4.2vw, 8vh), 62px); }
   .lo-login .lo-sub { margin-top: 10px; font-size: 18px; color: #e4ecfa; }
 }
 

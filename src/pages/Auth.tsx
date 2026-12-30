@@ -11,6 +11,7 @@ import { withTimeout } from "@/utils/asyncTimeout";
 import { isStaleBuildAuthError, recoverFromStaleBuild } from "@/utils/staleBuildRecovery";
 import { trackFailedLogin } from "@/utils/securityAlerts";
 import LightsOn from "@/components/landing/LightsOn";
+import "./Auth.css";
 
 const phoneRegex = /^(\+1)?[\s.-]?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/;
 const SIGNUP_DRAFT_KEY = "metsxm_signup_draft";
@@ -372,7 +373,7 @@ const Auth = () => {
   const showTabs = !forgotPassword && !isRecovery;
 
   return (
-    <div className="auth-modern relative min-h-[100dvh] bg-[#050b18] text-white lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+    <div className="auth-modern auth-fit relative bg-[#050b18] text-white">
       <Helmet>
         <title>{isSignup ? "Create Account" : "Member Sign In"} — MetsXMFanZone</title>
         <meta name="description" content="Create or access your MetsXMFanZone member account." />
@@ -381,24 +382,24 @@ const Auth = () => {
       </Helmet>
 
       {/* "Lights On" ballpark: full height on computers, a header with the whole badge on phones */}
-      <aside className="relative">
+      <aside className="af-scene relative">
         <LightsOn variant="login" />
         <Link to="/" className="absolute left-4 top-[max(1rem,env(safe-area-inset-top))] z-10 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-3 py-1.5 text-xs font-semibold text-white/90 hover:bg-black/60 lg:left-8 lg:top-8">
           <ArrowLeft className="h-3.5 w-3.5" /> Home
         </Link>
       </aside>
 
-      <main className="relative z-10 mt-4 flex min-w-0 justify-center px-4 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6 lg:mt-0 lg:items-center lg:py-12">
+      <main className="af-main relative z-10 flex min-w-0 justify-center px-4 sm:px-6">
         <div className="w-full max-w-[440px]">
 
-          <div className="rounded-[28px] border border-white/10 bg-white/[0.04] p-5 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)] backdrop-blur-xl sm:p-8 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-0">
+          <div className="af-card rounded-[28px] border border-white/10 bg-white/[0.04] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)] backdrop-blur-xl lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-0">
             {showTabs && (
-              <div className="mb-6 grid grid-cols-2 rounded-2xl bg-white/[0.06] p-1" role="tablist" aria-label="Account">
+              <div className="af-gap grid grid-cols-2 rounded-2xl bg-white/[0.06] p-1" role="tablist" aria-label="Account">
                 {[["login", "Sign in"], ["signup", "Join"]].map(([m, label]) => {
                   const active = (m === "signup") === isSignup;
                   return (
                     <Link key={m} to={`/auth?mode=${m}`} replace role="tab" aria-selected={active}
-                      className={`rounded-xl py-2.5 text-center text-sm font-bold transition-colors ${active ? "bg-white text-[#002D72] shadow" : "text-white/65 hover:text-white"}`}>
+                      className={`af-tab rounded-xl text-center text-sm font-bold transition-colors ${active ? "bg-white text-[#002D72] shadow" : "text-white/65 hover:text-white"}`}>
                       {label}
                     </Link>
                   );
@@ -406,14 +407,14 @@ const Auth = () => {
               </div>
             )}
 
-            <header className="mb-6">
-              {isSignup && <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#FF5910]">Step {signupStep} of 2 · {signupStep === 1 ? "Your account" : "Almost done"}</p>}
-              <h2 className="font-display text-[34px] uppercase leading-none tracking-wide sm:text-4xl">{title}</h2>
-              <p className="mt-2 text-sm leading-6 text-white/65">{subtitle}</p>
+            <header className="af-gap">
+              {isSignup && <p className="af-step text-xs font-bold uppercase tracking-[0.14em] text-[#FF5910]">Step {signupStep} of 2 · {signupStep === 1 ? "Your account" : "Almost done"}</p>}
+              <h2 className="af-title font-display uppercase leading-none tracking-wide">{title}</h2>
+              <p className="af-sub mt-2 text-sm leading-6 text-white/65">{subtitle}</p>
             </header>
 
             {isSignup && (
-              <div className="mb-6 flex gap-1.5" aria-label={`Registration step ${signupStep} of 2`}>
+              <div className="af-gap af-bar flex gap-1.5" aria-label={`Registration step ${signupStep} of 2`}>
                 {[1, 2].map((n) => <div key={n} className={`h-1.5 flex-1 rounded-full transition-colors ${signupStep >= n ? "bg-[#FF5910]" : "bg-white/10"}`} />)}
               </div>
             )}
@@ -425,7 +426,7 @@ const Auth = () => {
               </div>
             )}
 
-            <form onSubmit={isRecovery ? handleUpdatePassword : forgotPassword ? handleForgotPassword : isSignup ? handleSignup : handleLogin} className="space-y-4">
+            <form onSubmit={isRecovery ? handleUpdatePassword : forgotPassword ? handleForgotPassword : isSignup ? handleSignup : handleLogin} className="af-form">
               <div className="pointer-events-none absolute -left-[9999px]" aria-hidden="true"><input tabIndex={-1} autoComplete="off" value={honeypot} onChange={(event) => setHoneypot(event.target.value)} /></div>
 
               {isSignup && signupStep === 1 && (
@@ -440,9 +441,9 @@ const Auth = () => {
               {isSignup && signupStep === 2 && (
                 <>
                   <Field id="phoneNumber" label="Phone number" icon={Phone} type="tel" value={phoneNumber} onChange={setPhoneNumber} autoComplete="tel" placeholder="555-123-4567" inputMode="tel" />
-                  <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition-colors hover:bg-white/[0.07]"><Checkbox checked={smsOptIn} onCheckedChange={(value) => setSmsOptIn(value === true)} className="mt-0.5" /><span><span className="block text-sm font-semibold">Text me game-day alerts</span><span className="mt-0.5 block text-xs leading-5 text-white/55">Optional news and live-stream notifications. Message rates may apply.</span></span></label>
-                  <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition-colors hover:bg-white/[0.07]"><Checkbox checked={agreeToTerms} onCheckedChange={(value) => setAgreeToTerms(value === true)} className="mt-0.5" /><span className="text-sm leading-5 text-white/75">I agree to the <Link to="/terms" target="_blank" className="font-semibold text-[#FF8A50] hover:underline">Terms</Link> and <Link to="/privacy" target="_blank" className="font-semibold text-[#FF8A50] hover:underline">Privacy Policy</Link>.</span></label>
-                  <div className="flex items-start gap-2.5 rounded-2xl bg-[#002D72]/40 p-4 text-xs leading-5 text-white/70"><ShieldCheck className="h-4 w-4 shrink-0 text-[#FF5910]" /><span>Nothing is charged now. You'll pick Weekly, Monthly or Yearly after you confirm your email.</span></div>
+                  <label className="flex cursor-pointer items-start gap-3 af-box rounded-2xl border border-white/10 bg-white/[0.04] transition-colors hover:bg-white/[0.07]"><Checkbox checked={smsOptIn} onCheckedChange={(value) => setSmsOptIn(value === true)} className="mt-0.5" /><span><span className="block text-sm font-semibold">Text me game-day alerts</span><span className="block text-xs leading-4 text-white/55">Optional. Message rates may apply.</span></span></label>
+                  <label className="flex cursor-pointer items-start gap-3 af-box rounded-2xl border border-white/10 bg-white/[0.04] transition-colors hover:bg-white/[0.07]"><Checkbox checked={agreeToTerms} onCheckedChange={(value) => setAgreeToTerms(value === true)} className="mt-0.5" /><span className="text-sm leading-5 text-white/75">I agree to the <Link to="/terms" target="_blank" className="font-semibold text-[#FF8A50] hover:underline">Terms</Link> and <Link to="/privacy" target="_blank" className="font-semibold text-[#FF8A50] hover:underline">Privacy Policy</Link>.</span></label>
+                  <div className="flex items-start gap-2.5 af-box af-note rounded-2xl bg-[#002D72]/40 text-xs leading-5 text-white/70"><ShieldCheck className="h-4 w-4 shrink-0 text-[#FF5910]" /><span>Nothing is charged now. You pick a plan after you confirm your email.</span></div>
                 </>
               )}
 
@@ -464,15 +465,15 @@ const Auth = () => {
               )}
 
               {!isSignup && !forgotPassword && !isRecovery && (
-                <label className="flex cursor-pointer items-start gap-3 pt-1 text-sm text-white/75"><Checkbox checked={rememberMe} onCheckedChange={(value) => setRememberMe(value === true)} className="mt-0.5" /><span>Keep me signed in on this device<span className="mt-0.5 block text-[11px] leading-4 text-white/45">Your browser saves it, not us. Skip this on shared devices.</span></span></label>
+                <label className="flex cursor-pointer items-start gap-3 text-sm text-white/75"><Checkbox checked={rememberMe} onCheckedChange={(value) => setRememberMe(value === true)} className="mt-0.5" /><span>Keep me signed in on this device<span className="af-extra mt-0.5 block text-[11px] leading-4 text-white/45">Your browser saves it, not us. Skip this on shared devices.</span></span></label>
               )}
 
-              <div className="pt-2">
+              <div>
                 {isSignup && signupStep === 1 ? (
                   <PrimaryButton type="button" onClick={continueSignup}>Continue <ArrowRight className="h-5 w-5" /></PrimaryButton>
                 ) : isSignup ? (
                   <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-2.5">
-                    <button type="button" onClick={() => setSignupStep(1)} className="inline-flex h-14 items-center gap-1.5 rounded-2xl border border-white/15 px-5 text-sm font-bold text-white/85 hover:bg-white/5"><ArrowLeft className="h-4 w-4" />Back</button>
+                    <button type="button" onClick={() => setSignupStep(1)} className="af-control inline-flex items-center gap-1.5 rounded-2xl border border-white/15 px-5 text-sm font-bold text-white/85 hover:bg-white/5"><ArrowLeft className="h-4 w-4" />Back</button>
                     <PrimaryButton type="submit" disabled={loading || !agreeToTerms}>{loading ? <Loader2 className="h-5 w-5 animate-spin" /> : "Create account"}</PrimaryButton>
                   </div>
                 ) : (
@@ -481,18 +482,18 @@ const Auth = () => {
               </div>
 
               {!isSignup && !forgotPassword && !isRecovery && (
-                <p className="text-center text-xs leading-5 text-white/45">By signing in you agree to the <Link to="/terms" target="_blank" className="text-white/70 underline-offset-2 hover:underline">Terms</Link> and <Link to="/privacy" target="_blank" className="text-white/70 underline-offset-2 hover:underline">Privacy Policy</Link>.</p>
+                <p className="af-legal text-center text-xs leading-5 text-white/45">By signing in you agree to the <Link to="/terms" target="_blank" className="text-white/70 underline-offset-2 hover:underline">Terms</Link> and <Link to="/privacy" target="_blank" className="text-white/70 underline-offset-2 hover:underline">Privacy Policy</Link>.</p>
               )}
             </form>
 
             {(forgotPassword || isRecovery) && (
-              <div className="mt-6 text-center">
+              <div className="mt-3 text-center">
                 <Link to="/auth?mode=login" replace onClick={() => setForgotPassword(false)} className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/70 hover:text-white"><ArrowLeft className="h-4 w-4" />Back to sign in</Link>
               </div>
             )}
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-semibold uppercase tracking-wider text-white/40 lg:justify-start">
+          <div className="af-trust mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] font-semibold uppercase tracking-wider text-white/40 lg:justify-start">
             <span className="inline-flex items-center gap-1.5"><LockKeyhole className="h-3.5 w-3.5" />Secure sign-in</span>
             <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5" />PayPal billing</span>
             <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5" />Cancel anytime</span>
@@ -511,15 +512,15 @@ type FieldProps = {
 };
 function Field({ id, label, value, onChange, icon: Icon, type = "text", name, autoComplete, placeholder, inputMode, trailing, labelAction }: FieldProps) {
   return (
-    <div>
-      <div className="mb-1.5 flex items-center justify-between">
+    <div className="af-field">
+      <div className="af-label flex items-center justify-between">
         <label htmlFor={id} className="text-[13px] font-semibold text-white/80">{label}</label>
         {labelAction}
       </div>
       <div className="group relative">
         <Icon className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-white/40 transition-colors group-focus-within:text-[#FF5910]" />
         <input id={id} name={name} type={type} value={value} onChange={(e) => onChange(e.target.value)} autoComplete={autoComplete} placeholder={placeholder} inputMode={inputMode}
-          className={`h-14 w-full min-w-0 rounded-2xl border border-white/10 bg-white/[0.06] pl-12 ${trailing ? "pr-12" : "pr-4"} text-base text-white outline-none transition placeholder:text-white/30 hover:border-white/20 focus:border-[#FF5910] focus:bg-white/[0.08] focus:ring-4 focus:ring-[#FF5910]/15`} />
+          className={`af-control w-full min-w-0 rounded-2xl border border-white/10 bg-white/[0.06] pl-12 ${trailing ? "pr-12" : "pr-4"} text-base text-white outline-none transition placeholder:text-white/30 hover:border-white/20 focus:border-[#FF5910] focus:bg-white/[0.08] focus:ring-4 focus:ring-[#FF5910]/15`} />
         {trailing}
       </div>
     </div>
@@ -538,7 +539,7 @@ function EyeToggle({ shown, onToggle }: { shown: boolean; onToggle: () => void }
 function PrimaryButton({ children, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button {...props}
-      className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#FF5910] to-[#ff7a33] text-base font-extrabold text-white shadow-[0_12px_30px_-8px_rgba(255,89,16,0.65)] transition hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none">
+      className="af-control inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#FF5910] to-[#ff7a33] text-base font-extrabold text-white shadow-[0_12px_30px_-8px_rgba(255,89,16,0.65)] transition hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none">
       {children}
     </button>
   );

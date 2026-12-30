@@ -1,12 +1,11 @@
 import { Headphones, Maximize, MonitorPlay } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { CastButton } from "@/components/CastButton";
 import { usePlayerBridge, requestPlayerFullscreen } from "@/lib/playerBridge";
 import { startListening, stopListening, useListenSession } from "@/lib/listenSession";
 
 /**
- * Sits right under the live player: a Watch / Listen switch, and on phones big
- * "Cast to TV" and "Full screen" buttons. Not shown in the TV app.
+ * Sits right under the live player: a Watch / Listen switch, and on phones a big
+ * "Full screen" button. Cast to TV lives on the video player itself. Not shown in the TV app.
  */
 export function PlayerActionBar({ className }: { className?: string }) {
   const player = usePlayerBridge();
@@ -47,7 +46,6 @@ export function PlayerActionBar({ className }: { className?: string }) {
         <p className="text-xs text-muted-foreground md:ml-2">Audio only · uses less data · keeps playing when your phone is locked</p>
       ) : (
         <div className="flex gap-2 md:hidden [&>*]:flex-1">
-          <CastButton source={player.source} title={player.title} variant="wide" />
           <button
             type="button"
             onClick={requestPlayerFullscreen}

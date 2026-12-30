@@ -203,7 +203,7 @@ function jumpTo(section: string) {
 }
 
 export default function MobileGuide() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { data: allItems = [], device } = useGuideItems();
@@ -232,7 +232,22 @@ export default function MobileGuide() {
     return () => clearTimeout(t);
   }, [user?.id, user?.created_at, pathname, steps.length, device]);
 
-  // Visitors never get an automatic tour: it covered the Join button. They can still open it from the menu.
+  // Visitors who aren't signed in get the tour once per device on the home page. It waits for the loading
+  // screen and the opening animation to finish, plus a few seconds, so the Join button is seen first.
+  const guestTourDone = () => { try { return !!localStorage.getItem(GUEST_KEY); } catch { return true; } };
+  useEffect(() => {
+    if (authLoading || user || !steps.length || picking) return;
+    if (device === "tv" || pathname !== "/" || guestTourDone()) return;
+    let clearFor = 0;
+    const t = setInterval(() => {
+      clearFor = document.documentElement.classList.contains("splash") ? 0 : clearFor + 500;
+      if (clearFor < 8000) return;
+      clearInterval(t);
+      setTour((cur) => cur ?? { steps, mode: "full" });
+    }, 500);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authLoading, user, pathname, steps.length, device, picking]);
 
   // Open from the menu.
   useEffect(() => {
@@ -248,14 +263,14 @@ export default function MobileGuide() {
   // When something new is flagged, start a short tour of just those items on the person's next visit (once per item per device).
   const unseenSig = unseen.map((u) => u.id + u.updated_at).join("|");
   useEffect(() => {
-    if (!user || !unseen.length || tour || picking || device === "tv" || pathname !== "/") return;
+    if (authLoading || (!user && !guestTourDone()) || !unseen.length || tour || picking || device === "tv" || pathname !== "/") return;
     const t = setTimeout(() => setTour((cur) => cur ?? {
       mode: "new",
       steps: unseen.map((u) => ({ ...u, kind: "tour" as const, body: u.body || u.where_label || "This is new. Take a look.", path: u.kind === "tour" ? u.path : null })),
     }), 1800);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, unseenSig, tour, pathname, device, picking]);
+  }, [authLoading, user, unseenSig, tour, pathname, device, picking]);
 
   // Glow on anything new, even for people who already know the site. Clears when they tap it.
   const unseenKey = unseen.map((u) => u.id + u.updated_at).join("|");
