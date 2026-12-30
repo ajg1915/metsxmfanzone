@@ -13,7 +13,7 @@ export function getHoliday(now: Date = new Date(), search = ""): Holiday {
   const thanksgiving = 1 + ((4 - firstDow + 7) % 7) + 21;
   if (m === 11 && d >= 8 && d <= thanksgiving) return "thanksgiving";
   if (m === 12 && d <= 26) return "christmas"; // Dec 1 - Dec 26
-  if (m === 12 || (m === 1 && d === 1)) return "newyear"; // Dec 27 - Jan 1, same dates as the loading screen in index.html
+  if (m === 12 || (m === 1 && d === 1)) return "newyear"; // Dec 27 - Jan 1
   return null;
 }
 
