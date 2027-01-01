@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { CalendarDays, Film, Play, Trophy, Users } from "lucide-react";
+import { Play } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { listPublishedArticles } from "@/lib/articlesApi";
 import { usePlansConfig, PLAN_IDS, formatPrice, type PlanId } from "@/lib/plansConfig";
@@ -25,6 +25,9 @@ import RegularSeasonSeriesSection from "@/components/RegularSeasonSeriesSection"
 import HomeLineupRow from "@/components/lineup/HomeLineupRow";
 import { daysUntil, fmt, useNow, useSpringGames, FALLBACK_OPENER, SPRING_SEASON } from "@/components/HomeSpringTrackerSection";
 import podcastLogo from "@/assets/podcast-logo.png";
+import artApple from "@/assets/channel-mlb.jpg";
+import artPrime from "@/assets/channel-espn.jpg";
+import artPeacock from "@/assets/channel-msg.jpg";
 import moves from "@/data/offseason-moves.json";
 import "./phoneHome.css";
 
@@ -201,9 +204,9 @@ export function PhoneVisitorHome() {
 }
 
 const PREMIUM = [
-  { title: "Apple TV", to: "/apple-tv", re: /apple tv|mlb network/i },
-  { title: "Prime Video", to: "/prime-video", re: /prime video|espn/i },
-  { title: "Peacock", to: "/peacock", re: /peacock|\bmsg\b/i },
+  { title: "Apple TV", to: "/apple-tv", art: artApple, re: /apple tv|mlb network/i },
+  { title: "Prime Video", to: "/prime-video", art: artPrime, re: /prime video|espn/i },
+  { title: "Peacock", to: "/peacock", art: artPeacock, re: /peacock|\bmsg\b/i },
 ];
 const isNetwork = (t: string) => PREMIUM.some((p) => p.re.test(t)) || /\bsny\b|pix ?11/i.test(t);
 
@@ -291,13 +294,6 @@ export function PhoneMemberHome() {
         )}
       </div>
 
-      <nav aria-label="Shortcuts" className="ph-short">
-        <Link to="/mets-schedule-2027"><CalendarDays aria-hidden />Schedule</Link>
-        <Link to="/mets-scores"><Trophy aria-hidden />Scores</Link>
-        <Link to="/highlights"><Film aria-hidden />Highlights</Link>
-        <Link to="/community"><Users aria-hidden />Fans</Link>
-      </nav>
-
       <div className="mt-5"><HolidayRibbon /></div>
       <div className="px-4 pt-3"><ServiceFeedbackCard /></div>
 
@@ -336,7 +332,13 @@ export function PhoneMemberHome() {
           const live = found.find((s) => isOnAir(s.id));
           return (
             <Link key={p.to} to={p.to} className="ph-list">
-              {p.title}
+              <span className="flex min-w-0 items-center gap-3">
+                {/* The picture set on the stream in admin; our own artwork if there is none */}
+                <span className="ph-pic h-[42px] w-[74px] rounded-lg">
+                  <img src={found.find((s) => s.thumbnail_url)?.thumbnail_url || p.art} alt="" className="h-full w-full object-cover" onError={(e) => { if (!e.currentTarget.src.endsWith(p.art)) e.currentTarget.src = p.art; }} />
+                </span>
+                {p.title}
+              </span>
               {live ? <span className="ph-tag !text-sm">LIVE</span> : <span className="ph-dim font-semibold">{found[0] ? restLabel(found[0].id) : "Mets game events"}</span>}
             </Link>
           );

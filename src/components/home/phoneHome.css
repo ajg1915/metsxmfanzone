@@ -21,9 +21,6 @@
 .ph-blue { background: #1d4f91; }
 .ph .ph-line.ph-line.ph-line { background: transparent; border: 1px solid #4b6788 !important; }
 .ph-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.ph-short { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 22px 16px 0; }
-.ph-short > * { min-height: 82px; border-radius: 14px; border: 0; background: #10233c; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; font: 700 14px Barlow, system-ui, sans-serif; color: #fff; }
-.ph-short svg { width: 26px; height: 26px; color: #8fc0ff; }
 .ph .ph-plan.ph-plan.ph-plan { width: 100%; min-height: 70px; padding: 10px 16px; border-radius: 14px; border: 2px solid #35527a !important; background: #07111d; color: #f5f7fa; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; }
 .ph .ph-plan.ph-plan.ph-plan[aria-checked="true"] { border-color: #ff6a2b !important; }
 .ph-plan b { display: block; font-size: 18px; }
@@ -31,7 +28,7 @@
 .ph-tag i { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
 .ph .ph-field.ph-field.ph-field { flex: 1; min-width: 0; height: 54px; padding: 0 14px; border-radius: 12px; border: 1px solid #4b6788 !important; background: #0c1a2c; color: #fff; font: 500 16px Barlow, system-ui, sans-serif; }
 .ph-field::placeholder { color: #93a6bd; }
-.ph-list { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; font-weight: 700; font-size: 18px; color: #f5f7fa; }
+.ph-list { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 66px; font-weight: 700; font-size: 18px; color: #f5f7fa; }
 .ph-list + .ph-list { border-top: 1px solid #1c3049 !important; }
 /* No orange "new" ring on sections here; it covered the countdown. The menu still lists what is new. */
 .ph [data-guide-new] { animation: none !important; box-shadow: none !important; }
