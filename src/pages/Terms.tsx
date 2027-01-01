@@ -1,10 +1,35 @@
 import { Helmet } from "react-helmet-async";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { Link } from "react-router-dom";
+import PolicySections, { type PolicySection } from "@/components/PolicySections";
 import policyVersions from "@/data/policy-versions.json";
 
 const policyDate = (ymd: string) =>
   new Date(`${ymd}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+const SECTIONS: PolicySection[] = [
+  { id: "agreement", title: "Agreement to these Terms", text: [<>By using MetsXMFanZone, the website, the apps or the live streams, you agree to these Terms of Service, our <Link to="/privacy" className="text-primary hover:underline">Privacy Policy</Link>, our <Link to="/help/ai-policy" className="text-primary hover:underline">AI Policy</Link> and our <Link to="/help/community-guidelines" className="text-primary hover:underline">Community Guidelines</Link>. If you don't agree, please don't use the site.</>, <>MetsXMFanZone is a production of Orange and Blue Media. In these Terms, "we" and "us" mean MetsXMFanZone and Orange and Blue Media.</>] },
+  { id: "independent", title: "We are independent", text: [<>MetsXMFanZone is an independent sports media website. We are not owned by, affiliated with, endorsed by or sponsored by the New York Mets, Major League Baseball, any other team or league, or any network or streaming service.</>, <>Team, league, player, network and company names and logos belong to their owners. We use them only to identify the games, teams, people and services we are talking about.</>] },
+  { id: "accounts", title: "Your account", text: [<>You must be at least 13 to have an account and at least 18 to buy a membership or merchandise. If you are under 18, a parent or guardian has to buy it for you.</>], list: [<>Give us true information and keep it current.</>, <>One real person per account. Don't share or sell your login.</>, <>Keep your password private. You are responsible for what happens on your account.</>, <>Tell us right away if someone else is using it.</>] },
+  { id: "payments", title: "Memberships and payments", text: [<>Memberships are billed in advance through PayPal and renew until you cancel. You can cancel anytime from your Account and keep watching until the time you paid for ends. We don't give refunds for partial billing periods, except where the law requires it.</>, <>Weekly can be watched on 1 device at a time. Monthly and Yearly can be watched on up to 2 devices at the same time.</>, <>We can change prices with 30 days notice.</>] },
+  { id: "premium", title: "Premium platforms: Apple TV, Prime Video and Peacock", text: [<>Mets game events that stream on Apple TV, Prime Video and Peacock through MetsXMFanZone are premium content. They are included with the Monthly and Yearly memberships at no extra charge. The Weekly membership does not include them. Trial members can watch a short preview only.</>, <>These pages show Mets game events, not 24/7 channels. Which games appear depends on each platform's schedule and may change. For 2027, our Monthly plan is intended to include all Mets games that stream on Apple TV, Prime Video and Peacock. Availability of any game can still depend on the platform and its schedule, and we will post any change on this page before it takes effect.</>] },
+  { id: "allowed-use", title: "What you can and can't do with our content", text: [<>You can watch, read and share links to our content for your own personal use. Without our written permission, you may not:</>], list: [<>Copy, record, rebroadcast, resell or repost our streams, articles, graphics or podcast</>, <>Use our name, logo or badge, or make it look like we work with you or approve of you</>, <>Remove our name, logo or copyright notices</>, <>Get around a membership, a device limit, a login or any security on the site</>, <>Take apart or copy the software that runs the site or the apps</>, <>Use the site for a business, or to build a competing service</>] },
+  { id: "ai", title: "AI, bots and automated tools", text: [<>MetsXMFanZone is for real people. You may not:</>], list: [<>Create or run an account with a bot or AI</>, <>Scrape, crawl or copy the site with automated tools, other than search engines showing our pages in search results</>, <>Use our articles, podcast, videos, images or member posts to train or test an AI system</>, <>Use AI to spam, to pretend to be someone else, or to pass off fake photos, quotes, voices or news as real</>], after: [<>Our <Link to="/help/ai-policy" className="text-primary hover:underline">AI Policy</Link> explains how we use AI ourselves.</>] },
+  { id: "posting", title: "What you post", text: [<>You own what you post. By posting it, you let us show, store, resize and share it as part of running and promoting MetsXMFanZone, at no cost, for as long as it is on the site. You are responsible for what you post, and you may not post anything that:</>], list: [<>Breaks the law or someone else's rights, including copyright</>, <>Contains hate, harassment, threats or someone's private information</>, <>Promotes violence or illegal activity</>, <>Is spam, a scam or misleading</>, <>Is sexual or not suitable for all ages</>] },
+  { id: "enforcement", title: "How we enforce these Terms", text: [<>If you break these Terms or any of our policies, we can, at our own choice and without notice:</>], list: [<>Remove or edit what you posted</>, <>Limit, suspend or close your account and any new ones you make</>, <>Block access from your device or connection</>, <>Keep records of what happened</>, <>Report illegal activity to law enforcement or the right government agency, and share what the law allows or requires</>, <>Take legal action to protect MetsXMFanZone and our members</>], after: [<>If we don't act on something right away, we can still act on it later.</>] },
+  { id: "ownership", title: "What we own", text: [<>The MetsXMFanZone name, logo, badge, articles, graphics, podcast, original shows, website design and software belong to us or to the people who let us use them, and they are protected by law. This doesn't include names, logos, photos and other material that belong to someone else.</>] },
+  { id: "copyright", title: "Copyright complaints", text: [<>We respect copyright. If you believe something on the site uses your work without permission, email <a href="mailto:support@metsxmfanzone.com" className="text-primary hover:underline">support@metsxmfanzone.com</a> with the subject "Copyright notice" and include:</>], list: [<>Your name, company, address, phone and email</>, <>The work you say was copied</>, <>The exact web address of the material on our site</>, <>A statement that you believe in good faith the use isn't allowed by the owner, its agent or the law</>, <>A statement, under penalty of perjury, that your notice is accurate and that you are the owner or allowed to act for the owner</>, <>Your physical or electronic signature</>], after: [<>We review every complete notice and remove or block material when a notice is valid. We let the person who posted it know, and they can send a counter-notice if they believe it was a mistake. We close the accounts of people who do this repeatedly.</>, <>If a notice is missing details, we may ask for them before we can act. Knowingly sending a false notice can make the sender legally responsible for the damage it causes.</>] },
+  { id: "business-notices", title: "Notices from companies and rights holders", text: [<>If your company, team, league or network has a concern about MetsXMFanZone, write to us first at <a href="mailto:support@metsxmfanzone.com" className="text-primary hover:underline">support@metsxmfanzone.com</a> so we can look into it and try to fix it. Please include:</>], list: [<>Who you are and your authority to speak for the company</>, <>The exact page, stream, product or wording you are writing about</>, <>The right you believe is affected, with registration numbers if you have them</>, <>What you are asking us to do</>, <>A name, phone and email for a person we can talk to</>], after: [<>Answering a notice, or making a change to settle a concern, doesn't mean we agree with the claim or give up any of our rights or defenses, including fair use and the right to use a name to identify what we are talking about.</>] },
+  { id: "picks", title: "Picks and predictions", text: [<>Picks, predictions and projections are opinions for entertainment. They are not guarantees or betting advice, and MetsXMFanZone is not a sportsbook. See our <Link to="/responsible-gambling" className="text-primary hover:underline">gambling disclosure</Link>.</>] },
+  { id: "as-is", title: "No guarantees", text: [<>We work hard to keep everything running and accurate, but the site, the apps and the streams are provided "as is" and "as available." To the fullest extent the law allows, we make no promises, stated or implied, that the service will always be available, free of errors, or fit for a certain purpose. We are not responsible for other websites or services we link to.</>] },
+  { id: "liability", title: "Limits on our liability", text: [<>To the fullest extent the law allows, we are not responsible for indirect, incidental, special, punitive or consequential damages, or for lost profits, data or business. Our total responsibility for any claim is limited to what you paid us in the 12 months before it happened.</>, <>Some states don't allow some of these limits, so parts of this may not apply to you.</>] },
+  { id: "indemnity", title: "If you cause a claim against us", text: [<>If someone brings a claim against us because of what you posted, how you used the site, or because you broke these Terms or someone else's rights, you agree to cover the losses and costs that result, including reasonable legal fees.</>] },
+  { id: "disputes", title: "Disputes and New York law", text: [<>If you have a problem with us, email <a href="mailto:support@metsxmfanzone.com" className="text-primary hover:underline">support@metsxmfanzone.com</a> first and give us 30 days to work it out with you. Most things can be fixed that way.</>, <>These Terms follow the laws of the State of New York. Any lawsuit has to be brought in the state or federal courts in New York, and you and we agree to those courts. This doesn't take away any rights you have under the consumer laws where you live.</>] },
+  { id: "changes", title: "Changes to these Terms", text: [<>We can update these Terms. When we do, we change the date at the top and email members. If you keep using MetsXMFanZone after that, you agree to the new Terms.</>] },
+  { id: "other", title: "Other legal points", text: [<>If a court finds one part of these Terms can't be enforced, the rest still applies. If we don't enforce something once, we can still enforce it later. You can't transfer your account or these Terms to someone else. These Terms and the policies they link to are the whole agreement between you and us.</>] },
+  { id: "contact", title: "Contact us", text: [<>Questions or legal notices: <a href="mailto:support@metsxmfanzone.com" className="text-primary hover:underline">support@metsxmfanzone.com</a>. Our mailing address is on the <Link to="/contact" className="text-primary hover:underline">Contact page</Link>.</>] },
+];
 
 const Terms = () => {
   return (
@@ -28,122 +53,7 @@ const Terms = () => {
             <h1 className="text-2xl sm:text-3xl font-bold text-primary mb-3 sm:mb-4">Terms of Service</h1>
             <p className="text-muted-foreground mb-8">Last updated: {policyDate(policyVersions.terms.updated)}</p>
 
-            <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-foreground mb-4">Agreement to Terms</h2>
-              <p className="text-muted-foreground">
-                By accessing MetsXMFanZone, you agree to be bound by these Terms of Service and all applicable 
-                laws and regulations. If you do not agree with any of these terms, you are prohibited from using 
-                this site.
-              </p>
-            </section>
-
-            <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-foreground mb-4">Use License</h2>
-              <p className="text-muted-foreground mb-4">
-                Permission is granted to temporarily access the materials on MetsXMFanZone for personal, 
-                non-commercial viewing only. This is the grant of a license, not a transfer of title, and 
-                under this license you may not:
-              </p>
-              <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                <li>Modify or copy the materials</li>
-                <li>Use the materials for commercial purposes</li>
-                <li>Attempt to reverse engineer any software</li>
-                <li>Remove copyright or proprietary notations</li>
-                <li>Transfer materials to another person</li>
-              </ul>
-            </section>
-
-            <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-foreground mb-4">User Accounts</h2>
-              <p className="text-muted-foreground">
-                You are responsible for maintaining the confidentiality of your account credentials and for all 
-                activities that occur under your account. You must immediately notify us of any unauthorized use 
-                of your account.
-              </p>
-            </section>
-
-            <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-foreground mb-4">Subscriptions and Payments</h2>
-              <p className="text-muted-foreground mb-4">
-                Subscription fees are billed in advance on a recurring basis. You can cancel at any time, but 
-                refunds are not provided for partial billing periods. We reserve the right to modify subscription 
-                prices with 30 days notice.
-              </p>
-              <p className="text-muted-foreground mb-4">
-                Every membership is a secure plan billed through PayPal, can be watched on the go, works on all your
-                devices (phone, tablet, computer and TV), and can be cancelled anytime from your Account. Paid
-                memberships allow streaming on up to 2 devices at the same time.
-              </p>
-            </section>
-
-            <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-foreground mb-4">Premium Platforms: Apple TV, Prime Video and Peacock</h2>
-              <p className="text-muted-foreground mb-4">
-                Mets game events that stream on Apple TV, Prime Video and Peacock through MetsXMFanZone are premium
-                content. They are included with the Monthly and Yearly memberships at no extra charge. The Weekly membership does not include them.
-                Free and trial members can watch a short preview only.
-              </p>
-              <p className="text-muted-foreground mb-4">
-                These pages show Mets game events, not 24/7 channels. Which games appear depends on each platform's
-                schedule and may change. For 2027, our Monthly plan is intended to include all Mets games that stream
-                on Apple TV, Prime Video and Peacock. Availability of any game can still depend on the platform and
-                its schedule, and we will post any change on this page before it takes effect.
-              </p>
-            </section>
-
-            <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-foreground mb-4">Content Guidelines</h2>
-              <p className="text-muted-foreground mb-4">Users must not post content that:</p>
-              <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                <li>Violates any laws or regulations</li>
-                <li>Infringes on intellectual property rights</li>
-                <li>Contains hate speech or harassment</li>
-                <li>Promotes violence or illegal activities</li>
-                <li>Contains spam or misleading information</li>
-              </ul>
-            </section>
-
-            <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-foreground mb-4">Intellectual Property</h2>
-              <p className="text-muted-foreground">
-                All content, trademarks, and data on this platform, including but not limited to software, databases, 
-                text, graphics, icons, and hyperlinks, are the property of MetsXMFanZone and are protected by law.
-              </p>
-            </section>
-
-            <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-foreground mb-4">Limitation of Liability</h2>
-              <p className="text-muted-foreground">
-                MetsXMFanZone shall not be liable for any damages arising from the use or inability to use our 
-                services, including but not limited to direct, indirect, incidental, punitive, and consequential damages.
-              </p>
-            </section>
-
-            <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-foreground mb-4">Termination</h2>
-              <p className="text-muted-foreground">
-                We reserve the right to terminate or suspend your account and access to our services at our sole 
-                discretion, without notice, for conduct that violates these Terms or is harmful to other users.
-              </p>
-            </section>
-
-            <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-foreground mb-4">Changes to Terms</h2>
-              <p className="text-muted-foreground">
-                We may revise these Terms at any time. By continuing to use MetsXMFanZone after changes are posted, 
-                you agree to be bound by the revised terms.
-              </p>
-            </section>
-
-            <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-foreground mb-4">Contact Information</h2>
-              <p className="text-muted-foreground">
-                Questions about the Terms of Service should be sent to{" "}
-                <a href="mailto:legal@metsxmfanzone.com" className="text-primary hover:underline">
-                  legal@metsxmfanzone.com
-                </a>
-              </p>
-            </section>
+            <PolicySections sections={SECTIONS} />
           </div>
         </div>
       </main>

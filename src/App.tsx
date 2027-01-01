@@ -17,6 +17,7 @@ import { StreamExitDialog } from "@/components/StreamExitDialog";
 import { LiveStreamToast } from "@/components/LiveStreamToast";
 import SocialMediaBar from "@/components/SocialMediaBar";
 import MobileGuide from "@/components/MobileGuide";
+import HashScroll from "@/components/HashScroll";
 import { TVModeWrapper } from "@/components/TVModeWrapper";
 import { SweepstakesWheel } from "@/components/SweepstakesWheel";
 
@@ -161,6 +162,7 @@ const SubscriptionPlans = lazyWithRetry(() => import("./pages/help/SubscriptionP
 const PaymentMethods = lazyWithRetry(() => import("./pages/help/PaymentMethods"), "page-help-payment-methods");
 const CancelSubscription = lazyWithRetry(() => import("./pages/help/CancelSubscription"), "page-help-cancel-subscription");
 const CookiesData = lazyWithRetry(() => import("./pages/help/CookiesData"), "page-help-cookies-data");
+const AIPolicy = lazyWithRetry(() => import("./pages/help/AIPolicy"), "page-help-ai-policy");
 const VpnUse = lazyWithRetry(() => import("./pages/help/VpnUse"), "page-help-vpn");
 const ReturnPolicy = lazyWithRetry(() => import("./pages/help/ReturnPolicy"), "page-help-return-policy");
 const WriterAuth = lazyWithRetry(() => import("./pages/WriterAuth"), "page-writer-auth");
@@ -311,6 +313,7 @@ const AppContent = () => {
   
   return (
     <TooltipProvider>
+      <HashScroll />
       <TVModeWrapper>
       
       <PullToRefresh>
@@ -377,6 +380,7 @@ const AppContent = () => {
             <Route path="/help/cookies-data" element={<CookiesData />} />
             <Route path="/cookies" element={<CookiesData />} />
             <Route path="/help/vpn" element={<VpnUse />} />
+            <Route path="/help/ai-policy" element={<AIPolicy />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/unsubscribe" element={<Unsubscribe />} />
             <Route path="/rewards/claim" element={<RewardClaim />} />

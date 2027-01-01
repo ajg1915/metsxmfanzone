@@ -41,6 +41,7 @@ const Footer = () => {
             <Link to="/privacy" className="transition-colors hover:text-primary">Privacy</Link>
             <Link to="/terms" className="transition-colors hover:text-primary">Terms</Link>
             <Link to="/help/cookies-data" className="transition-colors hover:text-primary">Cookies &amp; Data</Link>
+            <Link to="/help/ai-policy" className="transition-colors hover:text-primary">AI</Link>
             <Link to="/help/vpn" className="transition-colors hover:text-primary">VPN</Link>
             <Link to="/responsible-gambling" className="transition-colors hover:text-primary">Gambling<span className="hidden sm:inline"> Disclosure</span></Link>
             <Link to="/contact" className="transition-colors hover:text-primary">Contact</Link>

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import SEOHead, { generateFAQSchema } from "@/components/SEOHead";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -182,7 +183,7 @@ const FAQs = () => {
 
           <section id="ai" aria-labelledby="ai-heading" className="mt-12 scroll-mt-24">
             <h2 id="ai-heading" className="text-2xl sm:text-3xl font-bold text-foreground">AI and bots</h2>
-            <p className="mt-2 mb-3 text-base text-muted-foreground">MetsXMFanZone is a place for real people. We take AI seriously, and here is how we keep it that way.</p>
+            <p className="mt-2 mb-3 text-base text-muted-foreground">MetsXMFanZone is a place for real people. We take AI seriously, and here is how we keep it that way. <Link to="/help/ai-policy" className="font-semibold text-primary hover:underline">Read our full AI Policy</Link>.</p>
             {list(aiFaqs, "ai")}
           </section>
 

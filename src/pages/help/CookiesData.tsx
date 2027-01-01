@@ -35,8 +35,10 @@ const CookiesData = () => (
                 <li>Your account details (name, email, and what you add to your profile).</li>
                 <li>Your membership status, so we know which content you can watch.</li>
                 <li>Your activity in the community, such as posts, comments and reactions.</li>
-                <li>Basic visit information such as pages viewed and device type, to see what people enjoy and fix problems.</li>
+                <li>How you use the site: pages you open, what you tap, the site that sent you here, and your device type.</li>
+                <li>Your rough location (country, region and city), worked out from your IP address. Never your exact location.</li>
               </ul>
+              <p className="mt-3">We study this to fix problems and decide which features to build next. <Link to="/privacy#research" className="text-primary hover:underline">Read how we do that</Link>.</p>
             </section>
             <section>
               <h2 className="text-xl font-semibold text-foreground mb-3">Cookies and similar storage</h2>
@@ -54,6 +56,7 @@ const CookiesData = () => (
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li>Payment processors (such as PayPal) handle your payment. We never see or store your full card number.</li>
                 <li>Google Analytics provides visit statistics.</li>
+                <li>An IP lookup service turns your IP address into a rough location.</li>
                 <li>Our hosting and database providers store the site's data securely.</li>
               </ul>
               <p>They act on our behalf and are not allowed to sell your data either.</p>

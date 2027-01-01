@@ -2,7 +2,7 @@ import SEOHead from "@/components/SEOHead";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { HelpCircle, Book, Video, MessageCircle, ShieldCheck } from "lucide-react";
+import { Bot, HelpCircle, Book, Video, MessageCircle, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import { HelpMessenger } from "@/components/HelpMessenger";
 
@@ -54,6 +54,17 @@ const HelpCenter = () => {
       ],
     },
     {
+      icon: Bot,
+      title: "AI at MetsXMFanZone",
+      description: "Where we use AI, where we don't, and our rules",
+      articles: [
+        { title: "AI policy: what's used and what isn't", path: "/help/ai-policy" },
+        { title: "Rules on bots and AI accounts", path: "/help/ai-policy#rules" },
+        { title: "How we study the site to improve it", path: "/help/ai-policy#research" },
+        { title: "AI and bot questions", path: "/faqs#ai" },
+      ],
+    },
+    {
       icon: ShieldCheck,
       title: "Privacy & Data",
       description: "We never sell your data",
@@ -61,6 +72,8 @@ const HelpCenter = () => {
         { title: "Cookies & your data", path: "/help/cookies-data" },
         { title: "Using a VPN", path: "/help/vpn" },
         { title: "Privacy policy", path: "/privacy" },
+        { title: "Terms of service", path: "/terms" },
+        { title: "Copyright complaints", path: "/terms#copyright" },
       ],
     },
   ];

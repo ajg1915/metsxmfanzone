@@ -336,6 +336,13 @@
     "image": "/share/help-follow-fans.jpg?v=6"
   },
   {
+    "path": "/help/ai-policy",
+    "label": "Help · AI Policy",
+    "title": "AI Policy | MetsXMFanZone",
+    "description": "Where MetsXMFanZone uses AI, where it doesn't, and our rules on bots and AI accounts.",
+    "image": "/share/help-report-content.jpg?v=6"
+  },
+  {
     "path": "/help/report-content",
     "label": "Help · Safety",
     "title": "Report Content | MetsXMFanZone",

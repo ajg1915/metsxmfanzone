@@ -2,10 +2,25 @@ import { Helmet } from "react-helmet-async";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
+import PolicySections, { type PolicySection } from "@/components/PolicySections";
 import policyVersions from "@/data/policy-versions.json";
 
 const policyDate = (ymd: string) =>
   new Date(`${ymd}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+const SECTIONS: PolicySection[] = [
+  { id: "collect", title: "What we collect", text: [<>When you have an account, buy something or visit the site, we collect:</>], list: [<><strong>Account details:</strong> your name, email, phone number if you give it, and what you add to your profile</>, <><strong>Membership and orders:</strong> your plan, billing status, PayPal reference numbers, and the shipping details for merchandise</>, <><strong>What you post:</strong> posts, comments, messages, feedback and reports you send us</>, <><strong>How you use the site:</strong> pages you open, buttons and links you click, the page you came in on, the site that sent you here, and when you log in</>, <><strong>Device:</strong> your browser, device type and IP address</>, <><strong>Rough location:</strong> your country, region and city, worked out from your IP address. We don't collect your exact location.</>, <><strong>Notifications:</strong> a token from your browser or phone if you turn alerts on</>] },
+  { id: "research", title: "How we study the site to make it better", text: [<>We look at how people use MetsXMFanZone so we can improve it and decide which new features to build. That includes which pages and features get used, what people tap, where they get stuck, which devices they use, how streams perform, and what members tell us in feedback.</>, <>When you are logged in, this activity can be connected to your account, so we can fix a problem you report. We don't sell this research, and we don't use it to build advertising profiles of you.</>, <>To opt out of Google Analytics, use Google's browser add-on or your browser's privacy settings. To ask about the activity connected to your account, email us.</>] },
+  { id: "use", title: "How we use your information", text: [<>We use it to:</>], list: [<>Run the site, the streams, the apps and your membership</>, <>Take payments and ship orders</>, <>Send account emails, game alerts, newsletters and offers. You can unsubscribe from the newsletter and turn off alerts.</>, <>Research and improve the site, and build new features</>, <>Find and stop bots, fake accounts, fraud and security problems</>, <>Enforce our <Link to="/terms" className="text-primary hover:underline">Terms</Link> and protect our legal rights</>, <>Follow the law</>] },
+  { id: "ai", title: "AI and your information", text: [<>We may use AI tools to help with office work, such as spotting a billing mistake or an account that acts like a bot. Those tools may see limited account details, like your name, email and plan, only to do that job. A person makes the final decision about your account.</>, <>We don't sell your information to AI companies, and we don't use your private account information to train AI of our own. Read our <Link to="/help/ai-policy" className="text-primary hover:underline">AI Policy</Link> for more.</>] },
+  { id: "share", title: "Who helps us run the site", text: [<>These services receive only what they need to do their job. They have their own privacy policies:</>], list: [<><strong>PayPal</strong> takes payments. We never see or store your full card or bank details.</>, <><strong>Google Analytics</strong> counts visits and shows which pages are popular</>, <><strong>Hosting, database and storage companies</strong> keep the site and its data online</>, <><strong>Email and notification companies</strong> deliver our emails and alerts</>, <><strong>An IP lookup service</strong> turns your IP address into a rough location</>, <><strong>AI tools</strong> help us as described above</>], after: [<>We can also share information when the law requires it, to report illegal activity, to protect someone's safety, to defend our legal rights, or if the business is ever sold or merged.</>] },
+  { id: "keep", title: "How long we keep it", text: [<>We keep your information while you have an account and as long as we need it for the reasons above. After you close your account we may keep some records, such as payments, for taxes, disputes and the law.</>] },
+  { id: "security", title: "Keeping it safe", text: [<>We use encrypted connections, limited admin access and trusted providers to protect your information. No website can promise perfect security, so please use a strong password you don't use anywhere else.</>] },
+  { id: "rights", title: "Your choices and rights", text: [<>You can ask us to:</>], list: [<>Show you the information we have about you</>, <>Fix it</>, <>Delete it</>, <>Send you a copy</>, <>Stop marketing emails</>], after: [<>Email us from the address on your account. Depending on where you live, you may have more rights, and we will honor them.</>] },
+  { id: "children", title: "Children", text: [<>MetsXMFanZone is not for children under 13, and we don't knowingly collect their information. If you think a child gave us information, email us and we will delete it.</>] },
+  { id: "changes", title: "Changes to this policy", text: [<>When we change this policy, we update the date at the top and email members.</>] },
+  { id: "contact", title: "Contact us", text: [<>Questions about your privacy: <a href="mailto:support@metsxmfanzone.com" className="text-primary hover:underline">support@metsxmfanzone.com</a>.</>] },
+];
 
 const Privacy = () => {
   return (
@@ -42,7 +57,7 @@ const Privacy = () => {
               <p className="text-muted-foreground">
                 We do not sell, rent or trade your personal information to anyone, and we do not share it with advertisers
                 or data brokers. The only outside services that receive information are those that help us run the site,
-                such as payments, analytics and hosting, and they may use it only to provide that service to us.
+                such as payments, analytics, hosting and email, and they may use it only to provide that service to us.
               </p>
               <p className="text-muted-foreground mt-4">
                 See <Link to="/help/cookies-data" className="text-primary hover:underline">Cookies &amp; Your Data</Link> for
@@ -50,74 +65,7 @@ const Privacy = () => {
               </p>
             </section>
 
-            <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-foreground mb-4">Information We Collect</h2>
-              <p className="text-muted-foreground mb-4">We collect several types of information:</p>
-              <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                <li>Personal identification information (name, email address, phone number)</li>
-                <li>Payment and billing information</li>
-                <li>Usage data (pages visited, features used, time spent)</li>
-                <li>Device information (IP address, browser type, operating system)</li>
-                <li>Cookies and tracking technologies</li>
-              </ul>
-            </section>
-
-            <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-foreground mb-4">How We Use Your Information</h2>
-              <p className="text-muted-foreground mb-4">We use your information to:</p>
-              <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                <li>Provide and maintain our services</li>
-                <li>Process payments and subscriptions</li>
-                <li>Send you updates, newsletters, and promotional content</li>
-                <li>Improve user experience and platform functionality</li>
-                <li>Detect and prevent fraud or security issues</li>
-                <li>Comply with legal obligations</li>
-              </ul>
-            </section>
-
-            <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-foreground mb-4">Data Security</h2>
-              <p className="text-muted-foreground">
-                We implement industry-standard security measures to protect your data, including encryption, 
-                secure servers, and regular security audits. However, no method of transmission over the internet 
-                is 100% secure.
-              </p>
-            </section>
-
-            <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-foreground mb-4">Your Rights</h2>
-              <p className="text-muted-foreground mb-4">You have the right to:</p>
-              <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                <li>Access your personal data</li>
-                <li>Correct inaccurate data</li>
-                <li>Request deletion of your data</li>
-                <li>Opt-out of marketing communications</li>
-                <li>Export your data</li>
-              </ul>
-            </section>
-
-            <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-foreground mb-4">Third-Party Services</h2>
-              <p className="text-muted-foreground">
-                We use third-party services for analytics (Google Analytics), payment processing (PayPal), push notifications, and hosting. 
-                These services have their own privacy policies and we encourage you to review them.
-              </p>
-              <p className="text-muted-foreground mt-4">
-                All memberships are secure plans processed by PayPal. We never see or store your card or bank details; we
-                keep only your plan type, billing status and PayPal subscription reference so we can give you access
-                on all your devices and let you cancel anytime.
-              </p>
-            </section>
-
-            <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-foreground mb-4">Contact Us</h2>
-              <p className="text-muted-foreground">
-                If you have questions about this Privacy Policy, please contact us at{" "}
-                <a href="mailto:privacy@metsxmfanzone.com" className="text-primary hover:underline">
-                  privacy@metsxmfanzone.com
-                </a>
-              </p>
-            </section>
+            <PolicySections sections={SECTIONS} />
           </div>
         </div>
       </main>

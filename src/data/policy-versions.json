@@ -2,13 +2,13 @@
   "terms": {
     "name": "Terms of Service",
     "path": "/terms",
-    "updated": "2026-11-21",
-    "summary": "Updated what each plan includes (Weekly, Monthly and Yearly) and renamed Member Center to Account."
+    "updated": "2027-01-01",
+    "summary": "Our Terms are now clearer and more complete. New: rules on bots and AI, how we enforce our policies, copyright and business notices, age rules, and New York law for disputes. Your plan and your price are not changing."
   },
   "privacy": {
     "name": "Privacy Policy",
     "path": "/privacy",
-    "updated": "2026-11-03",
-    "summary": "Added a section confirming we do not sell your data and named the outside services we use."
+    "updated": "2027-01-01",
+    "summary": "We now spell out everything we collect, including what you click and your rough location, how we study it to improve the site, and how AI tools are used. We still don't sell your data."
   }
 }
