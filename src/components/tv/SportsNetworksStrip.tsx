@@ -1,3 +1,4 @@
+import { useOnAir } from "@/lib/onAir";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -41,6 +42,7 @@ const when = (iso: string) =>
   }).format(new Date(iso)) + " ET";
 
 const SportsNetworksStrip = () => {
+  const { isOnAir } = useOnAir();
   const [streams, setStreams] = useState<NetworkStream[]>([]);
 
   useEffect(() => {
@@ -85,7 +87,7 @@ const SportsNetworksStrip = () => {
           >
             <span className="relative block aspect-video w-full overflow-hidden rounded-lg bg-muted">
               <img src={found?.thumbnail_url || p.thumb} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-              {found?.status === "live" && found.offline_loop ? (
+              {found?.status === "live" && !isOnAir(found.id) ? (
                 <span className="absolute left-2 top-2 rounded bg-zinc-700 px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-white">
                   OFFLINE
                 </span>
@@ -102,7 +104,7 @@ const SportsNetworksStrip = () => {
             <span className="mt-2 block px-1">
               <span className="block truncate text-base font-bold text-foreground">{p.title}</span>
               <span className="block text-sm text-muted-foreground">
-                {found?.status === "live" && found.offline_loop ? "Offline: loop playing" : found?.status === "live" ? "Live now" : found?.scheduled_start ? when(found.scheduled_start) : "Premium: Mets game events"}
+                {found?.status === "live" && !isOnAir(found.id) ? "Off air right now" : found?.status === "live" ? "Live now" : found?.scheduled_start ? when(found.scheduled_start) : "Premium: Mets game events"}
               </span>
             </span>
           </Link>
@@ -117,12 +119,12 @@ const SportsNetworksStrip = () => {
               {s.thumbnail_url && (
                 <img src={s.thumbnail_url} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
               )}
-              {s.status === "live" && s.offline_loop && (
+              {s.status === "live" && !isOnAir(s.id) && (
                 <span className="absolute left-2 top-2 rounded bg-zinc-700 px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-white">
                   OFFLINE
                 </span>
               )}
-              {s.status === "live" && !s.offline_loop && (
+              {isOnAir(s.id) && (
                 <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded bg-red-700 px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-white">
                   <Radio className="h-3 w-3" /> LIVE
                 </span>
@@ -131,7 +133,7 @@ const SportsNetworksStrip = () => {
             <span className="mt-2 block px-1">
               <span className="block truncate text-base font-bold text-foreground">{s.title.trim()}</span>
               <span className="block text-sm text-muted-foreground">
-                {s.status === "live" && s.offline_loop ? "Offline: loop playing" : s.status === "live" ? "Live now" : s.scheduled_start ? when(s.scheduled_start) : "Upcoming"}
+                {s.status === "live" && !isOnAir(s.id) ? "Off air right now" : s.status === "live" ? "Live now" : s.scheduled_start ? when(s.scheduled_start) : "Upcoming"}
               </span>
             </span>
           </Link>

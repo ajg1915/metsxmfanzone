@@ -33,7 +33,8 @@ const Plans = () => {
   
   // Check if user must select a plan (coming from signup)
   const pendingPlan = localStorage.getItem("pending_signup_plan");
-  const mustSelectPlan = searchParams.get("required") === "true" || !!pendingPlan || localStorage.getItem("pending_membership_selection") === "true";
+  const hasPaidPlan = tier === "weekly" || tier === "premium" || tier === "annual";
+  const mustSelectPlan = !hasPaidPlan && (searchParams.get("required") === "true" || !!pendingPlan || localStorage.getItem("pending_membership_selection") === "true");
   const [hasPlanSelected, setHasPlanSelected] = useState(false);
   
   // Block navigation if plan selection is required
@@ -60,6 +61,7 @@ const Plans = () => {
   const handleSelectPlan = async (planId: string) => {
     if (!user) {
       localStorage.setItem("pending_membership_selection", "true");
+      localStorage.setItem("pending_signup_plan", planId); // so the same plan is ready after they sign up
       navigate("/auth?mode=signup");
       return;
     }
@@ -115,6 +117,7 @@ const Plans = () => {
   const plans = allPlans;
   const mainPlans = allPlans;
 
+  const pickedPlan = user && mustSelectPlan ? plans.find((p) => p.id === pendingPlan) : undefined;
   const selectedPlanData = plans.find((p) => p.id === selectedPlan);
 
   const faqs = [
@@ -151,7 +154,7 @@ const Plans = () => {
     {
       question: "Can I watch on multiple devices?",
       answer:
-        "Yes. Every plan works on your phone, tablet, computer and TV, so you can watch on the go. Weekly allows 1 device at a time; Monthly and Yearly allow up to 2 devices at the same time. Accounts found accessing from more than 2 devices at once may be restricted.",
+        "Yes. Every plan works on your phone, tablet and computer. The TV app (Fire TV, Android TV and Google TV) comes with Monthly and Yearly. Weekly allows 1 device at a time; Monthly and Yearly allow up to 2 devices at the same time. Accounts found accessing from more than 2 devices at once may be restricted.",
     },
   ];
 
@@ -172,10 +175,15 @@ const Plans = () => {
               <div className="mb-8 bg-primary/10 border border-primary/30 rounded-lg p-4 flex items-start gap-3">
                 <AlertCircle className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="font-semibold text-foreground">Please Select a Plan</h3>
-                   <p className="text-sm text-muted-foreground">
-                     Complete your setup with Weekly, Monthly, or Yearly.
+                  <h3 className="font-semibold text-foreground">{pickedPlan ? `You picked ${pickedPlan.name}` : "Pick your plan"}</h3>
+                  <p className="text-sm text-muted-foreground">
+                    {pickedPlan
+                      ? `${pickedPlan.price} ${pickedPlan.period}. Continue to PayPal, or choose another plan below.`
+                      : "Finish setting up with Weekly, Monthly or Yearly."}
                   </p>
+                  {pickedPlan && (
+                    <Button className="mt-3 h-11" onClick={() => void handleSelectPlan(pickedPlan.id)}>Continue with {pickedPlan.name}</Button>
+                  )}
                 </div>
               </div>
             )}
@@ -187,7 +195,7 @@ const Plans = () => {
                 Choose Your Plan
               </h1>
               <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-                 Start free for news and community, or choose a paid plan for live streams and premium content.
+                 Mets news and scores are free for everyone. A plan adds the live streams and the fan community.
               </p>
             </div>
 
@@ -251,7 +259,7 @@ const Plans = () => {
             </div>
 
             <div className="mb-12 grid gap-3 sm:grid-cols-3 max-w-4xl mx-auto">
-              {["Secure PayPal checkout", "Cancel from your Account", "Watch on your phone, tablet, computer and TV"].map((label) => (
+              {["Secure PayPal checkout", "Cancel from your Account", "Phone, tablet and computer on every plan"].map((label) => (
                 <div key={label} className="flex items-center gap-2 rounded-lg border border-border/40 bg-card/60 p-3 text-sm">
                   <ShieldCheck className="h-4 w-4 shrink-0 text-primary" />{label}
                 </div>

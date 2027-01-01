@@ -51,7 +51,7 @@ const METS: Entry[] = [
 const METS_PATHS = ["/mets-schedule-2027", "/mets-scores", "/game-center", "/picks", "/mets-roster", "/video-gallery", "/mets-game-recaps", "/mets-history", "/player/"];
 
 const pill =
-  "inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[14px] 2xl:px-3.5 font-bold text-foreground/85 outline-none transition-colors hover:bg-white/[0.07] hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/70 data-[state=open]:bg-white/[0.07] data-[state=open]:text-foreground";
+  "inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[14px] lg:px-2.5 xl:px-3 2xl:px-3.5 font-bold text-foreground/85 outline-none transition-colors hover:bg-white/[0.07] hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/70 data-[state=open]:bg-white/[0.07] data-[state=open]:text-foreground";
 const activePill = "text-primary hover:text-primary data-[state=open]:text-primary";
 
 const panel =
@@ -87,11 +87,11 @@ function Row({ e, onGo }: { e: Entry; onGo: (e: Entry) => void }) {
   );
 }
 
-function TopLink({ to, children, onClick }: { to: string; children: React.ReactNode; onClick?: () => void }) {
+function TopLink({ to, children, onClick, className }: { to: string; children: React.ReactNode; onClick?: () => void; className?: string }) {
   const { pathname } = useLocation();
   const active = to === "/" ? pathname === "/" : pathname.startsWith(to) || (to === "/blog" && pathname === "/newspaper");
   return (
-    <NavMenu.Item>
+    <NavMenu.Item className={className}>
       <NavMenu.Link asChild active={active}>
         {onClick ? (
           <button type="button" data-guide={`nav-${to.replace("/", "") || "home"}`} onClick={onClick} className={cn(pill, active && activePill)}>
@@ -130,12 +130,12 @@ export default function DesktopNavMenu({
 
   return (
     <NavMenu.Root data-guide="top-nav" delayDuration={60} skipDelayDuration={250} className="relative hidden md:block" aria-label="Main">
-      <NavMenu.List className="flex items-center gap-0.5 xl:gap-1">
-        <TopLink to="/">Home</TopLink>
+      <NavMenu.List className="flex items-center gap-0 lg:gap-0.5 xl:gap-1">
+        <TopLink to="/" className="hidden lg:block">Home</TopLink>
         <TopLink to="/community" onClick={() => goProtected("/community")}>Community</TopLink>
 
         <TopLink to="/podcast">
-          <img src={podcastLogo} alt="" className="h-6 w-auto object-contain" />
+          <img src={podcastLogo} alt="" className="hidden h-6 w-auto object-contain xl:block" />
           Podcast
           {podcastLive && <span className="inline-flex items-center gap-1 rounded bg-red-700 px-1.5 py-0.5 text-[10px] font-extrabold tracking-wider text-white" aria-label="Live now"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" /><span className="hidden lg:inline">LIVE</span></span>}
         </TopLink>
@@ -157,9 +157,9 @@ export default function DesktopNavMenu({
         {!isLoggedIn && <TopLink to="/pricing">Pricing</TopLink>}
         {unseenCount > 0 && <NavMenu.Item>
           <NavMenu.Link asChild>
-            <button type="button" data-guide="guide-button" onClick={() => window.dispatchEvent(new CustomEvent("mxfz:open-guide", { detail: "list" }))} className={pill}>
+            <button type="button" data-guide="guide-button" aria-label="What's new" onClick={() => window.dispatchEvent(new CustomEvent("mxfz:open-guide", { detail: "list" }))} className={pill}>
               <HelpCircle className="h-4 w-4" aria-hidden />
-              What's new
+              <span className="hidden lg:inline">What's new</span>
             </button>
           </NavMenu.Link>
         </NavMenu.Item>}

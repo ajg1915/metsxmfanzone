@@ -19,6 +19,8 @@ import { GameTabsPanel, NoGameCard, ScoreStrip } from "@/components/live/LiveSta
 import { useMetsLiveGame } from "@/lib/metsLiveGame";
 import MemberGearSection from "@/components/MemberGearSection";
 import { ScheduledShowsSection } from "@/components/radio/ScheduledShowsSection";
+import { useOnAir } from "@/lib/onAir";
+import { usePlayerBridge } from "@/lib/playerBridge";
 
 // Default feed for the Watch Live page when no MetsXMFanZone stream is switched on:
 // MetsXMFanZone Stream 3 (live audio show). When an admin turns a MetsXMFanZone
@@ -70,6 +72,12 @@ const MetsXMFanZone = () => {
   const [moreStreams, setMoreStreams] = useState<MoreStream[]>([]);
   const [streamUrl, setStreamUrl] = useState(METSXM_STREAM_URL);
   const [liveTitle, setLiveTitle] = useState<string | null>(null);
+  const [liveId, setLiveId] = useState<string | null>(null);
+  const { isOnAir } = useOnAir();
+  const player = usePlayerBridge();
+  // Live only when the feed is really running. With no stream switched on, the page plays the default
+  // show feed, so there the player itself knows (it is not "ready" while the standby video is up).
+  const onAir = liveId ? isOnAir(liveId) : player.ready;
   const live = useMetsLiveGame();
   const game = (live.state === "live" || live.state === "final") && live.game ? live.game : null;
 
@@ -80,7 +88,7 @@ const MetsXMFanZone = () => {
     const pick = async () => {
       const { data } = await supabase
         .from("live_streams")
-        .select("title, stream_url, actual_start")
+        .select("id, title, stream_url, actual_start")
         .eq("published", true)
         .eq("status", "live")
         .ilike("title", "%metsxmfanzone%")
@@ -91,6 +99,7 @@ const MetsXMFanZone = () => {
       const next = live?.stream_url?.trim() || METSXM_STREAM_URL;
       setStreamUrl((cur) => (cur === next ? cur : next));
       setLiveTitle(live?.title || null);
+      setLiveId(live?.id || null);
     };
     pick();
     const timer = setInterval(pick, 30000);
@@ -131,7 +140,7 @@ const MetsXMFanZone = () => {
             <div className="relative h-[63px] w-28 shrink-0 overflow-hidden rounded-lg border border-border/50 bg-gradient-to-br from-secondary/60 to-card">
               {st.thumbnail_url && <img src={st.thumbnail_url} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
               {st.status === "live" && (
-                <span className="absolute left-1 top-1 rounded-[3px] bg-red-700 px-1.5 py-px text-[9px] font-extrabold tracking-[0.08em] text-white">LIVE</span>
+                <span className={`absolute left-1 top-1 rounded-[3px] px-1.5 py-0.5 text-[11px] font-extrabold leading-tight tracking-[0.06em] text-white ${isOnAir(st.id) ? "bg-red-700" : "bg-black/75"}`}>{isOnAir(st.id) ? "LIVE" : "OFF AIR"}</span>
               )}
             </div>
             <div className="min-w-0">
@@ -164,7 +173,7 @@ const MetsXMFanZone = () => {
           mark={<img src={fanzoneLogo} alt="" className="h-full w-full object-contain p-1.5" />}
           title="MetsXMFanZone"
           titleAccent="TV"
-          badges={[<><Signal className="h-3 w-3" /> Live now</>, <><Tv className="h-3 w-3" /> HD Quality</>]}
+          badges={[<><Signal className="h-3 w-3" /> {onAir ? "Live now" : "Off air"}</>, <><Tv className="h-3 w-3" /> HD Quality</>]}
         />
 
         <div className="relative">
@@ -196,13 +205,13 @@ const MetsXMFanZone = () => {
                 {/* Status bar under the player */}
                 <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-0">
                   <div className="flex min-w-0 items-center gap-3">
-                    {liveTitle ? (
+                    {onAir ? (
                       <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-red-700/90 px-3 py-1 text-[11px] font-extrabold tracking-[0.1em] text-white">
                         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" /> LIVE NOW
                       </span>
                     ) : (
                       <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-extrabold tracking-[0.1em] text-foreground">
-                        <Signal className="h-3 w-3" /> STREAMING
+                        <Signal className="h-3 w-3" /> OFF AIR
                       </span>
                     )}
                     <h2 className="truncate font-display text-[22px] font-bold uppercase leading-none tracking-wide text-foreground sm:text-2xl">

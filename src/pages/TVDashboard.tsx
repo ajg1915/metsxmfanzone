@@ -1,3 +1,4 @@
+import { useOnAir } from "@/lib/onAir";
 import { useState, useMemo, useCallback, useRef } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -182,20 +183,23 @@ const TVDashboard = () => {
 
   const isLoading = streamsLoading || highlightsLoading || replaysLoading || springLoading || storiesLoading || articlesLoading;
 
+  const { isOnAir } = useOnAir();
+  const onAirKey = liveStreams.filter((s) => isOnAir(s.id)).map((s) => s.id).join();
   const liveItems = useMemo(() =>
     liveStreams.map((s) => ({
       id: s.id,
       title: s.title,
       thumbnail: s.thumbnail_url || "/placeholder.svg",
-      badge: s.status === "live" ? ((s as any).offline_loop ? "OFFLINE" : "LIVE") : s.status === "scheduled" ? "Upcoming" : undefined,
+      badge: s.status === "live" ? (isOnAir(s.id) ? "LIVE" : "OFF AIR") : s.status === "scheduled" ? "Upcoming" : undefined,
       subtitle: s.description?.slice(0, 80) || "",
       streamUrl: s.stream_url,
       isLive: s.status === "live",
-      offline: s.status === "live" && !!(s as any).offline_loop,
+      offline: s.status === "live" && !isOnAir(s.id),
       start: s.scheduled_start as string | null,
       spring: ((s as any).assigned_pages || []).includes("spring-training-games") || /spring training/i.test(s.title),
     })),
-    [liveStreams]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [liveStreams, onAirKey]
   );
 
   // Live Now: only streams that are live right now (upcoming ones show on their own page/rail)
@@ -223,9 +227,9 @@ const TVDashboard = () => {
           ...found,
           title: p.title,
           thumbnail: found.thumbnail === "/placeholder.svg" ? p.thumbnail : found.thumbnail,
-          badge: found.isLive && (found as any).offline ? "OFFLINE" : found.badge,
+          badge: found.isLive && (found as any).offline ? "OFF AIR" : found.badge,
           isLive: found.isLive && !(found as any).offline,
-          subtitle: found.isLive ? ((found as any).offline ? "Offline: loop playing" : "Live now") : "Premium: Mets game events",
+          subtitle: found.isLive ? ((found as any).offline ? "Off air right now" : "Live now") : "Premium: Mets game events",
         };
       }
       return {
@@ -332,6 +336,7 @@ const TVDashboard = () => {
   // The hero always features MetsXMFanZone TV (our own channel, live around the clock), never a
   // network like SNY. Use its live stream's details when one is published.
   const heroStream = liveStreams.find((s) => s.status === "live" && streamPath(s.title, s.id) === "/metsxmfanzone");
+  const heroOnAir = isOnAir(heroStream?.id);
 
   const articleItems = useMemo(() =>
     articles.map((a: any) => ({
@@ -350,11 +355,11 @@ const TVDashboard = () => {
     slides.push({
       id: "live-metsxmfanzone-tv",
       kind: "live",
-      badge: "Live now",
+      badge: heroOnAir ? "Live now" : "Our channel",
       title: "MetsXMFanZone TV",
       description: heroStream?.description || "Live coverage, Game Day Live and the podcast, on your TV.",
       image: heroStream?.thumbnail_url,
-      primaryLabel: "Watch live",
+      primaryLabel: heroOnAir ? "Watch live" : "Watch",
       to: "/metsxmfanzone",
     });
     articles.slice(0, 3).forEach((a: any) => {
@@ -370,7 +375,7 @@ const TVDashboard = () => {
       });
     });
     return slides;
-  }, [heroStream, articles]);
+  }, [heroStream, heroOnAir, articles]);
 
   // Loading state
   if (authLoading || subLoading) {
@@ -467,7 +472,7 @@ const TVDashboard = () => {
               {/* Live Now */}
               <div ref={liveRef} id="tv-sec-live">
                 {liveNowItems.length > 0 && (
-                  <TVContentRail title="Live Now" items={liveNowItems} accent onItemClick={openLive} />
+                  <TVContentRail title={liveNowItems.some((i) => !i.offline) ? "Live Now" : "Our Channels"} items={liveNowItems} accent onItemClick={openLive} />
                 )}
               </div>
 

@@ -1,3 +1,4 @@
+import { fetchOnAirIds } from "@/lib/onAir";
 import { useEffect, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
@@ -25,10 +26,11 @@ export const LiveStreamToast = () => {
           .select('id, title')
           .eq('status', 'live')
           .eq('published', true)
-          .limit(1);
+          .limit(20);
 
-        if (liveStreams && liveStreams.length > 0) {
-          const stream = liveStreams[0];
+        const onAir = liveStreams?.length ? await fetchOnAirIds() : [];
+        const stream = liveStreams?.find((s) => onAir.includes(s.id));
+        if (stream) {
           toast({
             title: (
               <div className="flex items-center gap-2">

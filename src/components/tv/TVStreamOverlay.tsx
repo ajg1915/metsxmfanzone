@@ -1,3 +1,4 @@
+import { usePlayerBridge } from "@/lib/playerBridge";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -35,6 +36,7 @@ export function TVStreamOverlay({ title, streamId }: TVStreamOverlayProps) {
     };
   }, []);
 
+  const { ready: playing } = usePlayerBridge();
   const { data: channels = [] } = useQuery({
     queryKey: ["tv-overlay-channels"],
     queryFn: async () => {
@@ -64,10 +66,12 @@ export function TVStreamOverlay({ title, streamId }: TVStreamOverlayProps) {
       <div className="absolute left-[3vw] top-[11vh] flex items-center gap-[1.6vw]">
         <img src={metsLogo} alt="" className="h-[9vh] w-auto" />
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#e11d48] px-4 py-1 text-[1rem] font-bold uppercase tracking-wider text-white">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-white" />
-            Live
-          </span>
+          {playing && (
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#e11d48] px-4 py-1 text-[1rem] font-bold uppercase tracking-wider text-white">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-white" />
+              Live
+            </span>
+          )}
           <h2 className="mt-1 max-w-[60vw] text-[2.4rem] font-bold leading-tight text-white drop-shadow">{title}</h2>
         </div>
       </div>

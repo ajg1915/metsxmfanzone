@@ -1,3 +1,4 @@
+import { useOnAir } from "@/lib/onAir";
 import logo from "@/assets/metsxmfanzone-logo.png";
 import { usePlansConfig, formatPrice } from "@/lib/plansConfig";
 import { useEffect, useState } from "react";
@@ -52,7 +53,7 @@ const Hero = () => {
   const [articleSlides, setArticleSlides] = useState<HeroSlide[]>([]);
   const [articlesLoaded, setArticlesLoaded] = useState(false);
   const [showUpgradePrompt, setShowUpgradePrompt] = useState(false);
-  const [isLiveNow, setIsLiveNow] = useState(false);
+  const { any: isLiveNow } = useOnAir();
   const navigate = useNavigate();
   const { permission, isSubscribed, requestPermission } = useNotifications();
   const { toast } = useToast();
@@ -69,17 +70,6 @@ const Hero = () => {
     }
   };
 
-
-  // Live check
-  useEffect(() => {
-    const check = async () => {
-      const { data } = await supabase.from('live_streams').select('id').eq('status', 'live').eq('published', true).limit(1);
-      setIsLiveNow(data && data.length > 0);
-    };
-    check();
-    const ch = supabase.channel('hero-live').on('postgres_changes', { event: '*', schema: 'public', table: 'live_streams' }, () => check()).subscribe();
-    return () => { supabase.removeChannel(ch); };
-  }, []);
 
   // Fetch the newest articles for the hero (Cloudflare only).
   useEffect(() => {

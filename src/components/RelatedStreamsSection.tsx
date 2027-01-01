@@ -1,3 +1,4 @@
+import { useOnAir } from "@/lib/onAir";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
@@ -138,7 +139,7 @@ const isMetsXM2 = (stream: Pick<LiveStreamRecord, "title" | "assigned_pages">) =
 };
 
 
-const streamToCard = (stream: LiveStreamRecord, fallback: RelatedStream): RelatedStream => {
+const streamToCard = (stream: LiveStreamRecord, fallback: RelatedStream, onAir: boolean): RelatedStream => {
   const pages = stream.assigned_pages || [];
   let href = `/live/${stream.id}`;
   if (pages.includes("mlb-network")) href = "/apple-tv";
@@ -150,8 +151,8 @@ const streamToCard = (stream: LiveStreamRecord, fallback: RelatedStream): Relate
     id: stream.id,
     title: stream.title,
     subtitle:
-      stream.status === "live" && stream.offline_loop
-        ? "Offline: loop playing"
+      stream.status === "live" && !onAir
+        ? "Off air right now"
         : stream.status === "scheduled"
         ? stream.scheduled_start ? `Upcoming — ${whenET(stream.scheduled_start)}` : "Upcoming — going live soon"
         : stream.description || fallback.subtitle,
@@ -162,8 +163,8 @@ const streamToCard = (stream: LiveStreamRecord, fallback: RelatedStream): Relate
     badge:
       stream.status === "scheduled"
         ? "Upcoming"
-        : stream.status === "live" && stream.offline_loop
-          ? "Offline"
+        : stream.status === "live" && !onAir
+          ? "Off air"
           : fallback.alwaysShow && stream.status === "live"
             ? "Live"
             : fallback.badge,
@@ -179,6 +180,8 @@ const RelatedStreamsSection = () => {
   const navigate = useNavigate();
   const [networkStreams, setNetworkStreams] = useState<LiveStreamRecord[]>([]);
   const [scrollPosition, setScrollPosition] = useState(0);
+  const { isOnAir } = useOnAir();
+  const onAirKey = networkStreams.filter((n) => isOnAir(n.id)).map((n) => n.id).join();
 
   useEffect(() => {
     let cancelled = false;
@@ -232,11 +235,12 @@ const RelatedStreamsSection = () => {
         const matches = networkStreams.filter((candidate) => !isOffseasonTeamStream(candidate) && matcher(candidate));
         // Live streams win over upcoming ones
         const stream = matches.find((c) => c.status === "live") || matches[0];
-        if (stream) return streamToCard(stream, FALLBACK_STREAMS[i]);
+        if (stream) return streamToCard(stream, FALLBACK_STREAMS[i], isOnAir(stream.id));
         return FALLBACK_STREAMS[i].alwaysShow ? FALLBACK_STREAMS[i] : null;
       })
       .filter((s): s is RelatedStream => s !== null);
-  }, [networkStreams]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [networkStreams, onAirKey]);
 
   const scroll = (direction: 'left' | 'right') => {
     const container = document.getElementById('network-streams-scroll');

@@ -34,6 +34,7 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import NewBadge from "@/components/NewBadge";
 import { startsSoon } from "@/lib/newItem";
+import { useOnAir } from "@/lib/onAir";
 
 interface LiveStream {
   id: string;
@@ -69,6 +70,8 @@ const SortableStreamCard = ({
   isProStream: boolean;
   guestPreview?: boolean;
 }) => {
+  const { isOnAir } = useOnAir();
+  const onAir = isOnAir(stream.id);
   const {
     attributes,
     listeners,
@@ -148,9 +151,9 @@ const SortableStreamCard = ({
               FREE
             </Badge>
           )}
-          <Badge variant={stream.status === 'live' ? "destructive" : "secondary"} className={cn("text-[10px] sm:text-xs px-1.5 py-0.5 font-semibold backdrop-blur-sm", stream.status === 'live' && "animate-pulse")}>
-            {stream.status === 'live' && <Radio className="w-2.5 h-2.5 mr-1" />}
-            {stream.status === 'live' ? 'LIVE' : stream.status === 'scheduled' ? 'UPCOMING' : 'ENDED'}
+          <Badge variant={onAir ? "destructive" : "secondary"} className={cn("text-xs px-1.5 py-0.5 font-semibold backdrop-blur-sm", onAir && "animate-pulse")}>
+            {onAir && <Radio className="w-2.5 h-2.5 mr-1" />}
+            {onAir ? 'LIVE' : stream.status === 'live' ? 'OFF AIR' : stream.status === 'scheduled' ? 'UPCOMING' : 'ENDED'}
           </Badge>
         </div>
 
@@ -194,6 +197,7 @@ const SortableStreamCard = ({
 };
 
 const LiveStreamsSection = () => {
+  const { any: anyOnAir } = useOnAir();
   const navigate = useNavigate();
   const { user } = useAuth();
   const { tier, isAdmin, hasNYSports, loading: subscriptionLoading } = useSubscription();
@@ -536,7 +540,7 @@ const LiveStreamsSection = () => {
         <div className="container mx-auto px-3 sm:px-6 lg:px-8 max-w-7xl">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-1.5 sm:gap-2">
-              <Radio className="w-4 h-4 sm:w-6 sm:h-6 text-red-500 animate-pulse" />
+              <Radio className={cn("w-4 h-4 sm:w-6 sm:h-6", anyOnAir ? "text-red-500 animate-pulse" : "text-muted-foreground")} />
               <h2 className="text-sm sm:text-xl md:text-2xl font-bold text-foreground">
                 Live Streams
               </h2>

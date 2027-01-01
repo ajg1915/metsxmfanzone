@@ -1,3 +1,4 @@
+import { useOnAir } from "@/lib/onAir";
 import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import Navigation from "@/components/Navigation";
@@ -30,6 +31,7 @@ interface StreamInfo {
 type MoreStream = { id: string; title: string; thumbnail_url: string | null; status: string; scheduled_start: string | null };
 
 const LiveStream = () => {
+  const { isOnAir } = useOnAir();
   useMarkEngaged();
   const { streamId } = useParams<{ streamId: string }>();
   const [more, setMore] = useState<MoreStream[]>([]);
@@ -143,7 +145,7 @@ const LiveStream = () => {
 
   const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const pageName = streamId && !UUID_RE.test(streamId) ? streamId : `stream-${stream.id}`;
-  const isLive = stream.status === "live";
+  const isLive = isOnAir(stream.id);
 
   return (
     <StreamTimeLimit streamId={stream.id} pageKey={pageName} allowGuestPreview nySportsStream={isNYSportsPackageStream(stream, pageName)} stream={stream}>
@@ -202,7 +204,7 @@ const LiveStream = () => {
                     </span>
                   ) : (
                     <Badge variant="secondary" className="text-[11px]">
-                      {stream.status.toUpperCase()}
+                      {stream.status === "live" ? "OFF AIR" : stream.status.toUpperCase()}
                     </Badge>
                   )}
                   <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-foreground">
@@ -235,11 +237,11 @@ const LiveStream = () => {
                             {m.thumbnail_url && <img src={m.thumbnail_url} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
                             <span
                               className={`absolute left-2 top-2 inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-white ${
-                                m.status === "live" ? "bg-red-700" : "bg-black/60"
+                                isOnAir(m.id) ? "bg-red-700" : "bg-black/60"
                               }`}
                             >
-                              {m.status === "live" ? <Radio className="h-3 w-3" /> : <CalendarClock className="h-3 w-3" />}
-                              {m.status === "live" ? "LIVE" : "UPCOMING"}
+                              {isOnAir(m.id) ? <Radio className="h-3 w-3" /> : <CalendarClock className="h-3 w-3" />}
+                              {isOnAir(m.id) ? "LIVE" : m.status === "live" ? "OFF AIR" : "UPCOMING"}
                             </span>
                           </div>
                           <p className="mt-2 line-clamp-2 text-[15px] font-semibold leading-tight text-foreground group-hover:text-primary">{m.title}</p>

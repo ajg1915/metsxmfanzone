@@ -18,6 +18,7 @@ const TEAMS: Team[] = [
 ];
 const TEAM_BY_KEY = Object.fromEntries(TEAMS.map((t) => [t.key, t]));
 
+import { useOnAir } from "@/lib/onAir";
 type Game = {
   id: string;
   team: string;
@@ -137,6 +138,7 @@ const GameRow = ({ g }: { g: Game }) => {
 const TVGuide = ({ className = "" }: { initialTeam?: string; className?: string }) => {
   const [games, setGames] = useState<Game[]>([]);
   const [streams, setStreams] = useState<OurStream[]>([]);
+  const { isOnAir } = useOnAir();
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const [daysShown, setDaysShown] = useState(PAGE_DAYS);
@@ -202,18 +204,18 @@ const TVGuide = ({ className = "" }: { initialTeam?: string; className?: string 
                   <span className="relative block h-[52px] w-[92px] shrink-0 overflow-hidden rounded-lg bg-muted">
                     <img src={s.thumbnail_url} alt="" loading="lazy" className="h-full w-full object-cover" />
                     {s.status === "live" && (
-                      <span className="absolute left-1 top-1 rounded-[3px] bg-red-700 px-1.5 py-px text-[9px] font-extrabold tracking-[0.08em] text-white">LIVE</span>
+                      <span className={`absolute left-1 top-1 rounded-[3px] px-1.5 py-0.5 text-[11px] font-extrabold leading-tight tracking-[0.06em] text-white ${isOnAir(s.id) ? "bg-red-700" : "bg-black/75"}`}>{isOnAir(s.id) ? "LIVE" : "OFF AIR"}</span>
                     )}
                   </span>
                 ) : (
-                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${s.status === "live" ? "bg-red-700 text-white" : "bg-white/10 text-foreground"}`}>
-                    {s.status === "live" ? <Radio className="h-4 w-4" /> : <CalendarClock className="h-4 w-4" />}
+                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${isOnAir(s.id) ? "bg-red-700 text-white" : "bg-white/10 text-foreground"}`}>
+                    {isOnAir(s.id) ? <Radio className="h-4 w-4" /> : <CalendarClock className="h-4 w-4" />}
                   </span>
                 )}
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-bold text-foreground">{s.title}</span>
                   <span className="block text-xs text-muted-foreground">
-                    {s.status === "live" ? "Live now" : s.scheduled_start ? `${fmt(s.scheduled_start, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} ET` : "Upcoming"}
+                    {s.status === "live" ? (isOnAir(s.id) ? "Live now" : "Off air right now") : s.scheduled_start ? `${fmt(s.scheduled_start, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} ET` : "Upcoming"}
                   </span>
                 </span>
               </Link>

@@ -1,3 +1,4 @@
+import { fetchOnAirIds } from "@/lib/onAir";
 import { toast } from "sonner";
 import { useEffect, useState } from "react";
 import { NavLink } from "@/components/NavLink";
@@ -111,7 +112,9 @@ const Navigation = () => {
     ]);
 
     const list: NotifItem[] = [];
-    (liveStreams.data || []).forEach((s: any) =>
+    // Streams that are switched on but not broadcasting are left out.
+    const onAir = (liveStreams.data || []).some((s: any) => s.status === "live") ? await fetchOnAirIds().catch(() => [] as string[]) : [];
+    (liveStreams.data || []).filter((s: any) => s.status !== "live" || onAir.includes(s.id)).forEach((s: any) =>
       list.push({
         id: `live-${s.id}`,
         type: "live",
@@ -366,7 +369,7 @@ const Navigation = () => {
                     <div className="grid grid-cols-2 gap-2 p-3">
                       {[
                         { label: "Account", icon: LayoutDashboard, go: () => navigate("/dashboard") },
-                        { label: "Watch Live", icon: Tv, go: () => handleProNavigation("/metsxmfanzone"), live: true },
+                        { label: "Watch Live", icon: Tv, go: () => handleProNavigation("/metsxmfanzone") },
                         { label: "TV Guide", icon: CalendarDays, go: () => navigate("/tv") },
                         { label: "Get the app", icon: Download, go: () => navigate("/install") },
                       ].map((t) => (
@@ -377,7 +380,6 @@ const Navigation = () => {
                         >
                           <span className="flex w-full items-center justify-between">
                             <t.icon className="h-5 w-5 text-primary" />
-                            {t.live && <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />}
                           </span>
                           <span className="text-[13px] font-semibold text-foreground">{t.label}</span>
                         </DropdownMenuItem>
