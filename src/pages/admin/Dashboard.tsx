@@ -1,224 +1,97 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { AlertTriangle, CheckCircle2, ChevronRight, ClipboardCheck, ClipboardList, FolderOpen, Loader2, Mail, Monitor, PenLine, Radio, Sparkles, Truck, Users } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchFeedHealth } from "@/lib/feedHealth";
+import { adminOrders } from "@/lib/shopApi";
 import { useDraftsWaiting } from "@/hooks/useDraftsWaiting";
-import {
-  Activity,
-  AlertTriangle,
-  ArrowRight,
-  ClipboardCheck,
-  FileText,
-  Mail,
-  PenLine,
-  Radio,
-  Users,
-  Video,
-  Zap,
-} from "lucide-react";
+import { useMembers } from "@/components/admin/members/useMembers";
 
-import { countManagedArticles } from "@/lib/articlesApi";
-type FeedState = { overall: string; problemCount: number } | null;
+type Stream = { id: string; title: string | null };
+type Extra = { live: Stream[]; feeds: number; toShip: number; applications: number; ready: boolean };
 
-/* --------------------------------- page ---------------------------------- */
-
+/** The first screen: what is waiting on Anthony, what is live, and the pages he opens most. */
 export default function AdminDashboard() {
-  const navigate = useNavigate();
-  const waiting = useDraftsWaiting("home");
-  const [loadingStats, setLoadingStats] = useState(true);
-  const [feed, setFeed] = useState<FeedState>(null);
-  const [stats, setStats] = useState({
-    activeUsers: 0,
-    totalBlogs: 0,
-    activeStreams: 0,
-    totalStreams: 0,
-    totalStories: 0,
-    totalPodcasts: 0,
-  });
+  const drafts = useDraftsWaiting("home") ?? 0;
+  const members = useMembers();
+  const [x, setX] = useState<Extra>({ live: [], feeds: 0, toShip: 0, applications: 0, ready: false });
 
   useEffect(() => {
-    let cancelled = false;
-
-    const fetchStats = async () => {
-      const nowIso = new Date().toISOString();
-      const [activeResult, streamsResult, blogsResult, storiesResult, podcastsResult] = await Promise.all([
-        supabase
-          .from("subscriptions")
-          .select("user_id")
-          .eq("status", "active")
-          .or(`end_date.is.null,end_date.gt.${nowIso}`),
-        supabase.from("live_streams").select("status"),
-        countManagedArticles().then((count) => ({ count }), () => ({ count: 0 })),
-        supabase.from("stories").select("*", { count: "exact", head: true }),
-        supabase.from("podcasts").select("*", { count: "exact", head: true }),
-      ]);
-
-      if (cancelled) return;
-      setStats({
-        activeUsers: new Set((activeResult.data || []).map((s: any) => s.user_id)).size,
-        totalBlogs: blogsResult.count || 0,
-        activeStreams: streamsResult.data?.filter((s) => s.status === "live").length || 0,
-        totalStreams: streamsResult.data?.length || 0,
-        totalStories: storiesResult.count || 0,
-        totalPodcasts: podcastsResult.count || 0,
-      });
-      setLoadingStats(false);
-    };
-
-    const fetchFeed = async () => {
-      try {
-        const data = await fetchFeedHealth();
-        if (!cancelled && data) setFeed({ overall: data.overall, problemCount: data.problemCount ?? 0 });
-      } catch {
-        if (!cancelled) setFeed({ overall: "unknown", problemCount: 0 });
-      }
-    };
-
-    fetchStats();
-    fetchFeed();
-    return () => {
-      cancelled = true;
-    };
+    let off = false;
+    const pending = (table: "writer_applications" | "podcaster_applications") =>
+      supabase.from(table).select("id", { count: "exact", head: true }).eq("status", "pending").then((r) => r.count || 0);
+    // Each check stands alone: one that fails is left out instead of blanking the page.
+    Promise.allSettled([
+      supabase.from("live_streams").select("id, title").eq("status", "live").then((r) => r.data || []),
+      fetchFeedHealth().then((d) => (d && d.overall !== "healthy" ? d.problemCount ?? 0 : 0)),
+      adminOrders().then((d) => d.totals.to_ship),
+      pending("writer_applications"),
+      pending("podcaster_applications"),
+    ]).then(([live, feeds, ship, writers, podcasters]) => {
+      if (off) return;
+      const v = <T,>(r: PromiseSettledResult<T>, d: T) => (r.status === "fulfilled" ? r.value : d);
+      setX({ live: v(live as PromiseSettledResult<Stream[]>, []), feeds: v(feeds, 0), toShip: v(ship, 0), applications: v(writers, 0) + v(podcasters, 0), ready: true });
+    });
+    return () => { off = true; };
   }, []);
 
-  const isLive = stats.activeStreams > 0;
-
-  const kpis = [
-    {
-      label: "Live now",
-      value: isLive ? `${stats.activeStreams}` : "Off air",
-      sub: `${stats.totalStreams} streams set up`,
-      icon: Radio,
-      tone: isLive ? "live" : "idle",
-      url: "/admin/live-streams",
-    },
-    {
-      label: "Paying members",
-      value: stats.activeUsers,
-      sub: "Active memberships",
-      icon: Users,
-      tone: "blue",
-      url: "/admin/user-management",
-    },
-    {
-      label: "Blog posts",
-      value: stats.totalBlogs,
-      sub: "Published articles",
-      icon: FileText,
-      tone: "blue",
-      url: "/admin/drafts",
-    },
-    {
-      label: "Feeds",
-      value: feed ? (feed.overall === "healthy" ? "All good" : feed.overall === "unknown" ? "—" : `${feed.problemCount} issue${feed.problemCount === 1 ? "" : "s"}`) : "Checking…",
-      sub: "Video, news & schedule sources",
-      icon: Activity,
-      tone: feed?.overall === "healthy" ? "ok" : feed?.overall === "unknown" || !feed ? "idle" : "warn",
-      url: "/admin/live-streams?tab=health",
-    },
-  ];
-
-  const toneRing: Record<string, string> = {
-    live: "text-[#FF7A3D] bg-[#FF5910]/12 border-[#FF5910]/30",
-    ok: "text-emerald-400 bg-emerald-400/10 border-emerald-400/25",
-    warn: "text-amber-400 bg-amber-400/10 border-amber-400/25",
-    blue: "text-[#4F8FE8] bg-[#1E5FBF]/12 border-[#1E5FBF]/30",
-    idle: "text-slate-400 bg-white/5 border-white/10",
-  };
-
-
+  const toFix = new Set(members.issues.map((i) => i.memberId || i.key)).size;
+  const paying = members.members.filter((m) => m.group === "paying").length;
+  const n = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : many}`;
   const needs = [
-    { label: "Drafts waiting for approval", count: waiting ?? 0, show: (waiting ?? 0) > 0, url: "/admin/drafts", icon: ClipboardCheck },
-    { label: "Feed problems", count: feed?.problemCount ?? 0, show: (feed?.problemCount ?? 0) > 0, url: "/admin/live-streams?tab=health", icon: AlertTriangle },
-  ].filter((n) => n.show);
+    { n: drafts, label: n(drafts, "article to approve", "articles to approve"), hint: "Read it, then post or reject it", url: "/admin/drafts", icon: ClipboardCheck },
+    { n: toFix, label: n(toFix, "account to fix", "accounts to fix"), hint: [...new Set(members.issues.map((i) => i.kind))].slice(0, 2).join(", "), url: "/admin/user-management?tab=fix", icon: Users },
+    { n: x.toShip, label: n(x.toShip, "order to ship", "orders to ship"), hint: "Add tracking once it's on its way", url: "/admin/shop/orders", icon: Truck },
+    { n: x.feeds, label: n(x.feeds, "feed problem", "feed problems"), hint: "Video, news or schedule isn't loading", url: "/admin/live-streams?tab=health", icon: AlertTriangle },
+    { n: x.applications, label: n(x.applications, "new application", "new applications"), hint: "Someone wants to write or podcast", url: "/admin/writer-applications", icon: ClipboardList },
+  ].filter((i) => i.n > 0);
+  const checking = !x.ready || members.loading || members.checking;
 
-  const quick = [
-    { label: "Go live", icon: Radio, url: "/admin/live-streams", primary: true },
-    { label: "Write article", icon: PenLine, url: "/admin/drafts/new" },
-    { label: "Members", icon: Users, url: "/admin/user-management" },
-    { label: "Daily Actions", icon: Zap, url: "/admin/daily-actions" },
-    { label: "Newsletter", icon: Mail, url: "/admin/newsletter" },
-    { label: "Highlights", icon: Video, url: "/admin/video-gallery-management" },
+  const shortcuts = [
+    { label: "Write", icon: PenLine, url: "/admin/drafts/new" },
+    { label: "Streams", icon: Radio, url: "/admin/live-streams" },
+    { label: "Stories", icon: Sparkles, url: "/admin/stories" },
+    { label: "My player", icon: Monitor, url: "/admin/private-player" },
+    { label: "Email", icon: Mail, url: "/admin/email-editor" },
+    { label: "Photos", icon: FolderOpen, url: "/admin/media-library" },
   ];
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-5 sm:space-y-6">
-      <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-white">Welcome back</h1>
-        <span
-          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
-            isLive ? toneRing.live : toneRing.idle
-          }`}
-        >
-          <span className={`h-1.5 w-1.5 rounded-full ${isLive ? "animate-pulse bg-[#FF5910]" : "bg-slate-500"}`} />
-          {isLive ? "On air" : "Off air"}
-        </span>
-      </div>
-
-      <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        {kpis.map(({ label, value, sub, icon: Icon, tone, url }) => (
-          <button
-            key={label}
-            onClick={() => navigate(url)}
-            className="adm-panel adm-panel-hover group min-w-0 p-4 text-left sm:p-5"
-          >
-            <div className="mb-3 flex items-center justify-between">
-              <span className={`flex h-9 w-9 items-center justify-center rounded-xl border ${toneRing[tone]}`}>
-                <Icon className="h-4 w-4" />
-              </span>
-              <ArrowRight className="h-4 w-4 text-slate-600 transition-all group-hover:translate-x-0.5 group-hover:text-[#FF7A3D]" />
-            </div>
-            <p className="adm-chip text-slate-400">{label}</p>
-            <p className="adm-display mt-1 truncate text-xl font-bold text-white sm:text-2xl">
-              {loadingStats && typeof value === "number" ? "—" : value}
-            </p>
-            <p className="mt-1 truncate text-xs text-slate-400">{sub}</p>
-          </button>
-        ))}
+    <div className="grid items-start gap-6 text-[#e9eff7] lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-10">
+      <section className="!p-0">
+        <h2 className="mb-3 flex items-center gap-2.5 !text-xl !font-bold">Needs you today{checking && <Loader2 className="h-5 w-5 animate-spin text-[#9dafc8]" aria-label="Still checking" />}</h2>
+        {needs.length > 0 ? (
+          <ul className="overflow-hidden rounded-2xl border border-[#283858] bg-[#111c31]">
+            {needs.map((i) => (
+              <li key={i.url} className="border-b border-[#22314f] last:border-b-0">
+                <Link to={i.url} className="flex min-h-[76px] items-center gap-3.5 px-4 hover:bg-white/[0.04] active:bg-white/5">
+                  <i.icon className="h-6 w-6 flex-none text-[#ff9a6b]" aria-hidden="true" />
+                  <span className="min-w-0 flex-1"><span className="block text-[17px] font-bold">{i.label}</span>{i.hint && <span className="block truncate text-sm text-[#b4c3d8]">{i.hint}</span>}</span>
+                  <ChevronRight className="h-5 w-5 flex-none text-[#9dafc8]" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="rounded-2xl border border-[#283858] bg-[#111c31] px-5 py-8 text-center">
+            {checking ? <p className="text-[15px] text-[#b4c3d8]">Checking articles, accounts, orders and feeds</p> : <><CheckCircle2 className="mx-auto h-8 w-8 text-[#8fd6a8]" aria-hidden="true" /><p className="mt-3 text-[17px] font-bold">Nothing is waiting on you</p></>}
+          </div>
+        )}
       </section>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
-        <section className="adm-panel p-4 sm:p-5 lg:col-span-3">
-          <h2 className="mb-2 text-white">Needs you today</h2>
-          {needs.length === 0 ? (
-            <p className="py-6 text-sm text-slate-400">All clear. Nothing is waiting on you.</p>
-          ) : (
-            <ul className="divide-y divide-white/10">
-              {needs.map(({ label, count, url, icon: Icon }) => (
-                <li key={label}>
-                  <button
-                    onClick={() => navigate(url)}
-                    className="flex min-h-[56px] w-full items-center gap-3 text-left text-[15px] font-semibold text-slate-100 hover:text-white"
-                  >
-                    <Icon className="h-5 w-5 flex-shrink-0 text-[#FF7A3D]" />
-                    <span className="min-w-0 flex-1">{label}</span>
-                    <span className="rounded-full bg-[#FF5910] px-2.5 py-0.5 text-xs font-extrabold text-[#0B1730]">{count}</span>
-                    <ArrowRight className="h-4 w-4 text-slate-500" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-
-        <section className="lg:col-span-2">
-          <h2 className="mb-2 text-white">Quick actions</h2>
-          <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-1">
-            {quick.map(({ label, icon: Icon, url, primary }) => (
-              <button
-                key={label}
-                onClick={() => navigate(url)}
-                className={`flex min-h-[52px] items-center gap-3 rounded-xl border px-4 text-left text-[15px] font-semibold transition-colors ${
-                  primary
-                    ? "border-[#FF5910] bg-[#FF5910] text-white hover:brightness-110"
-                    : "border-white/15 bg-white/[0.04] text-slate-100 hover:bg-white/10"
-                }`}
-              >
-                <Icon className="h-5 w-5 flex-shrink-0" />
-                {label}
-              </button>
+      <div className="space-y-6">
+        <section className="!p-0">
+          <h2 className="mb-3 !text-xl !font-bold">Go to</h2>
+          <div className="grid grid-cols-3 gap-2">
+            {shortcuts.map((s) => (
+              <Link key={s.label} to={s.url} className="flex min-h-[84px] flex-col items-center justify-center gap-2 rounded-2xl border border-[#283858] bg-[#111c31] text-[15px] font-semibold hover:bg-[#1a2946] active:bg-[#1a2946]"><s.icon className="h-6 w-6 text-[#ff9a6b]" aria-hidden="true" />{s.label}</Link>
             ))}
           </div>
+        </section>
+        <section className="!p-0">
+          <h2 className="mb-1 !text-xl !font-bold">Right now</h2>
+          <Link to="/admin/live-streams" className="flex min-h-14 items-center justify-between gap-3 border-b border-[#22314f] text-[15px]"><span className="text-[#b4c3d8]">On the air</span><span className="min-w-0 truncate text-right font-semibold">{!x.ready ? "" : x.live.length === 0 ? "Nothing" : x.live.length === 1 ? x.live[0].title || "1 stream" : `${x.live.length} streams`}</span></Link>
+          <Link to="/admin/user-management?tab=accounts" className="flex min-h-14 items-center justify-between gap-3 text-[15px]"><span className="text-[#b4c3d8]">Paying members</span><span className="font-semibold tabular-nums">{members.loading ? "" : paying}</span></Link>
         </section>
       </div>
     </div>

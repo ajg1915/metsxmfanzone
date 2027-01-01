@@ -179,7 +179,7 @@ function Members() {
             <DropdownMenuTrigger asChild><button type="button" aria-label="More member pages" className={`${secondary} !px-3`}><MoreHorizontal className="h-5 w-5" /></button></DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-60 bg-popover">
               <DropdownMenuItem className="min-h-11 text-[15px]" onClick={() => setParams({ tab: "staff" })}>Staff and roles</DropdownMenuItem>
-              {more.map((i) => <DropdownMenuItem key={i.url} asChild className="min-h-11 text-[15px]"><Link to={i.url}>{i.title}</Link></DropdownMenuItem>)}
+              {more.map((i) => <DropdownMenuItem key={i.url} asChild className="min-h-11 text-[15px]"><Link to={i.url}><i.icon className="mr-3 h-[18px] w-[18px]" />{i.title}</Link></DropdownMenuItem>)}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>

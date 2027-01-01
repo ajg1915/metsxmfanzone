@@ -161,9 +161,6 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background relative">
-      {/* Popup notification modal */}
-      <Suspense fallback={null}>
-      </Suspense>
 
       {/* Immersive animated background - lazy loaded */}
       <Suspense fallback={null}>

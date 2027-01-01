@@ -1489,6 +1489,16 @@ google-cast-launcher,
   border-color: hsl(var(--adm-orange) / 0.55) !important;
 }
 
+/* Older admin pages used 8-11px text and 28-32px buttons. Bring both up to a readable, tappable size. */
+.admin-shell main :is([class~="text-[8px]"], [class~="text-[9px]"], [class~="text-[10px]"], [class~="text-[11px]"], [class~="text-xs"]) {
+  font-size: 13px;
+  line-height: 1.35;
+}
+@media (max-width: 767px) {
+  .admin-shell main :is(button, a):is(.h-7, .h-8, .h-9) { min-height: 42px; }
+  .admin-shell main button:is(.w-7, .w-8, .w-9) { min-width: 42px; }
+}
+
 .adm-panel {
   background: hsl(var(--adm-panel));
   border: 1px solid hsl(var(--adm-line));

@@ -8,7 +8,9 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
-import { ADMIN_NAV } from "./adminNav";
+import { ADMIN_HUBS, ADMIN_PUT_AWAY, hubItems } from "./adminNav";
+
+const SECTIONS = [...ADMIN_HUBS.map((h) => ({ title: h.title, items: hubItems(h) })), { title: "Put away", items: ADMIN_PUT_AWAY }];
 
 type Props = {
   open: boolean;
@@ -31,15 +33,15 @@ export function AdminCommandPalette({ open, onOpenChange }: Props) {
 
   return (
     <CommandDialog open={open} onOpenChange={onOpenChange}>
-      <CommandInput placeholder="Search admin pages..." />
+      <CommandInput placeholder="Find a page" />
       <CommandList>
-        <CommandEmpty>No pages found.</CommandEmpty>
-        {ADMIN_NAV.map((section) => (
+        <CommandEmpty>No page matches that. Try a shorter word.</CommandEmpty>
+        {SECTIONS.map((section) => (
           <CommandGroup key={section.title} heading={section.title}>
             {section.items.map((item) => (
               <CommandItem
                 key={item.url}
-                value={`${section.title} ${item.title}`}
+                value={`${section.title} ${item.title} ${item.also || ""}`}
                 onSelect={() => {
                   onOpenChange(false);
                   navigate(item.url);

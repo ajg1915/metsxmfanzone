@@ -1,102 +1,53 @@
-import { useEffect, useState } from "react";
-import { NavLink, useLocation } from "react-router-dom";
-import { ChevronDown, ChevronRight } from "lucide-react";
-import { ADMIN_HUBS, findActiveHub, hubItems, isUrlActive } from "@/components/admin/adminNav";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { ChevronDown } from "lucide-react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { activeItem, findActiveHub } from "@/components/admin/adminNav";
 import { useDraftsWaiting } from "@/hooks/useDraftsWaiting";
 
-/**
- * One row of pages for the current section. Every page in the section is a single pill,
- * so there is only one level to look at. Hidden when a section has just one page.
- */
+const tab = (on: boolean) =>
+  `relative flex min-h-12 flex-none items-center justify-center whitespace-nowrap text-[15px] font-semibold sm:text-base ${on ? "text-white" : "text-[#b4c3d8] hover:text-white"}`;
+const Underline = () => <span className="absolute inset-x-0 bottom-0 h-[3px] rounded-full bg-[#ff5910]" />;
+
+/** The same tab row on every section: main pages as tabs, the rest behind More. */
 export function AdminHubTabs() {
   const { pathname } = useLocation();
-  const hub = findActiveHub(pathname) ?? ADMIN_HUBS[0];
-  const items = hubItems(hub);
+  const hub = findActiveHub(pathname);
   const waiting = useDraftsWaiting(pathname);
-  const [open, setOpen] = useState(false);
-  useEffect(() => setOpen(false), [pathname]);
 
-  // Members has its own tabs and a More menu with these same pages.
-  if (items.length <= 1 || pathname === "/admin/user-management") return null;
+  // Members draws its own tabs. A put-away page belongs to no section.
+  if (!hub || pathname === "/admin/user-management" || hub.tabs.length + hub.more.length <= 1) return null;
 
-  // Longest matching url wins so "/admin/drafts/new" does not also light up "/admin/drafts".
-  const activeUrl = items
-    .filter((i) => isUrlActive(i.url, pathname))
-    .sort((a, b) => b.url.length - a.url.length)[0]?.url;
-
-  const current = items.find((i) => i.url === activeUrl) ?? items[0];
+  const onTab = activeItem([...hub.tabs, ...hub.more], pathname);
+  const onMore = hub.more.find((i) => i.url === onTab?.url);
 
   return (
-    <nav aria-label={`${hub.title} pages`} className="mb-4 sm:mb-5">
-      {/* Phone: one button that opens the full list of pages in this section */}
-      <div className="md:hidden">
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          className="flex min-h-[52px] w-full items-center gap-3 rounded-2xl border border-[#2a3a5c] bg-[#111b30] px-4 text-left"
-        >
-          <current.icon className="h-5 w-5 text-[#FF9A6B]" />
-          <span className="min-w-0 flex-1">
-            <span className="block text-xs font-medium text-slate-400">{hub.title}</span>
-            <span className="block truncate text-[15px] font-bold text-white">{current.title}</span>
-          </span>
-          <span className="text-xs font-semibold text-slate-300">{items.length} pages</span>
-          <ChevronDown className={`h-5 w-5 text-slate-300 transition-transform ${open ? "rotate-180" : ""}`} />
-        </button>
-        {open && (
-          <ul className="mt-2 rounded-2xl border border-[#2a3a5c] bg-[#111b30] px-4">
-            {items.map((item, idx) => {
-              const active = item.url === activeUrl;
-              return (
-                <li key={item.url} className={idx === items.length - 1 ? "" : "border-b border-[#22314f]"}>
-                  <NavLink
-                    to={item.url}
-                    className={`flex min-h-[60px] items-center gap-3 text-base font-semibold ${
-                      active ? "text-[#FF9A6B]" : "text-slate-100"
-                    }`}
-                  >
-                    <item.icon className="h-5 w-5 flex-shrink-0" />
-                    <span className="min-w-0 flex-1">{item.title}</span>
-                    {item.title === "Drafts" && waiting ? (
-                      <span className="rounded-full bg-[#FF5910] px-2 py-px text-xs font-extrabold text-[#0B1730]">{waiting}</span>
-                    ) : null}
-                    <ChevronRight className="h-4 w-4 text-slate-400" />
-                  </NavLink>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
-
-      <div className="hidden md:block">
-      <div className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {items.map((item) => {
-          const active = item.url === activeUrl;
+    <nav aria-label={`${hub.title} pages`} className="-mx-4 mb-5 border-b border-[#283858] px-4 sm:mx-0 sm:px-0">
+      <h1 className="hidden !text-3xl sm:block">{hub.title}</h1>
+      <div className="flex justify-between gap-3 sm:justify-start sm:gap-8">
+        {hub.tabs.map((item) => {
+          const on = item.url === onTab?.url;
           return (
-            <NavLink
-              key={item.url}
-              to={item.url}
-              aria-current={active ? "page" : undefined}
-              className={`flex h-11 flex-shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 text-sm transition-colors ${
-                active
-                  ? "border-[#FF5910] bg-[#FF5910]/15 font-bold text-white"
-                  : "border-white/15 font-medium text-slate-200 hover:bg-white/5 hover:text-white"
-              }`}
-            >
-              <item.icon className="h-4 w-4" />
+            <NavLink key={item.url} to={item.url} end className={tab(on)} aria-current={on ? "page" : undefined}>
               {item.title}
-              {item.title === "Drafts" && waiting ? (
-                <span className="rounded-full bg-[#FF5910] px-2 py-px text-xs font-extrabold text-[#0B1730]">
-                  {waiting}
-                  <span className="sr-only"> waiting for approval</span>
-                </span>
-              ) : null}
+              {item.url === "/admin/drafts" && waiting ? <span className="ml-1.5 inline-block min-w-5 rounded-full bg-[#ff5910] px-1.5 text-center text-xs font-bold leading-5 text-[#0b1220]">{waiting}<span className="sr-only"> waiting for approval</span></span> : null}
+              {on && <Underline />}
             </NavLink>
           );
         })}
-      </div>
+        {hub.more.length > 0 && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button type="button" className={tab(!!onMore)}>{onMore ? onMore.title : "More"}<ChevronDown className="ml-1 h-4 w-4" aria-hidden="true" />{onMore && <Underline />}</button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-60 bg-popover">
+              {hub.more.map((item) => (
+                <DropdownMenuItem key={item.url} asChild className="min-h-11 text-[15px]">
+                  <Link to={item.url} className={item.url === onMore?.url ? "font-bold text-[#ffb08a]" : ""}><item.icon className="mr-3 h-[18px] w-[18px]" />{item.title}</Link>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
       </div>
     </nav>
   );

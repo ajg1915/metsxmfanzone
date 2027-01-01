@@ -1,141 +1,64 @@
-import { useMemo, useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
-import { Search } from "lucide-react";
+import { useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ChevronDown, Search } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
-import {
-  ADMIN_HUBS,
-  ADMIN_NAV_ITEMS,
-  findActiveHub,
-  hubLandingUrl,
-  hubPageCount,
-} from "@/components/admin/adminNav";
-import { useLocation } from "react-router-dom";
+import { ADMIN_HUBS, ADMIN_PUT_AWAY, hubItems, isUrlActive, searchPages, type AdminNavItem } from "@/components/admin/adminNav";
 
-type Props = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  onSignOut?: () => void;
-};
+type Props = { open: boolean; onOpenChange: (open: boolean) => void; onSignOut?: () => void };
 
-/** Phone menu: every hub as a large tap card, plus search across all pages. */
+/** Phone menu: every page, grouped by section, each one tap away. */
 export function AdminMobileMenu({ open, onOpenChange, onSignOut }: Props) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const activeHub = findActiveHub(pathname);
   const [query, setQuery] = useState("");
+  const [away, setAway] = useState(false);
+  const results = searchPages(query);
+  const close = () => { setQuery(""); setAway(false); onOpenChange(false); };
 
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return [];
-    return ADMIN_NAV_ITEMS.filter(
-      (i) => i.title.toLowerCase().includes(q) || i.section.toLowerCase().includes(q)
+  const page = (item: AdminNavItem, note?: string) => {
+    const on = item.url === "/admin" ? pathname === item.url : pathname === item.url || (isUrlActive(item.url, pathname) && item.url !== "/admin/drafts");
+    return (
+      <li key={item.url}>
+        <Link to={item.url} onClick={close} aria-current={on ? "page" : undefined} className={`flex min-h-12 items-center gap-3 rounded-xl px-3 text-[15px] font-semibold ${on ? "bg-[#ff5910]/15 text-[#ffb08a]" : "bg-[#111c31] text-[#e9eff7] active:bg-white/10"}`}>
+          <item.icon className="h-5 w-5 flex-none text-[#ff9a6b]" />
+          <span className="min-w-0 flex-1 leading-tight">{item.title}{note && <span className="block text-[13px] font-normal text-[#9dafc8]">{note}</span>}</span>
+        </Link>
+      </li>
     );
-  }, [query]);
-
-  const close = () => {
-    setQuery("");
-    onOpenChange(false);
   };
 
   return (
     <Sheet open={open} onOpenChange={(v) => (v ? onOpenChange(true) : close())}>
-      <SheetContent
-        side="bottom"
-        className="admin-shell flex h-[92dvh] flex-col gap-4 rounded-t-3xl border-white/10 bg-[#0B1730] p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-white"
-      >
-        <SheetTitle className="font-['Barlow_Condensed',sans-serif] text-[28px] font-bold text-white">
-          All sections
-        </SheetTitle>
-        <SheetDescription className="sr-only">Jump to any admin section or page.</SheetDescription>
-
-        <label className="flex h-12 items-center gap-2.5 rounded-2xl border border-white/15 bg-white/[0.06] px-3.5 text-slate-300">
-          <Search className="h-[18px] w-[18px]" />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Find any page"
-            aria-label="Find any admin page"
-            className="min-w-0 flex-1 bg-transparent text-base text-white placeholder:text-slate-400 focus:outline-none"
-          />
+      <SheetContent side="bottom" className="admin-shell flex h-[92dvh] flex-col gap-4 rounded-t-3xl border-white/10 bg-[#0b1220] p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-[#e9eff7]">
+        <SheetTitle className="text-2xl font-bold text-white">All pages</SheetTitle>
+        <SheetDescription className="sr-only">Every admin page, grouped by section.</SheetDescription>
+        <label className="flex h-12 flex-none items-center gap-2.5 rounded-xl border border-[#3a4d73] bg-[#111c31] px-3.5">
+          <Search className="h-5 w-5 text-[#9dafc8]" aria-hidden="true" />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Find a page" aria-label="Find a page" className="min-w-0 flex-1 bg-transparent text-base text-white placeholder:text-[#9dafc8] focus:outline-none" />
         </label>
 
-        <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain">
           {query.trim() ? (
-            results.length === 0 ? (
-              <p className="px-1 py-4 text-sm text-slate-300">No pages match “{query}”.</p>
-            ) : (
-              <ul className="flex flex-col gap-2">
-                {results.map((item) => (
-                  <li key={item.url + item.title}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        close();
-                        navigate(item.url);
-                      }}
-                      className="flex h-14 w-full items-center gap-3 rounded-2xl border border-white/10 bg-[#111b30] px-4 text-left"
-                    >
-                      <item.icon className="h-5 w-5 text-[#FF9A6B]" />
-                      <span className="flex-1 text-[15px] font-medium">{item.title}</span>
-                      <span className="text-xs text-slate-300">{item.section}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )
+            results.length ? <ul className="space-y-2">{results.map((i) => page(i, i.section))}</ul> : <p className="px-1 py-4 text-[15px] text-[#b4c3d8]">No page matches that. Try a shorter word.</p>
           ) : (
-            <div className="grid grid-cols-2 gap-2.5">
-              {ADMIN_HUBS.map((hub) => {
-                const active = activeHub?.key === hub.key;
-                return (
-                  <NavLink
-                    key={hub.key}
-                    to={hubLandingUrl(hub)}
-                    onClick={close}
-                    className={`flex min-h-[96px] flex-col gap-2.5 rounded-2xl border p-3.5 ${
-                      active
-                        ? "border-[#FF5910]/60 bg-[#FF5910]/15"
-                        : "border-white/12 bg-[#111b30]"
-                    }`}
-                  >
-                    <span className="flex items-center justify-between text-[#FF9A6B]">
-                      <hub.icon className="h-6 w-6" />
-                      <span className="text-[12.5px] text-slate-300">{hubPageCount(hub)}</span>
-                    </span>
-                    <span className="font-['Barlow_Condensed',sans-serif] text-2xl font-bold leading-none text-white">
-                      {hub.title}
-                    </span>
-                    <span className="text-[12.5px] leading-snug text-slate-300">{hub.hint}</span>
-                  </NavLink>
-                );
-              })}
-            </div>
+            <>
+              {ADMIN_HUBS.map((hub) => (
+                <section key={hub.key} className="!p-0">
+                  <h2 className="mb-2 !text-base !font-bold text-white">{hub.title}</h2>
+                  <ul className="grid grid-cols-2 gap-2">{hubItems(hub).map((i) => page(i))}</ul>
+                </section>
+              ))}
+              <section className="!p-0">
+                <button type="button" aria-expanded={away} onClick={() => setAway(!away)} className="flex min-h-11 w-full items-center justify-between text-[15px] font-semibold text-[#b4c3d8]">Put away ({ADMIN_PUT_AWAY.length})<ChevronDown className={`h-5 w-5 transition-transform ${away ? "rotate-180" : ""}`} aria-hidden="true" /></button>
+                {away && <><p className="mb-2 text-sm text-[#9dafc8]">The site no longer uses these. They still open if you need them.</p><ul className="grid grid-cols-2 gap-2">{ADMIN_PUT_AWAY.map((i) => page(i))}</ul></>}
+              </section>
+            </>
           )}
         </div>
 
-        <div className="flex gap-2.5">
-          <button
-            type="button"
-            onClick={() => {
-              close();
-              navigate("/");
-            }}
-            className="h-12 flex-1 rounded-2xl border border-white/20 text-[15px] font-semibold"
-          >
-            View site
-          </button>
-          {onSignOut && (
-            <button
-              type="button"
-              onClick={() => {
-                close();
-                onSignOut();
-              }}
-              className="h-12 flex-1 rounded-2xl border border-white/20 text-[15px] font-semibold"
-            >
-              Sign out
-            </button>
-          )}
+        <div className="flex flex-none gap-2">
+          <button type="button" onClick={() => { close(); navigate("/"); }} className="h-12 flex-1 rounded-xl border border-[#3a4d73] text-[15px] font-semibold">View site</button>
+          {onSignOut && <button type="button" onClick={() => { close(); onSignOut(); }} className="h-12 flex-1 rounded-xl border border-[#3a4d73] text-[15px] font-semibold">Sign out</button>}
         </div>
       </SheetContent>
     </Sheet>

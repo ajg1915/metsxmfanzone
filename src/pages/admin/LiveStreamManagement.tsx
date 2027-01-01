@@ -903,7 +903,6 @@ export default function LiveStreamManagement() {
 
   return (
     <AdminPage>
-      {hubTab === "now" && <TikTokLiveToggle />}
       <AdminPageHeader
         icon={Radio}
         title="Live Streams"
@@ -1585,6 +1584,7 @@ export default function LiveStreamManagement() {
           )}
         </DialogContent>
       </Dialog>
+      {hubTab === "now" && <TikTokLiveToggle />}
     </AdminPage>
   );
 }

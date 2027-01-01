@@ -51,7 +51,6 @@ const MemberFeedback = lazyWithRetry(() => import("./pages/admin/MemberFeedback"
 const PolicyUpdates = lazyWithRetry(() => import("./pages/admin/PolicyUpdates"), "page-admin-policy-updates");
 const ClaimShirt = lazyWithRetry(() => import("./pages/ClaimShirt"), "page-claim-shirt");
 const PostsManagement = lazyWithRetry(() => import("./pages/admin/PostsManagement"), "page-admin-posts-management");
-const UserRoles = lazyWithRetry(() => import("./pages/admin/UserRoles"), "page-admin-user-roles");
 const AdminSettings = lazyWithRetry(() => import("./pages/admin/AdminSettings"), "page-admin-settings");
 const WelcomeScreenManagement = lazyWithRetry(() => import("./pages/admin/WelcomeScreenManagement"), "page-admin-welcome-screen");
 const PrivatePlayer = lazyWithRetry(() => import("./pages/admin/PrivatePlayer"), "page-admin-private-player");
@@ -425,7 +424,7 @@ const AppContent = () => {
               <Route path="shop/products" element={<ShopProducts />} />
               <Route path="shop/orders" element={<ShopOrders />} />
               <Route path="events" element={<EventsManagement />} />
-              <Route path="tutorial" element={<TutorialManagement />} />
+              <Route path="tutorial" element={<Navigate to="/admin/tutorials" replace />} />
               <Route path="newsletter" element={<NewsletterGenerator />} />
               <Route path="email-editor" element={<EmailEditor />} />
               <Route path="email-templates" element={<EmailTemplateSettings />} />
@@ -436,7 +435,7 @@ const AppContent = () => {
               <Route path="policy-updates" element={<PolicyUpdates />} />
               <Route path="posts" element={<PostsManagement />} />
               <Route path="business-ads" element={<BusinessAdsManagement />} />
-              <Route path="roles" element={<UserRoles />} />
+              <Route path="roles" element={<Navigate to="/admin/user-management?tab=staff" replace />} />
               <Route path="user-management" element={<UserManagement />} />
               <Route path="subscriptions" element={<Navigate to="/admin/user-management?tab=billing" replace />} />
               <Route path="trials" element={<TrialManagement />} />

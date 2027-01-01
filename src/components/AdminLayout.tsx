@@ -6,7 +6,7 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AdminSidebar } from "@/components/AdminSidebar";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
-import { AlertTriangle, Home, LayoutGrid, LogIn, RefreshCw, Search } from "lucide-react";
+import { AlertTriangle, Globe, Home, LayoutGrid, LogIn, RefreshCw, Search } from "lucide-react";
 
 import { generateDeviceFingerprint } from "@/utils/deviceFingerprint";
 import logo from "@/assets/metsxmfanzone-logo.png";
@@ -89,19 +89,9 @@ function AdminHeader({
     <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-2 border-b border-white/5 bg-[#0e1730]/85 px-3  sm:gap-4 sm:px-6">
       <div className="flex min-w-0 items-center gap-2">
         <SidebarTrigger className="hidden h-10 w-10 rounded-xl text-slate-200 hover:bg-white/5 hover:text-white md:inline-flex" />
-        <button
-          type="button"
-          onClick={() => navigate("/")}
-          className="flex min-w-0 items-center gap-2 rounded-xl px-1 py-1 text-left hover:bg-white/5"
-        >
-          <img src={logo} alt="MetsXMFanZone" className="h-8 w-auto flex-shrink-0" />
-          <span className="hidden min-w-0 flex-col leading-tight sm:flex">
-            <span className="adm-display truncate text-[13px] font-bold text-white">MetsXMFanZone</span>
-            <span className="adm-chip truncate text-[10px] text-[#FF9A6B]">Control Room</span>
-          </span>
-          <span className="truncate font-['Barlow_Condensed',sans-serif] text-[26px] font-bold leading-none text-white sm:hidden">
-            {hubTitle}
-          </span>
+        <button type="button" onClick={() => navigate("/admin")} aria-label="Admin home" className="flex min-w-0 items-center gap-2 rounded-xl px-1 py-1 text-left md:hidden">
+          <img src={logo} alt="" className="h-8 w-auto flex-shrink-0" />
+          <span className="truncate font-['Barlow_Condensed',sans-serif] text-[26px] font-bold leading-none text-white">{hubTitle}</span>
         </button>
       </div>
 
@@ -112,7 +102,7 @@ function AdminHeader({
           className="relative w-full rounded-xl border border-white/15 bg-white/[0.06] py-2.5 pl-10 pr-14 text-left text-sm text-slate-300 transition-all hover:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-[#FF5910]/40"
         >
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
-          Search admin pages…
+          Find a page
           <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-white/10 bg-white/10 px-1.5 py-0.5 font-mono text-[9px] text-slate-400">
             ⌘K
           </span>
@@ -123,14 +113,14 @@ function AdminHeader({
         <button
           onClick={onOpenSearch}
           className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-200 transition-all hover:bg-white/5 hover:text-white sm:hidden"
-          title="Search admin"
+          aria-label="Find a page"
         >
           <Search className="h-4.5 w-4.5" />
         </button>
         <button
           onClick={() => window.location.reload()}
-          className="hidden h-11 w-11 items-center justify-center rounded-xl text-slate-300 transition-all hover:bg-white/5 hover:text-white sm:flex"
-          title="Refresh"
+          className="hidden h-11 w-11 items-center justify-center rounded-xl text-slate-300 transition-all hover:bg-white/5 hover:text-white md:flex"
+          aria-label="Reload this page"
         >
           <RefreshCw className="h-4.5 w-4.5" />
         </button>
@@ -139,9 +129,10 @@ function AdminHeader({
           variant="ghost"
           size="sm"
           onClick={() => navigate("/")}
-          className="h-9 rounded-xl px-2.5 text-[11px] text-slate-300 hover:bg-white/5 hover:text-white"
+          aria-label="View site"
+          className="h-11 rounded-xl px-3 text-sm font-semibold text-slate-200 hover:bg-white/5 hover:text-white"
         >
-          <Home className="h-4 w-4 sm:mr-1.5" />
+          <Globe className="h-5 w-5 sm:mr-1.5" />
           <span className="hidden sm:inline">View site</span>
         </Button>
       </div>
@@ -411,7 +402,7 @@ export function AdminLayout() {
   return (
     <SidebarProvider defaultOpen={typeof window === "undefined" || window.innerWidth >= 1024}>
       <div className="admin-shell flex min-h-screen w-full overflow-x-clip">
-        <AdminSidebar />
+        <AdminSidebar onSignOut={handleFreshAdminLogin} />
         <div className="flex-1 flex flex-col min-w-0 w-full max-w-full">
           <AdminHeader navigate={navigate} onOpenSearch={() => setSearchOpen(true)} />
           <AdminCommandPalette open={searchOpen} onOpenChange={setSearchOpen} />

@@ -200,16 +200,16 @@ export default function AdminSettings() {
       <Tabs defaultValue="branding" className="space-y-4">
         <TabsList className="grid w-full grid-cols-3 h-auto p-1 bg-muted/50 backdrop-blur-sm rounded-lg">
           <TabsTrigger value="branding" className="flex items-center gap-2 data-[state=active]:bg-background data-[state=active]:shadow-sm py-2">
-            <Palette className="h-4 w-4" />
-            <span className="hidden sm:inline">Branding</span>
+            <Palette className="hidden h-4 w-4 sm:block" />
+            <span>Branding</span>
           </TabsTrigger>
           <TabsTrigger value="features" className="flex items-center gap-2 data-[state=active]:bg-background data-[state=active]:shadow-sm py-2">
-            <ToggleLeft className="h-4 w-4" />
-            <span className="hidden sm:inline">Features</span>
+            <ToggleLeft className="hidden h-4 w-4 sm:block" />
+            <span>Features</span>
           </TabsTrigger>
           <TabsTrigger value="maintenance" className="flex items-center gap-2 data-[state=active]:bg-background data-[state=active]:shadow-sm py-2">
-            <AlertTriangle className="h-4 w-4" />
-            <span className="hidden sm:inline">Maintenance</span>
+            <AlertTriangle className="hidden h-4 w-4 sm:block" />
+            <span>Maintenance</span>
           </TabsTrigger>
         </TabsList>
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AlertTriangle, Bell, UserPlus, CreditCard, MessageSquare, Loader2, LogIn } from "lucide-react";
+import { AlertTriangle, Bell, UserPlus, CreditCard, MessageSquare, Loader2 } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDistanceToNow } from "date-fns";
@@ -7,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 
 type Item = {
   id: string;
-  type: "signup" | "login" | "subscription" | "contact" | "stream_issue";
+  type: "signup" | "subscription" | "contact" | "stream_issue";
   title: string;
   subtitle: string;
   created_at: string;
@@ -25,17 +25,10 @@ export function NotificationsBell() {
     setLoading(true);
     try {
       const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-      const [profilesRes, loginsRes, subsRes, contactsRes, issuesRes] = await Promise.all([
+      const [profilesRes, subsRes, contactsRes, issuesRes] = await Promise.all([
         supabase
           .from("profiles")
           .select("id, full_name, email, created_at")
-          .gte("created_at", since)
-          .order("created_at", { ascending: false })
-          .limit(10),
-        supabase
-          .from("activity_logs")
-          .select("id, action, created_at, user_agent")
-          .eq("action", "member_login_success")
           .gte("created_at", since)
           .order("created_at", { ascending: false })
           .limit(10),
@@ -69,17 +62,7 @@ export function NotificationsBell() {
           title: "New signup",
           subtitle: p.full_name || p.email || "New member",
           created_at: p.created_at,
-          href: "/admin/user-management",
-        })
-      );
-      (loginsRes.data || []).forEach((event: any) =>
-        merged.push({
-          id: `login-${event.id}`,
-          type: "login",
-          title: "Member login",
-          subtitle: event.user_agent || "Verified member session",
-          created_at: event.created_at,
-          href: "/admin/activity",
+          href: `/admin/user-management?tab=accounts&id=${p.id}`,
         })
       );
       (subsRes.data || []).forEach((s: any) =>
@@ -99,7 +82,7 @@ export function NotificationsBell() {
           title: "Contact message",
           subtitle: `${c.name || "Anon"}: ${c.subject || "(no subject)"}`,
           created_at: c.created_at,
-          href: "/admin/contact-submissions",
+          href: "/admin",
         })
       );
       (issuesRes.data || []).forEach((issue: any) =>
@@ -109,7 +92,7 @@ export function NotificationsBell() {
           title: `${issue.severity} stream issue`,
           subtitle: issue.issue_type,
           created_at: issue.created_at,
-          href: "/admin/stream-issues",
+          href: "/admin/live-streams?tab=health",
         })
       );
 
@@ -134,7 +117,6 @@ export function NotificationsBell() {
       .channel("admin-member-alerts")
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "profiles" }, load)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "subscriptions" }, load)
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "activity_logs" }, load)
       .subscribe();
     return () => {
       clearInterval(t);
@@ -151,16 +133,16 @@ export function NotificationsBell() {
   };
 
   const iconFor = (t: Item["type"]) =>
-    t === "signup" ? UserPlus : t === "login" ? LogIn : t === "subscription" ? CreditCard : t === "stream_issue" ? AlertTriangle : MessageSquare;
+    t === "signup" ? UserPlus : t === "subscription" ? CreditCard : t === "stream_issue" ? AlertTriangle : MessageSquare;
 
   return (
     <Popover open={open} onOpenChange={handleOpen}>
       <PopoverTrigger asChild>
         <button
-          className="relative p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/5 transition-all hidden sm:inline-flex"
-          title="Notifications"
+          className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-200 transition-all hover:bg-white/5 hover:text-white"
+          aria-label={unread > 0 ? `Notifications, ${unread} new` : "Notifications"}
         >
-          <Bell className="w-4 h-4" />
+          <Bell className="h-5 w-5" />
           {unread > 0 && (
             <span className="absolute top-0.5 right-0.5 min-w-[16px] h-4 px-1 text-[9px] font-bold text-white bg-[#FF5910] rounded-full flex items-center justify-center">
               {unread > 9 ? "9+" : unread}
@@ -201,13 +183,13 @@ export function NotificationsBell() {
                     <Icon className="w-3.5 h-3.5" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-[11px] font-semibold text-white truncate">
+                    <p className="text-sm font-semibold text-white truncate">
                       {item.title}
                     </p>
-                    <p className="text-[10px] text-slate-400 truncate">
+                    <p className="text-[13px] text-slate-300 truncate">
                       {item.subtitle}
                     </p>
-                    <p className="text-[9px] text-slate-600 mt-0.5">
+                    <p className="text-xs text-slate-400 mt-0.5">
                       {formatDistanceToNow(new Date(item.created_at), { addSuffix: true })}
                     </p>
                   </div>

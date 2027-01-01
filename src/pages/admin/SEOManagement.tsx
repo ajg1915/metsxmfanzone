@@ -394,7 +394,7 @@ export default function SEOManagement() {
           {/* Search and Actions */}
           <div className="flex flex-col sm:flex-row gap-2">
             <AdminSearch value={searchQuery} onChange={setSearchQuery} placeholder="Search pages..." />
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button variant="outline" size="sm" onClick={fetchSEOSettings} className="gap-1.5">
                 <RefreshCw className="h-3.5 w-3.5" />
                 Refresh
