@@ -3,6 +3,7 @@ import { enablePush, GLOBAL_INTEREST } from "@/lib/pusherBeams";
 import BrandIcon from "@/components/brand/BrandIcon";
 import { Link } from "react-router-dom";
 import { useUnseenGuideItems } from "@/components/MobileGuide";
+import { useOnAir } from "@/lib/onAir";
 import {
   X, Play, Bell, Download, CalendarDays, Trophy, Newspaper, Mic, Users, ChevronRight, LayoutDashboard, Target,
   PenLine, Shield, Sparkles, LogOut, Tv, HelpCircle,
@@ -39,6 +40,9 @@ export default function MobileSportsMenu({ user, profile, isAdmin, isWriter, clo
   const run = (fn: () => void) => () => { close(); fn(); };
 
   const unseenCount = useUnseenGuideItems().length;
+  // Visitors can't be checked against the real feed, so the LIVE mark is for signed-in members only.
+  const { any } = useOnAir();
+  const onAir = !!user && any;
   const tiles: { label: string; icon: LucideIcon; onClick: () => void }[] = [
     { label: "Schedule", icon: CalendarDays, onClick: run(() => goProtected("/mets-schedule-2027")) },
     { label: "Scores", icon: Trophy, onClick: run(() => go("/mets-scores")) },
@@ -80,9 +84,9 @@ export default function MobileSportsMenu({ user, profile, isAdmin, isWriter, clo
           className="mt-4 flex w-full items-center justify-between gap-3 rounded-2xl bg-primary px-4 py-4 text-left text-primary-foreground shadow-lg shadow-primary/30 transition-transform active:scale-[0.98]"
         >
           <span className="min-w-0">
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-black/25 px-2 py-0.5 text-[11px] font-bold tracking-[0.1em]">
+            {onAir && <span className="inline-flex items-center gap-1.5 rounded-md bg-black/25 px-2 py-0.5 text-[11px] font-bold tracking-[0.1em]">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white motion-reduce:animate-none" /> LIVE
-            </span>
+            </span>}
             <span className="mt-1.5 block font-display text-[34px] uppercase leading-none tracking-[0.03em]">Watch Live</span>
             <span className="mt-1 block text-[12px] font-medium opacity-90">MetsXMFanZone TV · games · 24/7</span>
           </span>
@@ -138,6 +142,18 @@ export default function MobileSportsMenu({ user, profile, isAdmin, isWriter, clo
           </span>
           <ChevronRight className="h-5 w-5 text-[#5b6f90]" />
         </button>
+
+        {/* These two used to sit on the phone home page */}
+        <div className="mt-3 divide-y divide-[#1d2c48]">
+          <button type="button" data-guide="menu-whats-new" onClick={run(() => go("/whats-new"))} className="flex min-h-[52px] w-full items-center justify-between px-1 text-[16px] font-semibold active:bg-white/5">
+            <span className="flex items-center gap-3"><BrandIcon icon={Sparkles} size={30} />What's new</span><ChevronRight className="h-5 w-5 text-[#5b6f90]" />
+          </button>
+          {!user && (
+            <button type="button" data-guide="menu-get-the-app" onClick={run(() => go("/install"))} className="flex min-h-[52px] w-full items-center justify-between px-1 text-[16px] font-semibold active:bg-white/5">
+              <span className="flex items-center gap-3"><BrandIcon icon={Download} size={30} />Get the app</span><ChevronRight className="h-5 w-5 text-[#5b6f90]" />
+            </button>
+          )}
+        </div>
 
         {user && (
           <>

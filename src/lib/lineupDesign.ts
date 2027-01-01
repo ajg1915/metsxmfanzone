@@ -133,6 +133,8 @@ const headshot = (id: number) =>
 export const todayET = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 
 export interface MlbLineupResult {
+  /** The game is on a later day (there is none on the date asked for). */
+  otherDay?: boolean;
   game: LineupGameInfo | null;
   lineup: LineupPlayerRow[];
   pitcher: LineupPitcher | null;
@@ -149,7 +151,7 @@ export async function fetchMlbLineup(date = todayET(), nextIfNone = false): Prom
   if (!g) {
     if (nextIfNone) {
       const next = await fetchNextGame(date);
-      if (next) return { game: next, lineup: [], pitcher: null, message: "Lineup not available yet." };
+      if (next) return { game: next, lineup: [], pitcher: null, message: "Lineup not available yet.", otherDay: true };
     }
     return { game: null, lineup: [], pitcher: null, message: "No Mets game on that date." };
   }

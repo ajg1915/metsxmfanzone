@@ -40,6 +40,9 @@
 .lo-home h1 { font-family: Oswald, "Bebas Neue", sans-serif; font-weight: 700; font-style: italic; letter-spacing: -.02em; line-height: 1; font-size: clamp(30px, 9.6vw, 42px); }
 .lo-home .lo-sub { margin: 8px 0 14px; font-size: 16px; line-height: 1.4; font-weight: 500; color: #e4ecfa; }
 .lo-home .lo-member { min-height: 44px; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+/* phone home page: no countdown box inside the opening, so it is shorter */
+.lo-home.lo-nocount { height: calc(100svh - 13rem); min-height: 600px; max-height: 700px; }
+.lo-home .lo-weekly { margin: 0 0 4px; font-size: 15px; color: #c3d0e0; }
 /* tablets and computers: words on the left, badge on the right */
 @media (min-width: 768px) {
   .lo-home { height: clamp(620px, calc(100svh - 3rem), 860px); min-height: 0; max-height: none; }

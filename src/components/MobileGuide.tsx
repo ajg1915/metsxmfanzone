@@ -5,6 +5,18 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { useAuth } from "@/hooks/useAuth";
 import logo from "@/assets/metsxmfanzone-logo.png";
 import { useGuideItems, findSpot, type GuideItem } from "@/hooks/useGuideItems";
+import { QuickTourInvite } from "@/components/home/QuickTourInvite";
+
+// Phones: a 3-step tour people choose to start from the "New here?" bar. Nothing opens by itself on a phone.
+// The full tour from Admin > Mobile Guide is still in the menu under "How to get around".
+const quick = (id: string, title: string, body: string, section: string, place: GuideItem["place"]): GuideItem => ({
+  id, kind: "tour", title, body, where_label: null, path: null, section, place, enabled: true, suggested: false, highlight_new: false, platforms: [], sort_order: 0, updated_at: "",
+});
+const QUICK_STEPS: GuideItem[] = [
+  quick("q1", "Watch live here", "Games and live shows are always under Watch Live.", "tab-watch-live", "above"),
+  quick("q2", "Read and listen", "Blog has every Mets article. Podcast has the live show and past shows.", "tab-blog", "above"),
+  quick("q3", "Everything else", "Schedule, scores, picks and your account are in the menu at the top.", "menu-button", "below"),
+];
 
 // Phone guide: a 3-step tour shown once to new accounts right after sign-up, plus a
 // "Where do I find…?" list. Both can be opened again from the menu ("How to get around").
@@ -36,7 +48,7 @@ export function useUnseenGuideItems(): GuideItem[] {
 }
 
 
-function Tour({ steps, onClose }: { steps: GuideItem[]; onClose: () => void }) {
+function Tour({ steps, onClose, manual = false }: { steps: GuideItem[]; onClose: () => void; /** Skip and Next buttons, no timer */ manual?: boolean }) {
   const STEPS = steps;
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -84,10 +96,10 @@ function Tour({ steps, onClose }: { steps: GuideItem[]; onClose: () => void }) {
   const last = i === STEPS.length - 1;
   // Each step moves on by itself after 5 seconds. The last one stays until the person taps End tour.
   useEffect(() => {
-    if (last) return;
+    if (last || manual) return;
     const t = setTimeout(() => setI((n) => Math.min(n + 1, STEPS.length - 1)), STEP_SECONDS * 1000);
     return () => clearTimeout(t);
-  }, [i, last, STEPS.length]);
+  }, [i, last, manual, STEPS.length]);
   const vh = typeof window !== "undefined" ? window.innerHeight : 800;
   const cardStyle: React.CSSProperties = { left: 16, right: 16, maxWidth: 440, marginInline: "auto" };
   const CARD_H = 230;
@@ -115,7 +127,7 @@ function Tour({ steps, onClose }: { steps: GuideItem[]; onClose: () => void }) {
         <div className="fixed inset-0 bg-[rgba(3,10,20,0.82)]" />
       )}
       <div className="fixed rounded-2xl border-2 border-primary bg-secondary p-[18px] text-white shadow-2xl" style={cardStyle}>
-        {!last && (
+        {!last && !manual && (
           <button type="button" onClick={onClose} aria-label="Close tour" className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full text-white/80 hover:bg-white/10 hover:text-white">
             <X className="h-5 w-5" />
           </button>
@@ -125,9 +137,15 @@ function Tour({ steps, onClose }: { steps: GuideItem[]; onClose: () => void }) {
         </p>
         <h2 className="mt-1 font-display text-[30px] uppercase leading-none tracking-wide text-white">{step.title}</h2>
         <p className="mt-2 text-[15px] leading-snug text-white">{step.body}</p>
-        {!last && <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/20" aria-hidden="true"><div key={i} className="h-full rounded-full bg-primary" style={{ animation: `guideTimer ${STEP_SECONDS}s linear forwards` }} /></div>}
+        {!last && !manual && <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/20" aria-hidden="true"><div key={i} className="h-full rounded-full bg-primary" style={{ animation: `guideTimer ${STEP_SECONDS}s linear forwards` }} /></div>}
         {/* End tour only appears on the very last step. */}
-        {last && (
+        {manual && (
+          <div className="mt-4 flex gap-2.5">
+            {!last && <button type="button" onClick={onClose} className="min-h-[50px] flex-1 rounded-xl border-transparent bg-white/10 text-[17px] font-extrabold text-white">Skip</button>}
+            <button type="button" onClick={() => (last ? onClose() : setI(i + 1))} className="min-h-[50px] flex-[2] rounded-xl bg-white text-[17px] font-extrabold text-[#0c2140]">{last ? "Got it" : "Next"}</button>
+          </div>
+        )}
+        {last && !manual && (
           <div className="mt-3 flex justify-end">
             <button type="button" onClick={onClose} className="min-h-[44px] rounded-lg bg-primary px-7 font-display text-lg uppercase tracking-[0.1em] text-primary-foreground">End tour</button>
           </div>
@@ -213,7 +231,7 @@ export default function MobileGuide() {
   const { search } = useLocation();
   const picking = new URLSearchParams(search).get("guidepick") === "1";
   // "full" = the whole tour (new sign-ups, or replayed from the menu); "new" = only what the admin just flagged as NEW.
-  const [tour, setTour] = useState<{ steps: GuideItem[]; mode: "full" | "new" } | null>(null);
+  const [tour, setTour] = useState<{ steps: GuideItem[]; mode: "full" | "new" | "quick" } | null>(null);
   const [list, setList] = useState(false);
 
   const steps = items.filter((i) => i.kind === "tour");
@@ -224,7 +242,7 @@ export default function MobileGuide() {
   // Auto tour: phones only, new account (created in the last few days), once per user on this device.
   useEffect(() => {
     if (!user?.id || !user.created_at || !steps.length) return;
-    if (device === "tv" || pathname !== "/") return;
+    if (device === "tv" || device === "mobile" || pathname !== "/") return;
     const age = Date.now() - new Date(user.created_at).getTime();
     if (age > NEW_ACCOUNT_DAYS * 86_400_000) return;
     try { if (localStorage.getItem(doneKey(user.id))) return; } catch { return; }
@@ -237,7 +255,7 @@ export default function MobileGuide() {
   const guestTourDone = () => { try { return !!localStorage.getItem(GUEST_KEY); } catch { return true; } };
   useEffect(() => {
     if (authLoading || user || !steps.length || picking) return;
-    if (device === "tv" || pathname !== "/" || guestTourDone()) return;
+    if (device === "tv" || device === "mobile" || pathname !== "/" || guestTourDone()) return;
     let clearFor = 0;
     const t = setInterval(() => {
       clearFor = document.documentElement.classList.contains("splash") ? 0 : clearFor + 500;
@@ -263,7 +281,7 @@ export default function MobileGuide() {
   // When something new is flagged, start a short tour of just those items on the person's next visit (once per item per device).
   const unseenSig = unseen.map((u) => u.id + u.updated_at).join("|");
   useEffect(() => {
-    if (authLoading || (!user && !guestTourDone()) || !unseen.length || tour || picking || device === "tv" || pathname !== "/") return;
+    if (authLoading || (!user && !guestTourDone()) || !unseen.length || tour || picking || device === "tv" || device === "mobile" || pathname !== "/") return;
     const t = setTimeout(() => setTour((cur) => cur ?? {
       mode: "new",
       steps: unseen.map((u) => ({ ...u, kind: "tour" as const, body: u.body || u.where_label || "This is new. Take a look.", path: u.kind === "tour" ? u.path : null })),
@@ -305,13 +323,13 @@ export default function MobileGuide() {
 
   const closeTour = () => {
     // Showing people the new things counts as seeing them, so the tour doesn't start again and the glow clears.
-    tour?.steps.forEach((u) => markSeen(u));
+    if (tour?.mode !== "quick") tour?.steps.forEach((u) => markSeen(u));
     setTour(null);
     // Always finish back on the home screen (a step may have opened another page, like Install).
     window.dispatchEvent(new CustomEvent("mxfz:menu", { detail: false }));
     if (location.pathname !== "/") navigate("/");
     window.scrollTo({ top: 0, behavior: "smooth" });
-    if (tour?.mode === "full") { try { localStorage.setItem(user?.id ? doneKey(user.id) : GUEST_KEY, "1"); } catch { /* storage blocked */ } }
+    if (tour && tour.mode !== "new") { try { localStorage.setItem(user?.id ? doneKey(user.id) : GUEST_KEY, "1"); } catch { /* storage blocked */ } }
   };
 
   const open = (it: GuideItem) => {
@@ -323,6 +341,10 @@ export default function MobileGuide() {
     if (location.pathname !== path) navigate(path);
     if (it.section) jumpTo(it.section);
   };
+
+  // Visitors who never took the tour, and accounts made in the last few days.
+  const isNewAccount = !!user?.created_at && Date.now() - new Date(user.created_at).getTime() < NEW_ACCOUNT_DAYS * 86_400_000;
+  const invite = !authLoading && device === "mobile" && pathname === "/" && !picking && (user ? isNewAccount : !guestTourDone());
 
   const Row = ({ it }: { it: GuideItem }) => {
     const isNew = unseen.some((u) => u.id === it.id);
@@ -344,7 +366,8 @@ export default function MobileGuide() {
   return (
     <>
       {picking && <Picker />}
-      {tour && tour.steps.length > 0 && <Tour steps={tour.steps} onClose={closeTour} />}
+      {tour && tour.steps.length > 0 && <Tour steps={tour.steps} manual={tour.mode === "quick"} onClose={closeTour} />}
+      {invite && !tour && <QuickTourInvite onStart={() => setTour({ steps: QUICK_STEPS, mode: "quick" })} />}
       <Dialog open={list} onOpenChange={setList}>
         <DialogContent className="max-h-[92vh] w-[calc(100vw-1.5rem)] max-w-md gap-0 overflow-y-auto rounded-2xl border-primary/50 bg-background p-0">
           <div className="flex items-center gap-3 border-b border-primary/40 px-4 py-3">

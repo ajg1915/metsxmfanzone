@@ -10,13 +10,14 @@ import logo from "@/assets/metsxmfanzone-logo.png";
 
 const METS = 121;
 const SEASON = 2027;
+export const SPRING_SEASON = SEASON;
 const ET = "America/New_York";
-const FALLBACK_OPENER = "2027-02-19T18:10:00Z"; // Fri Feb 19, 2027 vs Marlins (Mets announcement)
+export const FALLBACK_OPENER = "2027-02-19T18:10:00Z"; // Fri Feb 19, 2027 vs Marlins (Mets announcement)
 
 const teamLogo = (id: number) => `https://www.mlbstatic.com/team-logos/${id}.svg`;
 const headshot = (id: number) =>
   `https://img.mlbstatic.com/mlb-photos/image/upload/d_people:generic:headshot:67:current.png/w_360,q_auto:best/v1/people/${id}/headshot/67/current`;
-const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-US", { timeZone: ET, ...o }).format(new Date(iso));
+export const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-US", { timeZone: ET, ...o }).format(new Date(iso));
 const dayLabel = (iso: string) => fmt(`${iso.slice(0, 10)}T12:00:00Z`, { month: "short", day: "numeric" });
 const ymd = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: ET }).format(d);
 
@@ -27,7 +28,7 @@ const isTrade = (t: Tx) => t.typeCode === "TR" || /trade/i.test(t.typeDesc);
 const isWaiver = (t: Tx) => !isTrade(t) && (/waiv|designated for assignment|outright|release|cut\b/i.test(t.typeDesc) || ["DFA", "CLW", "OUT", "OR", "REL", "RL"].includes(t.typeCode));
 const isSigning = (t: Tx) => !isTrade(t) && !isWaiver(t) && (/signed|extension|re-signed/i.test(t.typeDesc) || ["SGN", "SFA", "SE"].includes(t.typeCode));
 
-function useSpringGames() {
+export function useSpringGames() {
   return useQuery({
     queryKey: ["home-spring-games", SEASON],
     staleTime: 30 * 60_000,
@@ -180,7 +181,7 @@ const Title = ({ children, right }: { children: React.ReactNode; right?: React.R
 );
 
 /** Current time that re-renders every minute and when the person returns to the tab, so the countdown keeps moving. */
-function useNow() {
+export function useNow() {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const tick = () => setNow(Date.now());
@@ -193,7 +194,7 @@ function useNow() {
 }
 
 /** Whole calendar days (New York time) from today to the given date. */
-function daysUntil(iso: string, now: number) {
+export function daysUntil(iso: string, now: number) {
   const [y1, m1, d1] = ymd(new Date(now)).split("-").map(Number);
   const [y2, m2, d2] = ymd(new Date(iso)).split("-").map(Number);
   return Math.max(0, Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86_400_000));

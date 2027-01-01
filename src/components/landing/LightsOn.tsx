@@ -27,7 +27,7 @@ function Countdown() {
   );
 }
 
-export default function LightsOn({ variant }: { variant: "home" | "login" }) {
+export default function LightsOn({ variant, countdown = true }: { variant: "home" | "login"; countdown?: boolean }) {
   const { config } = usePlansConfig();
   const ref = useRef<HTMLDivElement>(null);
   const [scene, setScene] = useState("");
@@ -84,7 +84,7 @@ export default function LightsOn({ variant }: { variant: "home" | "login" }) {
     : wide ? { "--bx": "0%", "--by": "-10%", "--fx": "50%", "--fy": "40%" } : { "--bx": "0%", "--by": "4%", "--fx": "50%", "--fy": "54%" }) as CSSProperties;
 
   return (
-    <div ref={ref} style={aim} className={`lo lo-${variant} ${phase === "wait" ? "lo-wait" : phase === "still" ? "lo-still" : ""}`}>
+    <div ref={ref} style={aim} className={`lo lo-${variant} ${countdown ? "" : "lo-nocount"} ${phase === "wait" ? "lo-wait" : phase === "still" ? "lo-still" : ""}`}>
       <div className="lo-scene" dangerouslySetInnerHTML={{ __html: scene }} />
       <div className="lo-dim" />
       <div className="lo-shade" />
@@ -98,7 +98,7 @@ export default function LightsOn({ variant }: { variant: "home" | "login" }) {
           <>
             <Link to="/auth?mode=signup" className="lo-cta">Join for {formatPrice(config.premium.price)} a month</Link>
             <p className="lo-member">Already a member?&nbsp;<Link to="/auth?mode=login" className="py-2 font-extrabold underline">Log in</Link></p>
-            <Countdown />
+            {countdown ? <Countdown /> : <p className="lo-weekly">{config.weekly.name} is {formatPrice(config.weekly.price)}. Cancel anytime.</p>}
           </>
         )}
       </div>

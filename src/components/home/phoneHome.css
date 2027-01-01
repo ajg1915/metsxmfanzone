@@ -1,0 +1,48 @@
+/* Phone home page (under 768px). Scoped with .ph so nothing else on the site changes. Orange is kept for the one
+   main button and links; lines between items are quiet blue. The site's global rules turn every border and
+   heading orange / all caps, so these need !important. */
+.ph { font-family: Barlow, system-ui, sans-serif; font-size: 16px; line-height: 1.4; color: #f5f7fa; }
+.ph-sec { padding: 26px 16px 4px; }
+.ph-band { margin-top: 26px; padding: 26px 16px; background: #0c2140; }
+.ph-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin-bottom: 8px; }
+.ph h2.ph-h2 { margin: 0; font: 400 30px/1 "Bebas Neue", Barlow, sans-serif; letter-spacing: .01em; text-transform: uppercase; color: #fff; }
+.ph :is(h1, h3).ph-story { margin: 0; font-family: Barlow, system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: #fff; overflow-wrap: anywhere; }
+.ph h1.ph-story { font-weight: 800; font-size: 27px; line-height: 1.16; text-wrap: pretty; }
+.ph h3.ph-story { font-weight: 700; font-size: 17px; line-height: 1.28; }
+.ph h3.ph-story.ph-lead { font-weight: 800; font-size: 21px; line-height: 1.22; }
+.ph-more { display: inline-flex; align-items: center; min-height: 44px; flex: none; font-weight: 700; font-size: 15px; color: #ff8a52; }
+.ph-dim { color: #c3d0e0; font-size: 15px; }
+.ph-date { color: #b3c2d4; font-size: 14px; }
+.ph-row { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; }
+.ph-row + .ph-row, .ph-lead-wrap + .ph-row { border-top: 1px solid #1c3049 !important; }
+.ph-pic { position: relative; overflow: hidden; flex: none; background: #10233c; }
+.ph-btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 14px; border-radius: 14px; border: 0; font: 800 17px Barlow, system-ui, sans-serif; color: #fff; text-align: center; }
+.ph-main { background: #d43700; }
+.ph-blue { background: #1d4f91; }
+.ph .ph-line.ph-line.ph-line { background: transparent; border: 1px solid #4b6788 !important; }
+.ph-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ph-short { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 22px 16px 0; }
+.ph-short > * { min-height: 82px; border-radius: 14px; border: 0; background: #10233c; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; font: 700 14px Barlow, system-ui, sans-serif; color: #fff; }
+.ph-short svg { width: 26px; height: 26px; color: #8fc0ff; }
+.ph .ph-plan.ph-plan.ph-plan { width: 100%; min-height: 70px; padding: 10px 16px; border-radius: 14px; border: 2px solid #35527a !important; background: #07111d; color: #f5f7fa; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; }
+.ph .ph-plan.ph-plan.ph-plan[aria-checked="true"] { border-color: #ff6a2b !important; }
+.ph-plan b { display: block; font-size: 18px; }
+.ph-tag { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 6px; background: #c8102e; color: #fff; font-weight: 800; font-size: 15px; line-height: 1.2; }
+.ph-tag i { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+.ph .ph-field.ph-field.ph-field { flex: 1; min-width: 0; height: 54px; padding: 0 14px; border-radius: 12px; border: 1px solid #4b6788 !important; background: #0c1a2c; color: #fff; font: 500 16px Barlow, system-ui, sans-serif; }
+.ph-field::placeholder { color: #93a6bd; }
+.ph-list { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; font-weight: 700; font-size: 18px; color: #f5f7fa; }
+.ph-list + .ph-list { border-top: 1px solid #1c3049 !important; }
+/* No orange "new" ring on sections here; it covered the countdown. The menu still lists what is new. */
+.ph [data-guide-new] { animation: none !important; box-shadow: none !important; }
+.ph [data-guide-new]::before { display: none !important; }
+.ph label { font-weight: 500; }
+.ph .lo-sub { text-wrap: balance; }
+.ph :is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* "New here?" bar: sits just above the bottom bar on a visitor's first visit */
+.ph-invite { position: fixed; z-index: 45; left: 12px; right: 12px; bottom: calc(90px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 6px 10px 18px; border-radius: 14px; background: #123056; color: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, .5); font-family: Barlow, system-ui, sans-serif; }
+.ph-invite b { display: block; font-size: 17px; line-height: 1.25; }
+.ph-invite span { font-size: 15px; color: #d3dfee; }
+.ph-invite .ph-go { min-height: 48px; padding: 0 16px; border-radius: 12px; border: 0; background: #fff; color: #0c2140; font: 800 16px Barlow, system-ui, sans-serif; white-space: nowrap; }
+.ph-invite .ph-no { width: 44px; min-height: 48px; display: flex; align-items: center; justify-content: center; border: 0; background: none; color: #fff; }

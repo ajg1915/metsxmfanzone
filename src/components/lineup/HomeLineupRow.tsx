@@ -31,7 +31,7 @@ const TEST_LINEUP: LineupPlayerRow[] = [
 const TEST_PITCHER: LineupPitcher = { name: "Kodai Senga", hand: "RHP" };
 
 /** Home page lineup, laid out left to right like the other home sections. Hidden until it is turned on in Admin > Lineup Card. */
-export default function HomeLineupRow() {
+export default function HomeLineupRow({ todayOnly = false }: { todayOnly?: boolean } = {}) {
   const test = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("lineup-test");
   const { data: fetched } = useLineupDesign();
   const design = test ? { ...(fetched ?? DEFAULT_LINEUP_DESIGN), enabled: true } : fetched;
@@ -53,6 +53,8 @@ export default function HomeLineupRow() {
   const lineup = test ? TEST_LINEUP : override ? override.lineup : mlb?.lineup ?? [];
   const pitcher = test ? TEST_PITCHER : override ? override.pitcher : mlb?.pitcher ?? null;
   if (!game && lineup.length === 0) return null; // no game today
+  // MLB answered with the next game on another day: phones wait until there is a game to show a lineup for.
+  if (todayOnly && !test && !override && mlb?.otherDay) return null;
 
   const p = palette(design);
   const opp = game?.opponent || "TBD";

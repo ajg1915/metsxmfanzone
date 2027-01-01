@@ -16,6 +16,7 @@ import ServiceFeedbackCard from "@/components/ServiceFeedbackCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import LazySection from "@/components/LazySection";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
+import { detectDevice } from "@/hooks/useGuideItems";
 
 import { SHOW_METS_GAME_CENTER } from "@/config/season";
 
@@ -45,6 +46,10 @@ const GetTheAppStrip = lazyWithRetry(() => import("@/components/GetTheAppStrip")
 const OnboardingWalkthrough = lazyWithRetry(() => import("@/components/OnboardingWalkthrough"), "home-onboarding-walkthrough");
 const NotificationPrompt = lazyWithRetry(() => import("@/components/NotificationPrompt"), "home-notification-prompt");
 
+
+// Phones get their own, shorter home page (components/home/PhoneHome.tsx).
+const PhoneVisitorHome = lazyWithRetry(() => import("@/components/home/PhoneHome").then((m) => ({ default: m.PhoneVisitorHome })), "home-phone-visitor");
+const PhoneMemberHome = lazyWithRetry(() => import("@/components/home/PhoneHome").then((m) => ({ default: m.PhoneMemberHome })), "home-phone-member");
 
 // Section loading skeleton
 const SectionSkeleton = ({ height = "h-64" }: { height?: string }) => (
@@ -158,6 +163,7 @@ const Index = () => {
   const phoneVisitor = !authLoading && !user && !wide;
   // Stream sections (live streams, game series, premium services) are for signed-in members only.
   const member = !authLoading && !!user;
+  const phone = !wide && detectDevice() !== "tv";
 
   return (
     <div className="min-h-screen bg-background relative">
@@ -183,7 +189,13 @@ const Index = () => {
       <Suspense fallback={null}>
           <div data-guide="trial-banner"><FreeTrialExpiryBanner /></div>
         </Suspense>
-      {signedOut ? (
+      {phone ? (
+        authLoading ? <div className="h-[calc(100svh-8.5rem)] min-h-[460px] bg-[#040a19]" aria-busy="true" /> : (
+          <Suspense fallback={<div className="h-[calc(100svh-8.5rem)] min-h-[460px] bg-[#040a19]" aria-busy="true" />}>
+            {user ? <PhoneMemberHome /> : <PhoneVisitorHome />}
+          </Suspense>
+        )
+      ) : signedOut ? (
         <main className="relative z-10">
           <Suspense fallback={<SectionSkeleton height="h-screen" />}>
             <SignedOutLanding />
@@ -334,8 +346,8 @@ const Index = () => {
 
       </main>
       )}
-      {/* Newsletter signup, above the footer for everyone */}
-      <div className="relative z-10">
+      {/* Newsletter signup, above the footer for everyone (the phone page has its own, email only) */}
+      {!phone && <div className="relative z-10">
         <div data-guide="newsletter">
           <LazySection fallback={<SectionSkeleton height="h-48" />}>
             <Suspense fallback={<SectionSkeleton height="h-48" />}>
@@ -343,10 +355,10 @@ const Index = () => {
             </Suspense>
           </LazySection>
         </div>
-      </div>
+      </div>}
       {/* How to get the app (a strip, never a popup) */}
       {/* Members find the app in their Account, so the strip is for visitors only */}
-      {!user && (
+      {!user && !phone && (
         <Suspense fallback={null}>
           <div data-guide="app-strip"><GetTheAppStrip /></div>
         </Suspense>
