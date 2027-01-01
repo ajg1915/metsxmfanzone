@@ -70,7 +70,7 @@ const SortableStreamCard = ({
   isProStream: boolean;
   guestPreview?: boolean;
 }) => {
-  const { isOnAir } = useOnAir();
+  const { isOnAir, restLabel } = useOnAir();
   const onAir = isOnAir(stream.id);
   const {
     attributes,
@@ -153,7 +153,7 @@ const SortableStreamCard = ({
           )}
           <Badge variant={onAir ? "destructive" : "secondary"} className={cn("text-xs px-1.5 py-0.5 font-semibold backdrop-blur-sm", onAir && "animate-pulse")}>
             {onAir && <Radio className="w-2.5 h-2.5 mr-1" />}
-            {onAir ? 'LIVE' : stream.status === 'live' ? 'OFF AIR' : stream.status === 'scheduled' ? 'UPCOMING' : 'ENDED'}
+            {onAir ? 'LIVE' : stream.status === 'live' ? restLabel(stream.id).toUpperCase() : stream.status === 'scheduled' ? 'UPCOMING' : 'ENDED'}
           </Badge>
         </div>
 

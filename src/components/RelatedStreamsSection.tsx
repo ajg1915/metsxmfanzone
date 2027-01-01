@@ -139,7 +139,7 @@ const isMetsXM2 = (stream: Pick<LiveStreamRecord, "title" | "assigned_pages">) =
 };
 
 
-const streamToCard = (stream: LiveStreamRecord, fallback: RelatedStream, onAir: boolean): RelatedStream => {
+const streamToCard = (stream: LiveStreamRecord, fallback: RelatedStream, onAir: boolean, rest: string): RelatedStream => {
   const pages = stream.assigned_pages || [];
   let href = `/live/${stream.id}`;
   if (pages.includes("mlb-network")) href = "/apple-tv";
@@ -152,7 +152,7 @@ const streamToCard = (stream: LiveStreamRecord, fallback: RelatedStream, onAir: 
     title: stream.title,
     subtitle:
       stream.status === "live" && !onAir
-        ? "Off air right now"
+        ? rest
         : stream.status === "scheduled"
         ? stream.scheduled_start ? `Upcoming — ${whenET(stream.scheduled_start)}` : "Upcoming — going live soon"
         : stream.description || fallback.subtitle,
@@ -164,7 +164,7 @@ const streamToCard = (stream: LiveStreamRecord, fallback: RelatedStream, onAir: 
       stream.status === "scheduled"
         ? "Upcoming"
         : stream.status === "live" && !onAir
-          ? "Off air"
+          ? rest
           : fallback.alwaysShow && stream.status === "live"
             ? "Live"
             : fallback.badge,
@@ -180,8 +180,8 @@ const RelatedStreamsSection = () => {
   const navigate = useNavigate();
   const [networkStreams, setNetworkStreams] = useState<LiveStreamRecord[]>([]);
   const [scrollPosition, setScrollPosition] = useState(0);
-  const { isOnAir } = useOnAir();
-  const onAirKey = networkStreams.filter((n) => isOnAir(n.id)).map((n) => n.id).join();
+  const { isOnAir, restLabel } = useOnAir();
+  const onAirKey = networkStreams.filter((n) => isOnAir(n.id)).map((n) => n.id).join() + networkStreams.map((n) => restLabel(n.id)).join();
 
   useEffect(() => {
     let cancelled = false;
@@ -235,7 +235,7 @@ const RelatedStreamsSection = () => {
         const matches = networkStreams.filter((candidate) => !isOffseasonTeamStream(candidate) && matcher(candidate));
         // Live streams win over upcoming ones
         const stream = matches.find((c) => c.status === "live") || matches[0];
-        if (stream) return streamToCard(stream, FALLBACK_STREAMS[i], isOnAir(stream.id));
+        if (stream) return streamToCard(stream, FALLBACK_STREAMS[i], isOnAir(stream.id), restLabel(stream.id));
         return FALLBACK_STREAMS[i].alwaysShow ? FALLBACK_STREAMS[i] : null;
       })
       .filter((s): s is RelatedStream => s !== null);

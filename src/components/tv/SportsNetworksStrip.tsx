@@ -42,7 +42,7 @@ const when = (iso: string) =>
   }).format(new Date(iso)) + " ET";
 
 const SportsNetworksStrip = () => {
-  const { isOnAir } = useOnAir();
+  const { isOnAir, restLabel } = useOnAir();
   const [streams, setStreams] = useState<NetworkStream[]>([]);
 
   useEffect(() => {
@@ -89,7 +89,7 @@ const SportsNetworksStrip = () => {
               <img src={found?.thumbnail_url || p.thumb} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
               {found?.status === "live" && !isOnAir(found.id) ? (
                 <span className="absolute left-2 top-2 rounded bg-zinc-700 px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-white">
-                  OFFLINE
+                  {restLabel(found.id).toUpperCase()}
                 </span>
               ) : found?.status === "live" ? (
                 <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded bg-red-700 px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-white">
@@ -104,7 +104,7 @@ const SportsNetworksStrip = () => {
             <span className="mt-2 block px-1">
               <span className="block truncate text-base font-bold text-foreground">{p.title}</span>
               <span className="block text-sm text-muted-foreground">
-                {found?.status === "live" && !isOnAir(found.id) ? "Off air right now" : found?.status === "live" ? "Live now" : found?.scheduled_start ? when(found.scheduled_start) : "Premium: Mets game events"}
+                {found?.status === "live" && !isOnAir(found.id) ? restLabel(found.id) : found?.status === "live" ? "Live now" : found?.scheduled_start ? when(found.scheduled_start) : "Premium: Mets game events"}
               </span>
             </span>
           </Link>
@@ -121,7 +121,7 @@ const SportsNetworksStrip = () => {
               )}
               {s.status === "live" && !isOnAir(s.id) && (
                 <span className="absolute left-2 top-2 rounded bg-zinc-700 px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-white">
-                  OFFLINE
+                  {restLabel(s.id).toUpperCase()}
                 </span>
               )}
               {isOnAir(s.id) && (
@@ -133,7 +133,7 @@ const SportsNetworksStrip = () => {
             <span className="mt-2 block px-1">
               <span className="block truncate text-base font-bold text-foreground">{s.title.trim()}</span>
               <span className="block text-sm text-muted-foreground">
-                {s.status === "live" && !isOnAir(s.id) ? "Off air right now" : s.status === "live" ? "Live now" : s.scheduled_start ? when(s.scheduled_start) : "Upcoming"}
+                {s.status === "live" && !isOnAir(s.id) ? restLabel(s.id) : s.status === "live" ? "Live now" : s.scheduled_start ? when(s.scheduled_start) : "Upcoming"}
               </span>
             </span>
           </Link>

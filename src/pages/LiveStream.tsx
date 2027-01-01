@@ -31,7 +31,7 @@ interface StreamInfo {
 type MoreStream = { id: string; title: string; thumbnail_url: string | null; status: string; scheduled_start: string | null };
 
 const LiveStream = () => {
-  const { isOnAir } = useOnAir();
+  const { isOnAir, restLabel } = useOnAir();
   useMarkEngaged();
   const { streamId } = useParams<{ streamId: string }>();
   const [more, setMore] = useState<MoreStream[]>([]);
@@ -204,7 +204,7 @@ const LiveStream = () => {
                     </span>
                   ) : (
                     <Badge variant="secondary" className="text-[11px]">
-                      {stream.status === "live" ? "OFF AIR" : stream.status.toUpperCase()}
+                      {stream.status === "live" ? restLabel(stream.id).toUpperCase() : stream.status.toUpperCase()}
                     </Badge>
                   )}
                   <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-foreground">
@@ -241,7 +241,7 @@ const LiveStream = () => {
                               }`}
                             >
                               {isOnAir(m.id) ? <Radio className="h-3 w-3" /> : <CalendarClock className="h-3 w-3" />}
-                              {isOnAir(m.id) ? "LIVE" : m.status === "live" ? "OFF AIR" : "UPCOMING"}
+                              {isOnAir(m.id) ? "LIVE" : m.status === "live" ? restLabel(m.id).toUpperCase() : "UPCOMING"}
                             </span>
                           </div>
                           <p className="mt-2 line-clamp-2 text-[15px] font-semibold leading-tight text-foreground group-hover:text-primary">{m.title}</p>

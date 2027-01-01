@@ -195,7 +195,7 @@ const Plans = () => {
                 Choose Your Plan
               </h1>
               <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-                 Mets news and scores are free for everyone. A plan adds the live streams and the fan community.
+                 Every plan gets you live streams and the fan community. Cancel anytime.
               </p>
             </div>
 

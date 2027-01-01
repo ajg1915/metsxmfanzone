@@ -49,8 +49,13 @@ export function isFeedRunning(rawUrl: string): Promise<boolean> {
   return result;
 }
 
+type OnAir = { on: string[]; offline: string[] };
+
 /** Ids of the streams that are really on air right now. */
-export async function fetchOnAirIds(): Promise<string[]> {
+export const fetchOnAirIds = async (): Promise<string[]> => (await fetchOnAir()).on;
+
+/** `on`: really broadcasting. `offline`: the admin turned "Show offline" on. */
+async function fetchOnAir(): Promise<OnAir> {
   const { data: auth } = await supabase.auth.getSession();
   const signedIn = !!auth.session;
   // Signed-out visitors can't read feed addresses, so for them the admin switches decide.
@@ -59,23 +64,27 @@ export async function fetchOnAirIds(): Promise<string[]> {
     .select(signedIn ? "id, offline_loop, stream_url" : "id, offline_loop")
     .eq("published", true)
     .eq("status", "live");
-  const on = ((data || []) as { id: string; offline_loop?: boolean | null; stream_url?: string | null }[]).filter((s) => !s.offline_loop);
-  if (!signedIn) return on.map((s) => s.id);
+  const rows = (data || []) as { id: string; offline_loop?: boolean | null; stream_url?: string | null }[];
+  const offline = rows.filter((s) => s.offline_loop).map((s) => s.id);
+  const on = rows.filter((s) => !s.offline_loop);
+  if (!signedIn) return { on: on.map((s) => s.id), offline };
   const running = await Promise.all(on.map((s) => isFeedRunning(s.stream_url || "")));
-  return on.filter((_, i) => running[i]).map((s) => s.id);
+  return { on: on.filter((_, i) => running[i]).map((s) => s.id), offline };
 }
 
 /** Live check for labels, refreshed every minute while the page is open. */
 export function useOnAir() {
   const { data } = useQuery({
     queryKey: ["on-air-streams"],
-    queryFn: fetchOnAirIds,
+    queryFn: fetchOnAir,
     staleTime: 30_000,
     refetchInterval: 60_000,
     retry: 1,
   });
   return {
-    any: !!data && data.length > 0,
-    isOnAir: (id?: string | null) => !!id && !!data && data.includes(id),
+    any: !!data && data.on.length > 0,
+    isOnAir: (id?: string | null) => !!id && !!data && data.on.includes(id),
+    /** Label for a switched-on stream that isn't broadcasting. Our channels are never called "off air". */
+    restLabel: (id?: string | null) => (!!id && !!data && data.offline.includes(id) ? "Offline" : "Back soon"),
   };
 }

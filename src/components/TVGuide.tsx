@@ -138,7 +138,7 @@ const GameRow = ({ g }: { g: Game }) => {
 const TVGuide = ({ className = "" }: { initialTeam?: string; className?: string }) => {
   const [games, setGames] = useState<Game[]>([]);
   const [streams, setStreams] = useState<OurStream[]>([]);
-  const { isOnAir } = useOnAir();
+  const { isOnAir, restLabel } = useOnAir();
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const [daysShown, setDaysShown] = useState(PAGE_DAYS);
@@ -204,7 +204,7 @@ const TVGuide = ({ className = "" }: { initialTeam?: string; className?: string 
                   <span className="relative block h-[52px] w-[92px] shrink-0 overflow-hidden rounded-lg bg-muted">
                     <img src={s.thumbnail_url} alt="" loading="lazy" className="h-full w-full object-cover" />
                     {s.status === "live" && (
-                      <span className={`absolute left-1 top-1 rounded-[3px] px-1.5 py-0.5 text-[11px] font-extrabold leading-tight tracking-[0.06em] text-white ${isOnAir(s.id) ? "bg-red-700" : "bg-black/75"}`}>{isOnAir(s.id) ? "LIVE" : "OFF AIR"}</span>
+                      <span className={`absolute left-1 top-1 rounded-[3px] px-1.5 py-0.5 text-[11px] font-extrabold leading-tight tracking-[0.06em] text-white ${isOnAir(s.id) ? "bg-red-700" : "bg-black/75"}`}>{isOnAir(s.id) ? "LIVE" : restLabel(s.id).toUpperCase()}</span>
                     )}
                   </span>
                 ) : (
@@ -215,7 +215,7 @@ const TVGuide = ({ className = "" }: { initialTeam?: string; className?: string 
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-bold text-foreground">{s.title}</span>
                   <span className="block text-xs text-muted-foreground">
-                    {s.status === "live" ? (isOnAir(s.id) ? "Live now" : "Off air right now") : s.scheduled_start ? `${fmt(s.scheduled_start, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} ET` : "Upcoming"}
+                    {s.status === "live" ? (isOnAir(s.id) ? "Live now" : restLabel(s.id)) : s.scheduled_start ? `${fmt(s.scheduled_start, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} ET` : "Upcoming"}
                   </span>
                 </span>
               </Link>

@@ -73,7 +73,7 @@ const MetsXMFanZone = () => {
   const [streamUrl, setStreamUrl] = useState(METSXM_STREAM_URL);
   const [liveTitle, setLiveTitle] = useState<string | null>(null);
   const [liveId, setLiveId] = useState<string | null>(null);
-  const { isOnAir } = useOnAir();
+  const { isOnAir, restLabel } = useOnAir();
   const player = usePlayerBridge();
   // Live only when the feed is really running. With no stream switched on, the page plays the default
   // show feed, so there the player itself knows (it is not "ready" while the standby video is up).
@@ -140,7 +140,7 @@ const MetsXMFanZone = () => {
             <div className="relative h-[63px] w-28 shrink-0 overflow-hidden rounded-lg border border-border/50 bg-gradient-to-br from-secondary/60 to-card">
               {st.thumbnail_url && <img src={st.thumbnail_url} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
               {st.status === "live" && (
-                <span className={`absolute left-1 top-1 rounded-[3px] px-1.5 py-0.5 text-[11px] font-extrabold leading-tight tracking-[0.06em] text-white ${isOnAir(st.id) ? "bg-red-700" : "bg-black/75"}`}>{isOnAir(st.id) ? "LIVE" : "OFF AIR"}</span>
+                <span className={`absolute left-1 top-1 rounded-[3px] px-1.5 py-0.5 text-[11px] font-extrabold leading-tight tracking-[0.06em] text-white ${isOnAir(st.id) ? "bg-red-700" : "bg-black/75"}`}>{isOnAir(st.id) ? "LIVE" : restLabel(st.id).toUpperCase()}</span>
               )}
             </div>
             <div className="min-w-0">
@@ -173,7 +173,7 @@ const MetsXMFanZone = () => {
           mark={<img src={fanzoneLogo} alt="" className="h-full w-full object-contain p-1.5" />}
           title="MetsXMFanZone"
           titleAccent="TV"
-          badges={[<><Signal className="h-3 w-3" /> {onAir ? "Live now" : "Off air"}</>, <><Tv className="h-3 w-3" /> HD Quality</>]}
+          badges={[<><Signal className="h-3 w-3" /> {onAir ? "Live now" : "Back soon"}</>, <><Tv className="h-3 w-3" /> HD Quality</>]}
         />
 
         <div className="relative">
@@ -211,7 +211,7 @@ const MetsXMFanZone = () => {
                       </span>
                     ) : (
                       <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-extrabold tracking-[0.1em] text-foreground">
-                        <Signal className="h-3 w-3" /> OFF AIR
+                        <Signal className="h-3 w-3" /> BACK SOON
                       </span>
                     )}
                     <h2 className="truncate font-display text-[22px] font-bold uppercase leading-none tracking-wide text-foreground sm:text-2xl">

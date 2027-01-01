@@ -183,14 +183,14 @@ const TVDashboard = () => {
 
   const isLoading = streamsLoading || highlightsLoading || replaysLoading || springLoading || storiesLoading || articlesLoading;
 
-  const { isOnAir } = useOnAir();
-  const onAirKey = liveStreams.filter((s) => isOnAir(s.id)).map((s) => s.id).join();
+  const { isOnAir, restLabel } = useOnAir();
+  const onAirKey = liveStreams.filter((s) => isOnAir(s.id)).map((s) => s.id).join() + liveStreams.map((s) => restLabel(s.id)).join();
   const liveItems = useMemo(() =>
     liveStreams.map((s) => ({
       id: s.id,
       title: s.title,
       thumbnail: s.thumbnail_url || "/placeholder.svg",
-      badge: s.status === "live" ? (isOnAir(s.id) ? "LIVE" : "OFF AIR") : s.status === "scheduled" ? "Upcoming" : undefined,
+      badge: s.status === "live" ? (isOnAir(s.id) ? "LIVE" : restLabel(s.id).toUpperCase()) : s.status === "scheduled" ? "Upcoming" : undefined,
       subtitle: s.description?.slice(0, 80) || "",
       streamUrl: s.stream_url,
       isLive: s.status === "live",
@@ -227,9 +227,9 @@ const TVDashboard = () => {
           ...found,
           title: p.title,
           thumbnail: found.thumbnail === "/placeholder.svg" ? p.thumbnail : found.thumbnail,
-          badge: found.isLive && (found as any).offline ? "OFF AIR" : found.badge,
+          badge: found.isLive && (found as any).offline ? restLabel(found.id).toUpperCase() : found.badge,
           isLive: found.isLive && !(found as any).offline,
-          subtitle: found.isLive ? ((found as any).offline ? "Off air right now" : "Live now") : "Premium: Mets game events",
+          subtitle: found.isLive ? ((found as any).offline ? restLabel(found.id) : "Live now") : "Premium: Mets game events",
         };
       }
       return {
