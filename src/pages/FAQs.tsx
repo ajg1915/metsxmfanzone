@@ -102,6 +102,48 @@ const FAQs = () => {
     },
   ];
 
+  // AI and bots. Only say what the site really does: sign-up has a hidden bot trap, new accounts confirm
+  // their email, and posting is for members.
+  const aiFaqs = [
+    {
+      question: "Are bots or AI-made accounts allowed?",
+      answer: "No. MetsXMFanZone is for real people. Accounts created or run by bots or AI are not allowed, and we take them down when we find them.",
+    },
+    {
+      question: "Is AI being watched on the website?",
+      answer: "Yes. We watch sign-ups, posts and comments for bots and AI-made accounts. Sign-up has a built-in bot check, every new account has to confirm its email, and only members can post in the community.",
+    },
+    {
+      question: "What happens if someone tries it?",
+      answer: "We remove the account and anything it posted. Trying again with a new account gets that one removed too.",
+    },
+    {
+      question: "Can I use AI in my posts or comments?",
+      answer: "Don't use AI to spam, to pretend to be someone else, or to pass off fake photos, quotes or news as real. We remove posts like that, and repeat offenders lose their account.",
+    },
+    {
+      question: "How do I report a bot or a fake account?",
+      answer: "Email support@metsxmfanzone.com or use the form at the bottom of this page. Tell us the name on the account and what you saw.",
+    },
+    {
+      question: "What if my account was removed by mistake?",
+      answer: "Email support@metsxmfanzone.com from the address on your account. A real person will look at it, and if we got it wrong we'll fix it.",
+    },
+  ];
+
+  const list = (items: typeof faqs, prefix: string) => (
+    <Accordion type="single" collapsible className="w-full space-y-0">
+      {items.map((faq, index) => (
+        <AccordionItem key={index} value={`${prefix}-${index}`} className="border-b border-border py-1">
+          <AccordionTrigger className="text-left text-base sm:text-lg font-medium text-foreground hover:no-underline py-4">
+            {faq.question}
+          </AccordionTrigger>
+          <AccordionContent className="text-muted-foreground text-base pb-4">{faq.answer}</AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
+  );
+
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
@@ -109,7 +151,7 @@ const FAQs = () => {
         description="Find answers to common questions about MetsXMFanZone subscriptions, live streams, content access, and more. Get help with your account and features."
         keywords="Mets FAQs, MetsXM help, support questions, streaming help, subscription FAQ"
         canonical="https://www.metsxmfanzone.com/faqs"
-        structuredData={generateFAQSchema(faqs)}
+        structuredData={generateFAQSchema([...faqs, ...aiFaqs])}
         pageType="faq"
       />
       <Navigation />
@@ -124,24 +166,13 @@ const FAQs = () => {
             </p>
           </div>
 
-          <div className="w-full">
-            <Accordion type="single" collapsible className="w-full space-y-0">
-              {faqs.map((faq, index) => (
-                <AccordionItem 
-                  key={index} 
-                  value={`item-${index}`}
-                  className="border-b border-border py-1"
-                >
-                  <AccordionTrigger className="text-left text-base sm:text-lg font-medium text-foreground hover:no-underline py-4">
-                    {faq.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground text-sm sm:text-base pb-4">
-                    {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </div>
+          <div className="w-full">{list(faqs, "item")}</div>
+
+          <section id="ai" aria-labelledby="ai-heading" className="mt-12 scroll-mt-24">
+            <h2 id="ai-heading" className="text-2xl sm:text-3xl font-bold text-foreground">AI and bots</h2>
+            <p className="mt-2 mb-3 text-base text-muted-foreground">MetsXMFanZone is a place for real people. Here is how we keep it that way.</p>
+            {list(aiFaqs, "ai")}
+          </section>
 
           {/* Contact Form Section */}
           <Card className="mt-12 border-primary/20">
