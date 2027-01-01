@@ -1703,3 +1703,12 @@ p, li { line-height: 1.6; }
 @media (prefers-reduced-motion: reduce) {
   .mxf-eq span { animation: none; height: 60%; }
 }
+
+/* LIVE marks: red, then green, then red. Slow enough to be safe for people sensitive to flashing. */
+@keyframes live-flash { 0%, 44% { background-color: #c8102e; box-shadow: 0 0 10px 1px rgb(200 16 46 / .75); } 50%, 94% { background-color: #15803d; box-shadow: 0 0 10px 1px rgb(21 128 61 / .75); } 100% { background-color: #c8102e; box-shadow: 0 0 10px 1px rgb(200 16 46 / .75); } }
+.live-flash { background-color: #c8102e; animation: live-flash 2s linear infinite; }
+@keyframes live-icon { 0%, 44%, 100% { opacity: 1; filter: drop-shadow(0 0 8px rgb(255 40 70 / .95)); } 50%, 94% { opacity: .6; filter: drop-shadow(0 0 8px rgb(40 220 100 / .95)); } }
+.live-icon { animation: live-icon 2s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .live-flash, .live-icon { animation: none; } }
+/* LIVE beats the guide's NEW tag when both land on the same button */
+[data-guide-new]:has(.live-flash)::before { display: none !important; }

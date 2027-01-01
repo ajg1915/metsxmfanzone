@@ -1,3 +1,4 @@
+import LiveBadge from "@/components/LiveBadge";
 import { useOnAir } from "@/lib/onAir";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -165,7 +166,7 @@ const streamToCard = (stream: LiveStreamRecord, fallback: RelatedStream, onAir: 
         ? "Upcoming"
         : stream.status === "live" && !onAir
           ? rest
-          : fallback.alwaysShow && stream.status === "live"
+          : stream.status === "live"
             ? "Live"
             : fallback.badge,
     href,
@@ -334,9 +335,9 @@ const RelatedStreamsSection = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60" />
 
                 <div className="absolute top-2 right-2">
-                  <Badge className="text-[10px] px-1.5 py-0.5 font-semibold bg-primary/90 text-primary-foreground backdrop-blur-sm">
+                  {s.badge === "Live" ? <LiveBadge className="px-2 py-1 text-xs" /> : <Badge className="text-[10px] px-1.5 py-0.5 font-semibold bg-primary/90 text-primary-foreground backdrop-blur-sm">
                     {s.badge || "24/7"}
-                  </Badge>
+                  </Badge>}
                 </div>
 
                 <div className="absolute bottom-2 right-2 flex items-center gap-1 px-1.5 py-0.5 rounded bg-accent/80 backdrop-blur-sm">

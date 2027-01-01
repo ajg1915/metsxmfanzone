@@ -1,3 +1,4 @@
+import LiveBadge from "@/components/LiveBadge";
 import { toast } from "sonner";
 import { enablePush, GLOBAL_INTEREST } from "@/lib/pusherBeams";
 import BrandIcon from "@/components/brand/BrandIcon";
@@ -84,9 +85,7 @@ export default function MobileSportsMenu({ user, profile, isAdmin, isWriter, clo
           className="mt-4 flex w-full items-center justify-between gap-3 rounded-2xl bg-primary px-4 py-4 text-left text-primary-foreground shadow-lg shadow-primary/30 transition-transform active:scale-[0.98]"
         >
           <span className="min-w-0">
-            {onAir && <span className="inline-flex items-center gap-1.5 rounded-md bg-black/25 px-2 py-0.5 text-[11px] font-bold tracking-[0.1em]">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white motion-reduce:animate-none" /> LIVE
-            </span>}
+            {onAir && <LiveBadge className="text-xs" />}
             <span className="mt-1.5 block font-display text-[34px] uppercase leading-none tracking-[0.03em]">Watch Live</span>
             <span className="mt-1 block text-[12px] font-medium opacity-90">MetsXMFanZone TV · games · 24/7</span>
           </span>

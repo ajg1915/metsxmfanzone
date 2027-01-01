@@ -1,3 +1,4 @@
+import LiveBadge from "@/components/LiveBadge";
 import { Link } from "react-router-dom";
 import { ArrowRight, Bell, ExternalLink, Gift, Headphones, Instagram, Music2, Facebook, Twitter, Youtube, Shirt, Store } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -62,9 +63,7 @@ const Podcast = () => {
           <div className="container mx-auto grid max-w-7xl items-center gap-6 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[1.2fr_1fr] lg:px-8 lg:py-16">
             <div className="order-2 text-center lg:order-1 lg:text-left">
               {isLive ? (
-                <span className="mb-3 inline-flex items-center gap-2 rounded bg-red-700 px-2.5 py-1 text-[11px] font-extrabold tracking-[0.12em] text-white">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" /> LIVE NOW
-                </span>
+                <LiveBadge label="LIVE NOW" className="mb-3 px-2.5 py-1 text-xs" />
               ) : (
                 <p className="mx-eyebrow mb-3 !text-[#ff8a5c] lg:justify-start">Mets talk · News · Live shows</p>
               )}

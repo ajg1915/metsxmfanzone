@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { Play } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { listPublishedArticles } from "@/lib/articlesApi";
 import { usePlansConfig, PLAN_IDS, formatPrice, type PlanId } from "@/lib/plansConfig";
@@ -13,6 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useBotGuard } from "@/utils/botGuard";
 import { FitImage } from "@/components/FitImage";
 import { HolidayRibbon } from "@/components/HolidayRibbon";
+import LiveBadge from "@/components/LiveBadge";
 import LazySection from "@/components/LazySection";
 import LightsOn from "@/components/landing/LightsOn";
 import PodcastLivePlayer, { usePodcastLive } from "@/components/podcast/PodcastLivePlayer";
@@ -221,7 +221,7 @@ export function PhoneMemberHome() {
   const { tier, isAdmin } = useSubscription();
   const { data: posts = [], isLoading } = usePosts();
   const { isOnAir, restLabel } = useOnAir();
-  const { live: podcast, isLive: podcastLive } = usePodcastLive();
+  const { isLive: podcastLive } = usePodcastLive();
   const radio = useRadioStatus();
   const spring = useSpring();
   const { permission, isSubscribed, requestPermission } = useNotifications();
@@ -238,15 +238,12 @@ export function PhoneMemberHome() {
     },
   });
 
-  // What takes over the top of the page: one of our own shows or a game first, then a network channel, then the podcast.
+  // The top of the page is always the latest article. What is on air flashes on the bottom bar and on its own row.
   const onAir = streams.filter((s) => isOnAir(s.id));
-  const show = onAir.find((s) => !isNetwork(s.title)) ?? onAir[0];
   const radioOn = podcastLive || radio.live;
-  const showLink = show ? (/metsxmfanzone/i.test(show.title) ? "/metsxmfanzone" : PREMIUM.find((p) => p.re.test(show.title))?.to ?? `/live/${show.id}`) : "/podcast";
-  const liveTop = !!show || radioOn;
 
   const [lead] = posts;
-  const more = liveTop ? posts.slice(0, 3) : posts.slice(1, 4);
+  const more = posts.slice(1, 4);
 
   const remind = async () => {
     if (reminderOn) { toast({ title: "Reminders are on", description: "You'll get an alert when we go live." }); return; }
@@ -263,22 +260,7 @@ export function PhoneMemberHome() {
   return (
     <main className="ph relative z-10">
       <div data-guide="home-hero" className="pt-[78px]">
-        {liveTop ? (
-          <>
-            <div className="ph-pic h-[clamp(210px,62vw,270px)] w-full">
-              {show?.thumbnail_url ? <FitImage src={show.thumbnail_url} alt="" /> : <img src={podcastLogo} alt="" className="absolute inset-0 m-auto h-[70%] w-auto object-contain" />}
-              <span className="ph-tag absolute left-4 top-4"><i className="animate-pulse motion-reduce:animate-none" />LIVE NOW</span>
-            </div>
-            <div className="px-4 pt-4">
-              <h1 className="ph-story">{show?.title.trim() || podcast?.title || radio.title || "MetsXMFanZone Podcast"}</h1>
-              {(show ? show.description : podcast?.description || radio.description) && (
-                <p className="mt-2 line-clamp-3 text-[17px] text-[#c3d0e0]">{show ? show.description : podcast?.description || radio.description}</p>
-              )}
-              <Link to={showLink} data-guide="hero-watch" className="ph-btn ph-main mt-4 !min-h-[60px] !text-xl"><Play className="h-5 w-5 fill-current" />{show ? "Watch live" : "Listen live"}</Link>
-              {show && radioOn && <Link to="/podcast" className="ph-btn ph-line mt-2.5">Just listen</Link>}
-            </div>
-          </>
-        ) : lead ? (
+        {lead ? (
           <>
             <Link to={`/blog/${lead.slug}`} tabIndex={-1} aria-hidden="true" className="ph-pic block h-[clamp(210px,62vw,270px)] w-full">
               {lead.featured_image_url && <FitImage src={lead.featured_image_url} alt="" />}
@@ -302,12 +284,12 @@ export function PhoneMemberHome() {
       <div className="mt-5"><HolidayRibbon /></div>
       <div className="px-4 pt-3"><ServiceFeedbackCard /></div>
 
-      {/* More than one stream running: list them all. A single one is already at the top of the page. */}
+      {/* More than one stream running: list them all. A single one is under Watch Live. */}
       {onAir.filter((s) => !isNetwork(s.title)).length > 1 && <div data-guide="live-streams"><LiveStreamsSection /></div>}
 
       {more.length > 0 && (
         <div data-guide="blog" className="ph-sec">
-          <div className="ph-head"><h2 className="ph-h2">{liveTop ? "Latest articles" : "More articles"}</h2><Link to="/blog" className="ph-more">See all</Link></div>
+          <div className="ph-head"><h2 className="ph-h2">More articles</h2><Link to="/blog" className="ph-more">See all</Link></div>
           {more.map((p) => <StoryRow key={p.id} p={p} />)}
         </div>
       )}
@@ -345,18 +327,16 @@ export function PhoneMemberHome() {
                 </span>
                 {p.title}
               </span>
-              {live ? <span className="ph-tag !text-sm">LIVE</span> : <span className="ph-dim font-semibold">{found[0] ? restLabel(found[0].id) : "Mets game events"}</span>}
+              {live ? <LiveBadge className="rounded-md px-3 py-1 text-sm" /> : <span className="ph-dim font-semibold">{found[0] ? restLabel(found[0].id) : "Mets game events"}</span>}
             </Link>
           );
         })}
       </div>
 
-      {!radioOn || show ? (
         <Link to="/podcast" data-guide="podcast" className="mx-4 mt-6 flex items-center gap-4 rounded-2xl bg-[#10233c] p-[18px]">
           <img src={podcastLogo} alt="" className="h-auto w-[84px] shrink-0" />
-          <span><span className="block font-display text-[26px] leading-none">The podcast</span><span className="ph-dim mt-1 block">{radioOn ? "On the air right now" : "Live Monday, Wednesday and Friday"}</span><span className="mt-2 block font-bold text-[#ff8a52]">{radioOn ? "Listen live" : "Go to the podcast"}</span></span>
+          <span><span className="flex items-center gap-2.5 font-display text-[26px] leading-none">The podcast{radioOn && <LiveBadge className="rounded-md px-2.5 py-1 font-sans text-sm" />}</span><span className="ph-dim mt-1 block">{radioOn ? "On the air right now" : "Live Monday, Wednesday and Friday"}</span><span className="mt-2 block font-bold text-[#ff8a52]">{radioOn ? "Listen live" : "Go to the podcast"}</span></span>
         </Link>
-      ) : null}
 
       <div data-guide="game-series" className="mt-6"><LazySection fallback={<div className="h-64" />}><RegularSeasonSeriesSection title="Game Series" /></LazySection></div>
       <div data-guide="member-videos"><MemberVideoSections /></div>

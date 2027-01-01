@@ -1,3 +1,4 @@
+import LiveBadge from "@/components/LiveBadge";
 import { useOnAir } from "@/lib/onAir";
 import logo from "@/assets/metsxmfanzone-logo.png";
 import { usePlansConfig, formatPrice } from "@/lib/plansConfig";
@@ -194,12 +195,7 @@ const Hero = () => {
         <div className="absolute inset-x-5 bottom-3 flex flex-col">
           {user ? (
             <div className="flex items-center gap-2.5">
-              {isLiveNow && (
-                <span className="inline-flex items-center gap-1.5 rounded bg-red-700 px-2 py-[3px] text-[11px] font-extrabold tracking-[0.08em] text-white">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
-                  LIVE NOW
-                </span>
-              )}
+              {isLiveNow && <LiveBadge label="LIVE NOW" className="px-2 py-1 text-[11px]" />}
               <span className="text-[11px] font-extrabold tracking-[0.2em] text-primary">WELCOME BACK</span>
             </div>
           ) : (
@@ -330,12 +326,7 @@ const Hero = () => {
                   <span className="mx-eyebrow rounded-sm bg-background/75 px-2 py-0.5 text-primary sm:bg-transparent sm:p-0">
                     {slide.tag}
                   </span>
-                  {isLiveNow && (
-                    <span className="ml-1 inline-flex items-center gap-1.5 rounded-sm bg-destructive/90 px-1.5 py-0.5 text-[9px] font-black uppercase text-destructive-foreground">
-                      <span className="w-1.5 h-1.5 rounded-full bg-destructive-foreground animate-pulse" />
-                      Live
-                    </span>
-                  )}
+                  {isLiveNow && <LiveBadge label="LIVE NOW" className="px-2 py-1 text-[11px]" />}
                 </div>
 
                 {/* Title — broadcast wordmark on mobile */}

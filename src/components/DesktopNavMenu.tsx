@@ -19,7 +19,8 @@ import {
 import { cn } from "@/lib/utils";
 import BrandIcon from "@/components/brand/BrandIcon";
 import podcastLogo from "@/assets/podcast-logo.png";
-import { usePodcastLive } from "@/components/podcast/PodcastLivePlayer";
+import { useLiveNow } from "@/hooks/useLiveNow";
+import LiveBadge from "@/components/LiveBadge";
 import type { LucideIcon } from "lucide-react";
 
 // Desktop (≥1024px) top navigation. Dropdowns open on hover, click or keyboard
@@ -125,7 +126,7 @@ export default function DesktopNavMenu({
   const metsActive = on(METS_PATHS);
 
   const go = (e: Entry) => (e.gate === "pro" ? goPro(e.to) : goProtected(e.to));
-  const { isLive: podcastLive } = usePodcastLive();
+  const onNow = useLiveNow();
   const mets = METS.filter((e) => !e.membersOnly || isLoggedIn);
 
   return (
@@ -134,10 +135,20 @@ export default function DesktopNavMenu({
         <TopLink to="/" className="hidden lg:block">Home</TopLink>
         <TopLink to="/community" onClick={() => goProtected("/community")}>Community</TopLink>
 
+        {/* Only there while something is on air */}
+        {onNow.watch && (
+          <NavMenu.Item>
+            <NavMenu.Link asChild>
+              <button type="button" data-guide="nav-watch-live" aria-label="Watch live, on air now" onClick={() => goPro("/metsxmfanzone")} className={pill}>
+                Watch <LiveBadge />
+              </button>
+            </NavMenu.Link>
+          </NavMenu.Item>
+        )}
         <TopLink to="/podcast">
           <img src={podcastLogo} alt="" className="hidden h-6 w-auto object-contain xl:block" />
           Podcast
-          {podcastLive && <span className="inline-flex items-center gap-1 rounded bg-red-700 px-1.5 py-0.5 text-[10px] font-extrabold tracking-wider text-white" aria-label="Live now"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" /><span className="hidden lg:inline">LIVE</span></span>}
+          {onNow.podcast && <LiveBadge />}
         </TopLink>
         <TopLink to="/blog">Blog</TopLink>
         <TopLink to="/merch">Merch</TopLink>

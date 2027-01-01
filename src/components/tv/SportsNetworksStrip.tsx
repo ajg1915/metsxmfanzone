@@ -1,3 +1,4 @@
+import LiveBadge from "@/components/LiveBadge";
 import { useOnAir } from "@/lib/onAir";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -92,9 +93,7 @@ const SportsNetworksStrip = () => {
                   {restLabel(found.id).toUpperCase()}
                 </span>
               ) : found?.status === "live" ? (
-                <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded bg-red-700 px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-white">
-                  <Radio className="h-3 w-3" /> LIVE
-                </span>
+                <LiveBadge className="absolute left-2 top-2" />
               ) : (
                 <span className="absolute left-2 top-2 rounded bg-primary px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-primary-foreground">
                   {found ? "UPCOMING" : "PREMIUM"}
@@ -125,9 +124,7 @@ const SportsNetworksStrip = () => {
                 </span>
               )}
               {isOnAir(s.id) && (
-                <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded bg-red-700 px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-white">
-                  <Radio className="h-3 w-3" /> LIVE
-                </span>
+                <LiveBadge className="absolute left-2 top-2" />
               )}
             </span>
             <span className="mt-2 block px-1">

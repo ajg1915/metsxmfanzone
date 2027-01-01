@@ -3,6 +3,8 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
+import { useLiveNow } from "@/hooks/useLiveNow";
+import LiveBadge from "@/components/LiveBadge";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import homeIcon from "@/assets/tabs/home.png";
@@ -35,6 +37,7 @@ const SocialMediaBar = () => {
   const location = useLocation();
   const { user } = useAuth();
   const { isPremium } = useSubscription();
+  const onNow = useLiveNow();
   const [isAdmin, setIsAdmin] = useState(false);
   const isAdminRoute = location.pathname.startsWith("/admin");
 
@@ -82,6 +85,7 @@ const SocialMediaBar = () => {
         {navItems.map((item) => {
           const showProLock = item.requiresPremium && !isPremium && !isAdmin;
           const active = isActive(item);
+          const live = (item.label === "Watch Live" && onNow.watch) || (item.label === "Podcast" && onNow.podcast);
 
           const buttonInner = (
             <>
@@ -94,9 +98,10 @@ const SocialMediaBar = () => {
                   alt=""
                   width={36}
                   height={36}
-                  className={`object-contain transition-all duration-200 ${item.label === "Podcast" ? "h-9 w-auto max-w-[44px]" : "h-9 w-9 rounded-[10px]"} ${active ? "scale-110 drop-shadow-[0_0_10px_rgba(255,89,16,0.55)]" : "opacity-80"}`}
+                  className={`object-contain transition-all duration-200 ${item.label === "Podcast" ? "h-9 w-auto max-w-[44px]" : "h-9 w-9 rounded-[10px]"} ${active ? "scale-110 drop-shadow-[0_0_10px_rgba(255,89,16,0.55)]" : "opacity-80"} ${live ? "live-icon" : ""}`}
                 />
-                {showProLock && (
+                {live && <LiveBadge className="absolute -top-1.5 left-1/2 -translate-x-1/2 px-1 text-[9.5px]" />}
+                {showProLock && !live && (
                   <span className="absolute -right-2 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-primary">
                     <Lock className="h-2 w-2 text-primary-foreground" />
                   </span>

@@ -1,3 +1,4 @@
+import LiveBadge from "@/components/LiveBadge";
 import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -151,10 +152,9 @@ const SortableStreamCard = ({
               FREE
             </Badge>
           )}
-          <Badge variant={onAir ? "destructive" : "secondary"} className={cn("text-xs px-1.5 py-0.5 font-semibold backdrop-blur-sm", onAir && "animate-pulse")}>
+          {onAir ? <LiveBadge className="px-2 py-1 text-xs" /> : <Badge variant={onAir ? "destructive" : "secondary"} className={cn("text-xs px-1.5 py-0.5 font-semibold backdrop-blur-sm", onAir && "animate-pulse")}>
             {onAir && <Radio className="w-2.5 h-2.5 mr-1" />}
-            {onAir ? 'LIVE' : stream.status === 'live' ? restLabel(stream.id).toUpperCase() : stream.status === 'scheduled' ? 'UPCOMING' : 'ENDED'}
-          </Badge>
+            {onAir ? 'LIVE' : stream.status === 'live' ? restLabel(stream.id).toUpperCase() : stream.status === 'scheduled' ? 'UPCOMING' : 'ENDED'}</Badge>}
         </div>
 
         <div className="absolute bottom-2 right-2 flex items-center gap-1 px-1.5 py-0.5 rounded bg-accent/80 backdrop-blur-sm">
