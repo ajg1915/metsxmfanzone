@@ -9,6 +9,7 @@ import SEOHead from "@/components/SEOHead";
 import { TVHeroCarousel, type TVHeroSlide } from "@/components/tv/TVHeroCarousel";
 import { HolidayRibbon } from "@/components/HolidayRibbon";
 import { HolidayFall } from "@/components/HolidayDecor";
+import { TVSpringResults } from "@/components/tv/TVSpringResults";
 import { TVSpringTraining } from "@/components/tv/TVSpringTraining";
 import { TVGamesRail } from "@/components/tv/TVGamesRail";
 import { OPPONENT_REGISTRY } from "@/pages/matchups/opponentRegistry";
@@ -61,7 +62,6 @@ const TVDashboard = () => {
 
   // Each live stream opens its own page (ESPN, MSG, MLB Network...), not the Mets TV page.
   const openLive = useCallback((item: { id: string; title: string }) => navigate(streamPath(item.title, item.id)), [navigate]);
-  const goToSpring = useCallback(() => navigate("/spring-training-live"), [navigate]);
 
   const { data: liveStreams = [], isLoading: streamsLoading } = useQuery({
     queryKey: ["tv-live-streams"],
@@ -99,20 +99,6 @@ const TVDashboard = () => {
         .from("replay_games")
         .select("*")
         .order("created_at", { ascending: false })
-        .limit(12);
-      if (error) throw error;
-      return data;
-    },
-  });
-
-  const { data: springGames = [], isLoading: springLoading } = useQuery({
-    queryKey: ["tv-spring-training"],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("spring_training_games")
-        .select("*")
-        .eq("published", true)
-        .order("game_date", { ascending: false })
         .limit(12);
       if (error) throw error;
       return data;
@@ -181,7 +167,7 @@ const TVDashboard = () => {
     [ytVideos]
   );
 
-  const isLoading = streamsLoading || highlightsLoading || replaysLoading || springLoading || storiesLoading || articlesLoading;
+  const isLoading = streamsLoading || highlightsLoading || replaysLoading || storiesLoading || articlesLoading;
 
   const { isOnAir, restLabel } = useOnAir();
   const onAirKey = liveStreams.filter((s) => isOnAir(s.id)).map((s) => s.id).join() + liveStreams.map((s) => restLabel(s.id)).join();
@@ -263,17 +249,6 @@ const TVDashboard = () => {
       subtitle: r.description?.slice(0, 80) || "",
     })),
     [replays]
-  );
-
-  const springItems = useMemo(() =>
-    springGames.map((g) => ({
-      id: g.id,
-      title: `Mets ${g.is_home_game ? 'vs' : '@'} ${g.opponent}`,
-      thumbnail: g.preview_image_url || "/placeholder.svg",
-      subtitle: `${g.game_date} • ${g.game_time || 'TBD'} • ${g.location || ''}`,
-      badge: g.game_status === 'live' ? "LIVE" : g.game_status === 'final' ? "Final" : undefined,
-    })),
-    [springGames]
   );
 
   const resolvedStories = useMemo(() =>
@@ -516,7 +491,7 @@ const TVDashboard = () => {
               </div>
 
               {/* Spring Training */}
-              {springItems.length > 0 && <TVContentRail title="Spring Training Results" items={springItems} onItemClick={goToSpring} />}
+              <TVSpringResults />
 
               {/* Highlights section */}
               <div ref={highlightsRef} id="tv-sec-highlights">

@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { cn } from "@/lib/utils";
+import badge from "@/assets/metsxmfanzone-logo.png";
 
 export interface TVRailItem {
   id: string;
@@ -18,6 +20,27 @@ interface TVContentRailProps {
   items: TVRailItem[];
   accent?: boolean;
   onItemClick?: (item: TVRailItem) => void;
+}
+
+/** Card picture. With none saved, or one that won't load, it shows our badge on navy, never a white box. */
+function CardPicture({ item }: { item: TVRailItem }) {
+  const [broken, setBroken] = useState(false);
+  if (broken || !item.thumbnail || item.thumbnail === "/placeholder.svg") {
+    return (
+      <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(80%_110%_at_50%_0%,#0f4f93_0%,#0a2a52_45%,#07111d_100%)]">
+        <img src={badge} alt="" className="h-[68%] w-auto object-contain" />
+      </span>
+    );
+  }
+  return (
+    <img
+      src={item.thumbnail}
+      alt=""
+      loading="lazy"
+      onError={() => setBroken(true)}
+      className={item.fit === "contain" ? "h-full w-full object-contain p-[6%]" : item.fit === "whole" ? "h-full w-full object-cover object-[50%_5%]" : "h-full w-full object-cover"}
+    />
+  );
 }
 
 // Row of large cards for the couch: big type, wide cards, and a focus treatment
@@ -65,12 +88,7 @@ export function TVContentRail({ title, note, items: rawItems, accent, onItemClic
               className="relative aspect-video w-full overflow-hidden rounded-[0.6rem] bg-[color:var(--tv-surface)] border border-white/5"
               style={item.bg ? { background: item.bg } : undefined}
             >
-              <img
-                src={item.thumbnail}
-                alt=""
-                loading="lazy"
-                className={item.fit === "contain" ? "h-full w-full object-contain p-[6%]" : item.fit === "whole" ? "h-full w-full object-cover object-[50%_5%]" : "h-full w-full object-cover"}
-              />
+              <CardPicture item={item} />
               {item.badge && (
                 <span
                   className={cn(
