@@ -16,7 +16,8 @@ export function AdminHubTabs() {
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
 
-  if (items.length <= 1) return null;
+  // Members has its own tabs and a More menu with these same pages.
+  if (items.length <= 1 || pathname === "/admin/user-management") return null;
 
   // Longest matching url wins so "/admin/drafts/new" does not also light up "/admin/drafts".
   const activeUrl = items

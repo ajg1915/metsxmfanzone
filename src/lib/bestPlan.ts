@@ -15,5 +15,8 @@ export function bestPlanRow<T extends PlanRow>(rows: T[] | null | undefined): T 
   const all = rows || [];
   const active = all.filter((r) => isPlanRowActive(r));
   if (!active.length) return all[0];
-  return active.reduce((best, r) => ((RANK[r.plan_type || ""] || 0) > (RANK[best.plan_type || ""] || 0) ? r : best));
+  const rank = (r: T) => RANK[r.plan_type || ""] || 0;
+  const end = (r: T) => (r.end_date ? new Date(r.end_date).getTime() : Infinity);
+  // Same plan twice: the one that runs longest.
+  return active.reduce((best, r) => (rank(r) > rank(best) || (rank(r) === rank(best) && end(r) > end(best)) ? r : best));
 }

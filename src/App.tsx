@@ -67,7 +67,6 @@ const PodcastLiveStreamManagement = lazyWithRetry(() => import("./pages/admin/Po
 
 const LiveStreamManagement = lazyWithRetry(() => import("./pages/admin/LiveStreamManagement"), "page-admin-live-stream-management");
 const TrialManagement = lazyWithRetry(() => import("./pages/admin/TrialManagement"), "page-admin-trial-management");
-const SubscriptionManagement = lazyWithRetry(() => import("./pages/admin/SubscriptionManagement"), "page-admin-subscription-management");
 const StoriesManagement = lazyWithRetry(() => import("./pages/admin/StoriesManagement"), "page-admin-stories-management");
 const TutorialManagement = lazyWithRetry(() => import("./pages/admin/TutorialManagement"), "page-admin-tutorial-management");
 
@@ -439,7 +438,7 @@ const AppContent = () => {
               <Route path="business-ads" element={<BusinessAdsManagement />} />
               <Route path="roles" element={<UserRoles />} />
               <Route path="user-management" element={<UserManagement />} />
-              <Route path="subscriptions" element={<SubscriptionManagement />} />
+              <Route path="subscriptions" element={<Navigate to="/admin/user-management?tab=billing" replace />} />
               <Route path="trials" element={<TrialManagement />} />
               <Route path="backgrounds" element={<BackgroundManagement />} />
               <Route path="front-page" element={<FrontPageSections />} />

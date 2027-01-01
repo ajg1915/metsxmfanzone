@@ -31,7 +31,7 @@ function AdminMobileNav({ onOpenMenu }: { onOpenMenu: () => void }) {
   return (
     <nav
       aria-label="Main sections"
-      className="md:hidden sticky bottom-0 z-30 border-t border-white/10 bg-[#0e1730]/95  pb-[env(safe-area-inset-bottom)]"
+      className="md:hidden fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-[#0e1730]  pb-[env(safe-area-inset-bottom)]"
     >
       <div className="grid grid-cols-5 px-1.5 py-1.5">
         {quick.map((hub) => {
@@ -410,13 +410,13 @@ export function AdminLayout() {
 
   return (
     <SidebarProvider defaultOpen={typeof window === "undefined" || window.innerWidth >= 1024}>
-      <div className="admin-shell flex min-h-screen w-full overflow-x-hidden">
+      <div className="admin-shell flex min-h-screen w-full overflow-x-clip">
         <AdminSidebar />
         <div className="flex-1 flex flex-col min-w-0 w-full max-w-full">
           <AdminHeader navigate={navigate} onOpenSearch={() => setSearchOpen(true)} />
           <AdminCommandPalette open={searchOpen} onOpenChange={setSearchOpen} />
           <AdminMobileMenu open={menuOpen} onOpenChange={setMenuOpen} onSignOut={handleFreshAdminLogin} />
-          <main className="flex-1 overflow-x-hidden overflow-y-auto p-4 sm:p-6 lg:p-8 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-6 max-w-full
+          <main className="flex-1 overflow-x-clip p-4 sm:p-6 lg:p-8 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-6 lg:pb-8 max-w-full
             [&_h1]:text-lg [&_h1]:sm:text-xl [&_h1]:md:text-2xl [&_h1]:font-bold [&_h1]:tracking-tight [&_h1]:text-white
             [&_h2]:text-sm [&_h2]:sm:text-base [&_h2]:font-semibold [&_h2]:text-white
             [&_h3]:text-xs [&_h3]:sm:text-sm [&_h3]:text-white

@@ -140,7 +140,6 @@ export const ADMIN_HUBS: AdminHub[] = [
         title: "People",
         items: [
           { title: "Members", url: "/admin/user-management", icon: Users },
-          { title: "Subscriptions", url: "/admin/subscriptions", icon: CreditCard },
           { title: "Plans and Access", url: "/admin/plans", icon: CreditCard },
           { title: "Trials & Promos", url: "/admin/trials", icon: Star },
         ],
