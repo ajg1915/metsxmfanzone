@@ -10,7 +10,7 @@ const PostCommunity = () => {
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>Posting in the Community - MetsXMFanZone Help</title>
-        <meta name="description" content="Learn how to create posts and share content with fellow Mets fans in the MetsXMFanZone community." />
+        <meta name="description" content="Learn how to create posts and share content with other members in the MetsXMFanZone community." />
         <link rel="canonical" href="https://www.metsxmfanzone.com/help/post-community" />
       </Helmet>
       <Navigation />
@@ -28,7 +28,7 @@ const PostCommunity = () => {
             <CardContent className="prose prose-lg prose-slate dark:prose-invert max-w-none space-y-8">
               <div className="space-y-4">
                 <h2 className="text-2xl font-bold text-primary border-b pb-3">Creating a Post</h2>
-                <p className="text-muted-foreground leading-relaxed">Share your thoughts and engage with fellow Mets fans:</p>
+                <p className="text-muted-foreground leading-relaxed">Share your thoughts and engage with other MetsXMFanZone members:</p>
               </div>
               
               <div className="space-y-6">
@@ -65,7 +65,7 @@ const PostCommunity = () => {
                     <h3 className="text-xl font-semibold text-primary mb-3">Image Posts</h3>
                     <ul className="space-y-2 text-muted-foreground">
                       <li className="flex items-start gap-2"><span className="text-primary font-bold">•</span><span>Share photos from games or Mets events</span></li>
-                      <li className="flex items-start gap-2"><span className="text-primary font-bold">•</span><span>Post memes and fan art</span></li>
+                      <li className="flex items-start gap-2"><span className="text-primary font-bold">•</span><span>Post memes and artwork</span></li>
                       <li className="flex items-start gap-2"><span className="text-primary font-bold">•</span><span>Show off your Mets memorabilia</span></li>
                     </ul>
                   </div>

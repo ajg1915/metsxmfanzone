@@ -85,7 +85,7 @@ const FALLBACK_STREAMS: RelatedStream[] = [
   {
     id: "metsxmfanzone-2",
     title: "MetsXMFanZone Stream 2",
-    subtitle: "24/7 — MetsXMFanZone second channel, fan shows & extra coverage",
+    subtitle: "24/7 — MetsXMFanZone second channel, shows & extra coverage",
     thumbnail: channelXm2,
     href: "/live/metsxmfanzone-2",
   },

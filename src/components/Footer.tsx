@@ -16,7 +16,7 @@ const Footer = () => {
         <div className="flex items-center justify-between gap-3">
           <div>
             <h3 className="text-lg font-bold text-primary">MetsXMFanZone</h3>
-            <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">Fan-run coverage of the New York Mets</p>
+            <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">Podcasts, live shows and Mets news</p>
           </div>
 
           <div className="flex shrink-0 items-center" aria-label="Follow MetsXMFanZone">

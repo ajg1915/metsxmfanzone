@@ -82,7 +82,7 @@ export function GameDayLeaderboard() {
                 )}
               </div>
               <span className="flex-1 truncate font-medium">
-                {r.profile?.full_name || "Fan"}
+                {r.profile?.full_name || "Member"}
               </span>
               <span className="text-xs text-muted-foreground">
                 {r.correct_predictions}/{r.total_predictions}

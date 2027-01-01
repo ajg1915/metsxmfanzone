@@ -205,7 +205,7 @@ const SocialMediaHub = () => {
                 </div>
                 <h3 className="text-xl font-semibold">@metsxmfanzone</h3>
                 <p className="text-muted-foreground">
-                  Watch our latest TikToks featuring game highlights, fan reactions, and exclusive content!
+                  Watch our latest TikToks featuring game highlights, reactions, and exclusive content!
                 </p>
                 <Button 
                   variant="outline"
@@ -224,7 +224,7 @@ const SocialMediaHub = () => {
         <div className="mt-12 text-center bg-primary/10 rounded-2xl p-8">
           <h2 className="text-2xl font-bold mb-4">Join the MetsXMFanZone Community</h2>
           <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-            Connect with fellow Mets fans, get instant updates, and never miss a moment of the action!
+            Connect with other MetsXMFanZone members, get instant updates, and never miss a moment of the action!
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Button onClick={() => window.open(socialLinks.facebook, '_blank')} className="gap-2">

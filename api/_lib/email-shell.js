@@ -44,6 +44,6 @@ ${button}${noteRow}
 </table></td></tr>
 ${signoff ? `<tr><td style="padding:0;font-size:0;line-height:0"><img src="${SITE}/email/signoff.png" alt="Let's go Mets!" width="560" style="display:block;width:100%;height:auto;border:0"></td></tr>` : ""}
 <tr><td style="padding:16px 28px 22px;border-top:1px solid #1d3550;color:#8b99ab;font-size:12px;line-height:1.7;text-align:center">
-© 2026 MetsXMFanZone · Fan-run coverage of the New York Mets<br>Not affiliated with MLB or the New York Mets.${unsub}
+© 2026 MetsXMFanZone · Podcasts, live shows and Mets news<br>Not affiliated with MLB or the New York Mets.${unsub}
 </td></tr></table></td></tr></table></body></html>`;
 }

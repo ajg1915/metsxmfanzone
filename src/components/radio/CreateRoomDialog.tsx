@@ -101,7 +101,7 @@ export function CreateRoomDialog({ onCreated }: { onCreated?: () => void }) {
         <DialogHeader>
           <DialogTitle>Create a Voice Room</DialogTitle>
           <DialogDescription>
-            Submit your room for admin approval. Once approved, fans can hop in.
+            Submit your room for admin approval. Once approved, members can hop in.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-3">

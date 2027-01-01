@@ -3,14 +3,14 @@
     "path": "/",
     "label": "Home",
     "title": "MetsXMFanZone Podcasts, Live Shows & News",
-    "description": "The ultimate destination where Mets fans go for podcasts, live shows, news and analysis. Built by fans, for fans.",
+    "description": "The ultimate destination where the fans go for podcasts, live shows, news and analysis. Built by MetsXMFanZone.",
     "image": "/share/home.jpg?v=6"
   },
   {
     "path": "/blog",
     "label": "News",
     "title": "Mets News, Analysis & Trade Rumors | MetsXMFanZone",
-    "description": "Read the latest New York Mets news, analysis, trade rumors, game recaps, and original fan coverage.",
+    "description": "Read the latest New York Mets news, analysis, trade rumors, game recaps, and original MetsXMFanZone coverage.",
     "image": "/share/blog.jpg?v=6"
   },
   {
@@ -23,8 +23,8 @@
   {
     "path": "/community",
     "label": "Community",
-    "title": "Mets Fan Community | MetsXMFanZone",
-    "description": "The MetsXMFanZone members' community: share your takes, photos and game-day reactions with other Mets fans.",
+    "title": "MetsXMFanZone Community",
+    "description": "The MetsXMFanZone members' community: share your takes, photos and game-day reactions.",
     "image": "/share/community.jpg?v=6"
   },
   {
@@ -93,15 +93,15 @@
   {
     "path": "/podcast",
     "label": "Podcast",
-    "title": "MetsXMFanZone Podcast | Recaps, Interviews & Fan Takes",
-    "description": "Listen to the MetsXMFanZone Podcast: game recaps, interviews and unfiltered New York Mets fan takes. Follow the show and shop the gear.",
+    "title": "MetsXMFanZone Podcast | Recaps, Interviews & Mets Takes",
+    "description": "Listen to the MetsXMFanZone Podcast: game recaps, interviews and unfiltered New York Mets takes. Follow the show and shop the gear.",
     "image": "/share/podcast.jpg?v=6"
   },
   {
     "path": "/community-podcast",
     "label": "Community Podcast",
     "title": "Mets Community Podcast | MetsXMFanZone",
-    "description": "Hear the Mets fan community discuss games, players, news, and the stories that matter.",
+    "description": "Hear the MetsXMFanZone community discuss games, players, news, and the stories that matter.",
     "image": "/share/community-podcast.jpg?v=6"
   },
   {
@@ -164,7 +164,7 @@
     "path": "/video-gallery",
     "label": "Videos",
     "title": "Mets Video Gallery | MetsXMFanZone",
-    "description": "Watch Mets highlights, interviews, replays, and fan videos in one place.",
+    "description": "Watch Mets highlights, interviews, replays, and MetsXMFanZone videos in one place.",
     "image": "/share/video-gallery.jpg?v=6"
   },
   {
@@ -213,7 +213,7 @@
     "path": "/metsxmfanzone",
     "label": "Live Network",
     "title": "MetsXMFanZone TV | Live Mets Shows & Streams",
-    "description": "Watch MetsXMFanZone TV: live Mets shows, fan discussions and upcoming streams, all in one place.",
+    "description": "Watch MetsXMFanZone TV: live Mets shows, discussions and upcoming streams, all in one place.",
     "image": "/share/metsxmfanzone.jpg?v=6"
   },
   {
@@ -331,7 +331,7 @@
   {
     "path": "/help/follow-fans",
     "label": "Help · Community",
-    "title": "Follow Mets Fans | MetsXMFanZone",
+    "title": "Follow Members | MetsXMFanZone",
     "description": "Learn how to connect with and follow other MetsXMFanZone members.",
     "image": "/share/help-follow-fans.jpg?v=6"
   },
@@ -465,7 +465,7 @@
     "path": "/shop",
     "label": "Mets Shop",
     "title": "Mets T-Shirts & Gear | MetsXMFanZone Shop",
-    "description": "New York Mets T-shirts and fan gear from the MetsXMFanZone shop. $5.99 flat shipping, free gift wrap.",
+    "description": "New York Mets T-shirts and gear from the MetsXMFanZone shop. $5.99 flat shipping, free gift wrap.",
     "image": "/share/shop.jpg?v=6"
   },
   {

@@ -90,7 +90,7 @@ export function GameDayVoiceRooms() {
       },
       ...Array.from(room.remoteParticipants.values()).map((p) => ({
         identity: p.identity,
-        name: p.name || "Fan",
+        name: p.name || "Member",
         avatar_url: parseAvatar(p.metadata),
         isSpeaking: p.isSpeaking,
         isMuted: !p.audioTrackPublications.values().next().value?.isMuted === false ? true : false,

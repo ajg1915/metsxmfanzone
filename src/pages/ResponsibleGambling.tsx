@@ -36,7 +36,7 @@ const ResponsibleGambling = () => {
             <section className="mb-8">
               <h2 className="text-2xl font-semibold text-foreground mb-4">We Are Not a Sportsbook</h2>
               <p className="text-muted-foreground">
-                MetsXMFanZone is a fan community and media site. We do not accept bets, hold your money, or operate any gambling service. Any bet you place is made directly with a licensed sportsbook under that sportsbook's own rules.
+                MetsXMFanZone is a community and media site. We do not accept bets, hold your money, or operate any gambling service. Any bet you place is made directly with a licensed sportsbook under that sportsbook's own rules.
               </p>
             </section>
 
@@ -80,7 +80,7 @@ const ResponsibleGambling = () => {
             <section className="mb-8">
               <h2 className="text-2xl font-semibold text-foreground mb-4">Not Affiliated With the Mets or MLB</h2>
               <p className="text-muted-foreground">
-                MetsXMFanZone is an independent fan site. It is not affiliated with, endorsed by or sponsored by the New York Mets, Major League Baseball or any sportsbook. Team and league names are used only to refer to them.
+                MetsXMFanZone is an independent site. It is not affiliated with, endorsed by or sponsored by the New York Mets, Major League Baseball or any sportsbook. Team and league names are used only to refer to them.
               </p>
             </section>
 

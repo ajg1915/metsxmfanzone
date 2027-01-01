@@ -105,7 +105,7 @@ export default function VideoGallery() {
   return <div className="min-h-screen flex flex-col bg-background">
       <SEOHead
         title="Video Gallery - Exclusive Mets Videos & Highlights"
-        description="Watch exclusive Mets videos, highlights, and replays from MetsXMFanZone. HD quality game footage and fan content."
+        description="Watch exclusive Mets videos, highlights, and replays from MetsXMFanZone. HD quality game footage and shows."
         keywords="Mets videos, Mets highlights, baseball videos, Mets replays, MetsXMFanZone video gallery"
         canonical="https://www.metsxmfanzone.com/video-gallery"
       />

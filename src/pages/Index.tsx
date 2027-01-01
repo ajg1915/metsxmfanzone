@@ -73,7 +73,7 @@ const homepageSchema = {
   url: "https://metsxmfanzone.com/",
   name: "MetsXMFanZone Podcasts, Live Shows & News",
   description:
-    "The ultimate destination where Mets fans go for podcasts, live shows, news and analysis. Built by fans, for fans.",
+    "The ultimate destination where the fans go for podcasts, live shows, news and analysis. Built by MetsXMFanZone.",
   isPartOf: {
     "@id": "https://metsxmfanzone.com/#website",
   },
@@ -105,7 +105,7 @@ const organizationSchema = {
   alternateName: "MetsXMFanZone.com",
   url: "https://metsxmfanzone.com",
   logo: "https://metsxmfanzone.com/logo-512.png",
-  description: "The ultimate fan-created platform for New York Mets fans featuring live streams, podcasts, news, and community.",
+  description: "The ultimate destination for the New York Mets, featuring live streams, podcasts, news, and community.",
   foundingDate: "2024",
   sameAs: [
     "https://x.com/metsxmfanzone",
@@ -128,7 +128,7 @@ const websiteSchema = {
   "@id": "https://metsxmfanzone.com/#website",
   url: "https://metsxmfanzone.com",
   name: "MetsXMFanZone",
-  description: "The ultimate destination for New York Mets fans - live streams, podcasts, news, and community.",
+  description: "The ultimate destination for the New York Mets - live streams, podcasts, news, and community.",
   publisher: {
     "@id": "https://metsxmfanzone.com/#organization"
   },
@@ -175,7 +175,7 @@ const Index = () => {
 
       <SEOHead
         title="MetsXMFanZone Podcasts, Live Shows & News"
-        description="The ultimate destination where Mets fans go for podcasts, live shows, news and analysis. Built by fans, for fans."
+        description="The ultimate destination where the fans go for podcasts, live shows, news and analysis. Built by MetsXMFanZone."
         keywords="Mets live streams, New York Mets, Mets highlights, Mets podcast, Mets fan community, MLB streams, Mets games, baseball live stream, Spring Training, Francisco Lindor, Pete Alonso, Citi Field"
         canonical="https://metsxmfanzone.com/"
         ogType="website"

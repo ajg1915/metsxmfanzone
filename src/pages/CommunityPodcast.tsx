@@ -63,23 +63,23 @@ const platforms = [
 const communityFeatures = [
   {
     icon: MessageCircle,
-    title: "Fan Discussions",
+    title: "MetsXMFanZone Discussions",
     description: "Join live discussions during episodes and share your thoughts"
   },
   {
     icon: Users,
     title: "Community Voices",
-    description: "Hear from fellow Mets fans and community members"
+    description: "Hear from MetsXMFanZone members"
   },
   {
     icon: Heart,
-    title: "Fan Stories",
+    title: "MetsXMFanZone Stories",
     description: "Share your Mets memories and experiences"
   },
   {
     icon: Share2,
     title: "Share & Connect",
-    description: "Connect with other fans and share your favorite episodes"
+    description: "Connect with other MetsXMFanZone members and share your favorite episodes"
   }
 ];
 
@@ -131,8 +131,8 @@ const CommunityPodcast = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Community Podcast - Mets Fan Discussions & Stories"
-        description="Join the MetsXMFanZone community podcast featuring fan discussions, Mets stories, game analysis, and community voices. Your home for Mets fan content."
+        title="Community Podcast - Mets Discussions & Stories"
+        description="Join the MetsXMFanZone community podcast featuring discussions, Mets stories, game analysis, and community voices. Your home for Mets content."
         keywords="Mets community podcast, Mets fan podcast, baseball community, Mets discussions, fan stories, MLB community"
         canonical="https://www.metsxmfanzone.com/community-podcast"
         pageType="podcast"
@@ -149,7 +149,7 @@ const CommunityPodcast = () => {
               </h1>
             </div>
             <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
-              Your voice matters! Join our community-driven podcast featuring fan discussions, stories, and Mets coverage
+              Your voice matters! Join our community-driven podcast featuring discussions, stories, and Mets coverage
             </p>
           </div>
 
@@ -213,7 +213,7 @@ const CommunityPodcast = () => {
                 <CardHeader>
                   <CardTitle className="text-base sm:text-lg md:text-xl flex items-center gap-2">
                     <Users className="w-5 h-5 text-primary" />
-                    Fan Call-In Show
+                    MetsXMFanZone Call-In Show
                   </CardTitle>
                   <CardDescription className="text-xs sm:text-sm">
                     Call in and share your thoughts on the latest Mets news

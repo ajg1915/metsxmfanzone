@@ -10,7 +10,7 @@ const CommunityGuidelines = () => {
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>Community Guidelines - MetsXMFanZone Help</title>
-        <meta name="description" content="MetsXMFanZone community guidelines and rules for respectful fan engagement and content sharing." />
+        <meta name="description" content="MetsXMFanZone community guidelines and rules for respectful engagement and content sharing." />
         <link rel="canonical" href="https://www.metsxmfanzone.com/help/community-guidelines" />
       </Helmet>
       <Navigation />
@@ -28,7 +28,7 @@ const CommunityGuidelines = () => {
             <CardContent className="prose prose-lg prose-slate dark:prose-invert max-w-none space-y-8">
               <div className="space-y-4">
                 <h2 className="text-2xl font-bold text-primary border-b pb-3">Our Community Values</h2>
-                <p className="text-muted-foreground leading-relaxed">MetsXMFanZone is a community for passionate Mets fans to connect, share, and celebrate our team. We expect all members to follow these guidelines.</p>
+                <p className="text-muted-foreground leading-relaxed">MetsXMFanZone is a community where members connect, share, and celebrate our team. We expect all members to follow these guidelines.</p>
               </div>
               
               <div className="space-y-4 pt-6 border-t">

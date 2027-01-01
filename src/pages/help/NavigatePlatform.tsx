@@ -49,7 +49,7 @@ const NavigatePlatform = () => {
                 
                 <div className="space-y-2 p-4 bg-muted/50 rounded-lg">
                   <h3 className="text-xl font-semibold text-primary">Community</h3>
-                  <p className="text-muted-foreground leading-relaxed">Connect with fellow Mets fans, share posts, view business advertisements, and participate in discussions.</p>
+                  <p className="text-muted-foreground leading-relaxed">Connect with other MetsXMFanZone members, share posts, view business advertisements, and participate in discussions.</p>
                 </div>
                 
                 <div className="space-y-2 p-4 bg-muted/50 rounded-lg">

@@ -161,7 +161,7 @@ const Plans = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Mets Fan Pricing - Premium Access"
+        title="MetsXMFanZone Plans and Pricing"
         description="Choose your MetsXMFanZone membership. Get unlimited access to live Mets streams, game replays, exclusive content, and more."
         keywords="Mets subscription, Mets premium, baseball streaming pricing, Mets fan membership, live stream subscription"
         canonical="https://www.metsxmfanzone.com/plans"
@@ -195,7 +195,7 @@ const Plans = () => {
                 Choose Your Plan
               </h1>
               <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-                 Every plan gets you live streams and the fan community. Cancel anytime.
+                 Every plan gets you live streams and the MetsXMFanZone community. Cancel anytime.
               </p>
             </div>
 

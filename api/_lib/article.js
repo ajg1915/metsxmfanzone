@@ -370,12 +370,12 @@ function siteHeader() {
 function siteFooter() {
   return `<footer class="foot"><div class="wrap">
   <div class="foot-top">
-    <div><strong>MetsXMFanZone.com</strong><p>Fan-run coverage of the New York Mets</p></div>
+    <div><strong>MetsXMFanZone.com</strong><p>Podcasts, live shows and Mets news</p></div>
     <div class="soc">${FOOT_SOCIALS.map(([n, u, i]) => `<a href="${u}" target="_blank" rel="noopener noreferrer" aria-label="MetsXMFanZone on ${n}">${i}</a>`).join("")}</div>
   </div>
   <div class="fgrid">${FOOT_COLUMNS.map(([t, links]) => `<div><h4>${t}</h4>${links.map(([h, l]) => `<a href="${SITE_URL}${h}">${escapeHtml(l)}</a>`).join("")}</div>`).join("")}</div>
   <div class="legal"><a href="${SITE_URL}/privacy">Privacy</a><a href="${SITE_URL}/terms">Terms</a><a href="${SITE_URL}/contact">Contact</a></div>
-  <p class="fine">&copy; ${new Date().getFullYear()} MetsXMFanZone. Fan-run coverage of the New York Mets. Not affiliated with MLB or the New York Mets.</p>
+  <p class="fine">&copy; ${new Date().getFullYear()} MetsXMFanZone. Not affiliated with MLB or the New York Mets.</p>
 </div></footer>`;
 }
 

@@ -120,8 +120,8 @@ const BusinessPartner = () => {
   };
   const benefits = [{
     icon: Users,
-    title: "Reach Thousands of Fans",
-    description: "Connect with our engaged community of passionate Mets fans"
+    title: "Reach the MetsXMFanZone Audience",
+    description: "Connect with the engaged MetsXMFanZone community"
   }, {
     icon: TrendingUp,
     title: "Boost Your Brand",
@@ -141,7 +141,7 @@ const BusinessPartner = () => {
               Business Advertisement
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-              Advertise your business to thousands of engaged Mets fans
+              Advertise your business to the MetsXMFanZone audience
             </p>
           </div>
 

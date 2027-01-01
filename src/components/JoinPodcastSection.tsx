@@ -13,7 +13,7 @@ const benefits = [
   {
     icon: Users,
     title: "Build Community",
-    description: "Connect with passionate Mets fans from around the world"
+    description: "Connect with MetsXMFanZone members from around the world"
   },
   {
     icon: Radio,
@@ -49,7 +49,7 @@ const JoinPodcastSection = () => {
                 Join Our Podcast Team
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
-                Are you a passionate Mets fan with a voice to share? Join the MetsXMFanZone podcast network and reach thousands of fellow fans.
+                Passionate about the Mets, with a voice to share? Join the MetsXMFanZone podcast network and reach the MetsXMFanZone audience.
               </p>
             </motion.div>
 

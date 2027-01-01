@@ -130,7 +130,7 @@ export function welcome({ name, unsubscribeUrl } = {}) {
       signoff: true,
       content:
         `<h1 style="margin:0 0 14px;color:#ffffff;font-size:24px;line-height:1.25;font-weight:800;text-align:center">${esc(hi)}</h1>` +
-        p("You're in. MetsXMFanZone is fan-run Mets coverage, and here's what lands in your inbox:") +
+        p("You're in. MetsXMFanZone is your home for Mets coverage, and here's what lands in your inbox:") +
         `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">` +
         perk("Weekly Mets Recap", "results, top stories and what's coming up.") +
         perk("Breaking updates", "trades, signings and injuries the moment they happen.") +
@@ -158,7 +158,7 @@ export const SAMPLES = {
         { date: "Wed", opponent: "at Phillies", result: "W", score: "5-1" },
       ],
       stories: [
-        { tag: "Top story", title: "Sample headline: the story fans are talking about", summary: "A short two-line summary pulled from your latest blog post goes here.", url: `${SITE}/blog` },
+        { tag: "Top story", title: "Sample headline: the story everyone is talking about", summary: "A short two-line summary pulled from your latest blog post goes here.", url: `${SITE}/blog` },
         { title: "Second story from the blog", summary: "Another summary line from your latest articles.", url: `${SITE}/blog` },
       ],
       upcoming: [
@@ -172,7 +172,7 @@ export const SAMPLES = {
     breakingUpdate({ headline: "Sample: Mets sign a big free agent", body: "Two or three sentences with the key facts go here. Keep it short and send readers to the full story.", url: `${SITE}/blog` }),
   update: () =>
     siteUpdate({
-      intro: "We've been busy. Here's what's new for fans.",
+      intro: "We've been busy. Here's what's new at MetsXMFanZone.",
       features: [
         { title: "Listen mode", text: "Keep the game audio going with your screen locked, right from the app.", url: `${SITE}/install`, linkLabel: "Get the app" },
         { title: "Mets Shop", text: "Official gear from Fanatics, all in one place.", url: `${SITE}/mets-shop` },

@@ -184,7 +184,7 @@ const Dashboard = () => {
   const dateLabel = status === "cancelled" ? "Access through" : plan === "trial" ? "Trial ends" : "Next billing";
   const quickLinks = [
     { label: "Watch Live", description: "Live games and events", icon: Tv, href: "/metsxmfanzone", locked: !accessActive },
-    { label: "Community", description: "Talk with Mets fans", icon: MessageSquarePlus, href: "/community", locked: false },
+    { label: "Community", description: "Talk with MetsXMFanZone members", icon: MessageSquarePlus, href: "/community", locked: false },
     { label: "Articles", description: "Latest stories", icon: BookOpen, href: "/blog", locked: false },
     { label: "Podcast", description: "Listen live when we're on air", icon: Mic, href: "/podcast", locked: !accessActive },
   ];
@@ -198,7 +198,7 @@ const Dashboard = () => {
           <header className="flex items-center justify-between gap-3 py-3 border-b border-border/40">
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase text-primary">Account</p>
-              <h1 className="text-2xl sm:text-4xl text-foreground truncate">Welcome, {fullName || "Mets fan"}</h1>
+              <h1 className="text-2xl sm:text-4xl text-foreground truncate">Welcome, {fullName || "MetsXMFanZone member"}</h1>
               <p className="text-xs sm:text-sm text-muted-foreground truncate">{user.email}</p>
             </div>
             <Button variant="outline" size="sm" onClick={() => setProfileOpen(true)} className="shrink-0 gap-1.5">

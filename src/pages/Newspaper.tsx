@@ -154,9 +154,9 @@ export default function Newspaper() {
               <header className="np-plate">
                 <p className="np-ear">
                   <b>
-                    By fans,
+                    Where the
                     <br />
-                    for fans
+                    fans go
                   </b>
                 </p>
                 <h1>

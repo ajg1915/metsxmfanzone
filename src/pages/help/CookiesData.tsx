@@ -35,7 +35,7 @@ const CookiesData = () => (
                 <li>Your account details (name, email, and what you add to your profile).</li>
                 <li>Your membership status, so we know which content you can watch.</li>
                 <li>Your activity in the community, such as posts, comments and reactions.</li>
-                <li>Basic visit information such as pages viewed and device type, to see what fans enjoy and fix problems.</li>
+                <li>Basic visit information such as pages viewed and device type, to see what people enjoy and fix problems.</li>
               </ul>
             </section>
             <section>

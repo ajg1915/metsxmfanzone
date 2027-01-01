@@ -490,7 +490,7 @@ const Community = () => {
   if (user && !isSiteAdmin && tier === "free") {
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <SEOHead title="Mets Fan Community" description="The MetsXMFanZone community is for members." canonical="https://www.metsxmfanzone.com/community" />
+        <SEOHead title="MetsXMFanZone Community" description="The MetsXMFanZone community is for members." canonical="https://www.metsxmfanzone.com/community" />
         <Navigation />
         <main className="flex flex-1 items-center justify-center px-4 pt-24 pb-12">
           <div className="w-full max-w-md rounded-2xl border border-primary/30 bg-card/90 p-8 text-center">
@@ -513,8 +513,8 @@ const Community = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SEOHead
-        title="Mets Fan Community - Connect with Fans"
-        description="Join the passionate New York Mets fan community. Share posts, photos, and connect with thousands of Mets fans. Discuss games, players, and team news."
+        title="MetsXMFanZone Community"
+        description="Join the MetsXMFanZone community. Share posts, photos, and connect with members. Discuss games, players, and team news."
         keywords="Mets fan community, Mets fans, New York Mets forum, Mets discussion, baseball community, Mets social"
         canonical="https://www.metsxmfanzone.com/community"
       />
@@ -527,7 +527,7 @@ const Community = () => {
       <main className="flex-1 container mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
         <div className="max-w-6xl mx-auto w-full">
           <div className="mb-4 sm:mb-6">
-            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-primary">Fan Wall</p>
+            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-primary">MetsXMFanZone Wall</p>
             <h1 className="font-display text-3xl sm:text-5xl leading-none tracking-wide text-foreground mt-0.5">
               MetsXMFanZone <span className="text-primary">Community</span>
             </h1>
@@ -913,7 +913,7 @@ const Community = () => {
                     Community Podcast
                   </CardTitle>
                   <CardDescription className="text-xs">
-                    Join our fan-driven podcast with discussions, stories, and Mets coverage
+                    Join the MetsXMFanZone podcast with discussions, stories, and Mets coverage
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -934,7 +934,7 @@ const Community = () => {
                   <CardHeader className="pb-3">
                     <CardTitle className="text-base sm:text-lg">Business Advertisement</CardTitle>
                     <CardDescription className="text-xs">
-                      Promote your business to the Mets fan community (requires admin approval)
+                      Promote your business to the MetsXMFanZone community (requires admin approval)
                     </CardDescription>
                   </CardHeader>
                   <CardContent>

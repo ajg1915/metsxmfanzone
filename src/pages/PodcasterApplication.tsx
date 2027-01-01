@@ -23,12 +23,12 @@ const benefits = [
   {
     icon: Radio,
     title: "Live Streaming",
-    description: "Stream live to thousands of engaged Mets fans"
+    description: "Stream live to the MetsXMFanZone audience"
   },
   {
     icon: Users,
     title: "Community Access",
-    description: "Connect with passionate fans and fellow podcasters"
+    description: "Connect with MetsXMFanZone members and fellow podcasters"
   },
   {
     icon: Clock,
@@ -178,7 +178,7 @@ export default function PodcasterApplication() {
     <>
       <Helmet>
         <title>Become a Podcaster | MetsXMFanZone</title>
-        <meta name="description" content="Join the MetsXMFanZone podcast network. Apply to become a podcaster and share your Mets passion with thousands of fans." />
+        <meta name="description" content="Join the MetsXMFanZone podcast network. Apply to become a podcaster and share your Mets passion with the MetsXMFanZone audience." />
       </Helmet>
       
       <Navigation />
@@ -200,7 +200,7 @@ export default function PodcasterApplication() {
               Become a <span className="text-primary">MetsXMFanZone Podcaster</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Share your passion for Mets baseball with MetsXMFanZone and Orange and Blue Media. Join our lineup of content creators and reach thousands of engaged fans.
+              Share your passion for Mets baseball with MetsXMFanZone and Orange and Blue Media. Join our lineup of content creators and reach the MetsXMFanZone audience.
             </p>
           </motion.div>
 

@@ -13,7 +13,7 @@ const weeklyShows = [
     day: "Monday, Wednesday & Friday",
     shows: [
       { time: "6:00 AM", title: "Radio Show", icon: Radio, description: "Start your morning with Mets talk and analysis" },
-      { time: "8:30 AM", title: "Live Show", icon: Video, description: "Interactive live show with fan call-ins" },
+      { time: "8:30 AM", title: "Live Show", icon: Video, description: "Interactive live show with listener call-ins" },
       { time: "5:30 PM", title: "Podcast Stream Live", icon: Podcast, description: "Evening podcast stream with the latest news" },
     ]
   }
@@ -48,8 +48,8 @@ export default function Events() {
                 Upcoming <span className="text-primary">Events</span>
               </h1>
               <p className="text-lg text-muted-foreground">
-                Join us for exciting Mets fan events and community gatherings. 
-                Connect with fellow fans, enjoy watch parties, and be part of special events!
+                Join us for exciting MetsXMFanZone events and community gatherings. 
+                Connect with other MetsXMFanZone members, enjoy watch parties, and be part of special events!
               </p>
             </div>
           </div>
@@ -211,8 +211,8 @@ export default function Events() {
     return (
       <>
         <SEOHead
-          title="Mets Fan Events & Community Gatherings"
-          description="Join us for exciting Mets fan events and community gatherings. Stay updated on upcoming meetups, watch parties, and special events."
+          title="MetsXMFanZone Events & Community Gatherings"
+          description="Join us for exciting MetsXMFanZone events and community gatherings. Stay updated on upcoming meetups, watch parties, and special events."
           keywords="Mets events, Mets meetups, Mets watch party, baseball events, Mets fan gatherings"
           canonical="https://www.metsxmfanzone.com/events"
         />

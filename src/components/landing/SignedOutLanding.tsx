@@ -15,7 +15,7 @@ const FEATURES = [
   { title: "Live games and channels", text: "MetsXMFanZone TV around the clock, plus game-day streams and sports channels.", d: "M2 5h20v13H2zM10 9l5 2.5-5 2.5z" },
   { title: "Full game replays", text: "Missed the game? Watch it from the first pitch whenever you want.", d: "M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" },
   { title: "The podcast and Game Day Live", text: "Watch the show live when we go on air, or listen to the latest episodes anytime.", d: "M9 2h6v12H9zM5 10a7 7 0 0 0 14 0M12 17v5" },
-  { title: "The fan community", text: "Talk the game with other Mets fans who care as much as you do.", d: "M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M15 14.5c2.8 0 6 1.6 6 5M17 11.5a2.5 2.5 0 1 0 0-5" },
+  { title: "The MetsXMFanZone community", text: "Talk the game with MetsXMFanZone members who care as much as you do.", d: "M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M15 14.5c2.8 0 6 1.6 6 5M17 11.5a2.5 2.5 0 1 0 0-5" },
 ];
 
 const FAQ = [
@@ -74,7 +74,7 @@ export default function SignedOutLanding() {
       <Section id="what" bg={bgs.features} className="px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-[1240px]">
           <Eyebrow>What you get</Eyebrow>
-          <H2 className="mb-7 mt-1.5">Everything a Mets fan needs, in one place</H2>
+          <H2 className="mb-7 mt-1.5">Everything MetsXMFanZone, in one place</H2>
           <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]">
             {FEATURES.map((f) => (
               <div key={f.title} className="flex flex-col gap-2 rounded-2xl border border-white/[0.08] bg-[#0d1a2e] p-5">

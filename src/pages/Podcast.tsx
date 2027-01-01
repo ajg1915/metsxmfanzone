@@ -41,7 +41,7 @@ const Podcast = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="MetsXMFanZone Podcast | Recaps, Interviews & Fan Takes"
+        title="MetsXMFanZone Podcast | Recaps, Interviews & Mets Takes"
         description="Listen to the MetsXMFanZone podcast, follow us on TikTok, YouTube, Instagram, X and Facebook, and shop MetsXMFanZone gear."
         keywords="Mets podcast, MetsXMFanZone podcast, Mets radio, Mets fan podcast, Mets TikTok live"
         canonical="https://www.metsxmfanzone.com/podcast"
@@ -74,7 +74,7 @@ const Podcast = () => {
               <p className="mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-white/75 sm:text-lg lg:mx-0">
                 {isLive
                   ? `${liveStream?.title || "We're live right now"}${liveStream?.description ? ` — ${liveStream.description}` : ""}. Press Listen live below.`
-                  : "Join Anthony and the Mets Universe for game talk, news and fan reactions. Listen here or catch us live."}
+                  : "Join Anthony and the Mets Universe for game talk, news and reactions. Listen here or catch us live."}
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start">
                 <a href="#episodes" className="inline-flex h-12 items-center gap-2 rounded-xl bg-[#d43700] px-6 text-base font-bold text-white shadow-lg shadow-black/30 transition-colors hover:bg-[#e04000]">

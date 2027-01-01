@@ -44,7 +44,7 @@ const GameDayLive = () => {
           <Lock className="w-12 h-12 mx-auto text-primary mb-4" />
           <h1 className="text-3xl font-bold mb-3">MetsXMFanZone Radio Network</h1>
           <p className="text-muted-foreground mb-6">
-            Sign in to join voice rooms, catch scheduled shows, and connect with fans.
+            Sign in to join voice rooms, catch scheduled shows, and connect with members.
           </p>
           <div className="flex gap-2 justify-center">
             <Button asChild>
@@ -101,7 +101,7 @@ const GameDayLive = () => {
               MetsXMFanZone Radio Network
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-              Live voice rooms, scheduled podcast shows, and the social hub for true Mets fans.
+              Live voice rooms, scheduled podcast shows, and the MetsXMFanZone social hub.
             </p>
           </div>
         </div>

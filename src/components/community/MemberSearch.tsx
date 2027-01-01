@@ -85,7 +85,7 @@ const MemberSearch = () => {
                 </Avatar>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs sm:text-sm font-medium truncate">
-                    {m.full_name || "Mets Fan"}
+                    {m.full_name || "MetsXMFanZone member"}
                   </p>
                 </div>
                 {m.is_admin ? (

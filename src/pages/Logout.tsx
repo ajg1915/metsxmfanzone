@@ -6,9 +6,9 @@ import { LogOut, Home, UserPlus, Heart, Star, Users } from "lucide-react";
 
 const thankYouMessages = [
   "Thank you for being part of the MetsXM family! Your passion makes our community stronger. 💙🧡",
-  "We appreciate every moment you spend with us! You're what makes this fan zone special. ⚾",
+  "We appreciate every moment you spend with us! You're what makes MetsXMFanZone special. ⚾",
   "Thanks for visiting! Your support means everything to our Mets community. See you soon! 🎉",
-  "You're an amazing fan! We can't wait to see you back. Let's Go Mets! 💪",
+  "You're what MetsXMFanZone is all about! We can't wait to see you back. Let's Go Mets! 💪",
   "Thank you for your loyalty! The MetsXMFanZone wouldn't be the same without you. 🏆",
 ];
 

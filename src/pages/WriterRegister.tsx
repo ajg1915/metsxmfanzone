@@ -284,9 +284,9 @@ const WriterRegister = () => {
               </Link>
             </p>
             <p className="text-muted-foreground">
-              Just a fan?{" "}
+              Not a writer?{" "}
               <Link to="/auth" className="text-primary hover:underline">
-                Sign in as a fan
+                Sign in as a member
               </Link>
             </p>
           </div>

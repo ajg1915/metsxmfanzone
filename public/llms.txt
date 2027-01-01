@@ -1,15 +1,15 @@
 # MetsXMFanZone
 
-> The #1 New York Mets fan community — live games, podcasts, news, trade rumors, game-day breakdowns, and exclusive content. Built by fans, for fans.
+> The MetsXMFanZone community for the New York Mets — live games, podcasts, news, trade rumors, game-day breakdowns, and exclusive content. Built by MetsXMFanZone.
 
-MetsXMFanZone is an independent fan platform covering the New York Mets. Members get live stream access across MetsXMFanZone, Apple TV, Prime Video, Peacock and Game Events, plus the MetsXMFanZone podcast, daily blog coverage, lineup cards, gamecasts, predictions, sweepstakes, and a moderated fan community.
+MetsXMFanZone is an independent platform covering the New York Mets. Members get live stream access across MetsXMFanZone, Apple TV, Prime Video, Peacock and Game Events, plus the MetsXMFanZone podcast, daily blog coverage, lineup cards, gamecasts, predictions, sweepstakes, and a moderated member community.
 
 ## Pages
 
 - [Home](/): Featured live streams, news, podcast highlights, and community feed.
 - [Blog](/blog): Daily Mets articles, recaps, analysis, and trade rumors.
 - [Podcast](/podcast): MetsXMFanZone podcast episodes and live shows.
-- [Community](/community): Fan posts, comments, and discussions.
+- [Community](/community): Member posts, comments, and discussions.
 - [Pricing](/pricing): Premium and annual membership plans.
 - [Mets Roster](/mets-roster): Current 2026 NY Mets roster.
 - [Mets Schedule](/mets-schedule-2027): 2027 regular-season schedule.

@@ -160,7 +160,7 @@ const MetsXMFanZone = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <SEOHead
         title="MetsXMFanZone TV - Watch Live Mets Shows & Exclusive Content"
-        description="Watch MetsXMFanZone TV for exclusive Mets live shows, fan discussions, and 24/7 coverage. Your ultimate destination for Mets content."
+        description="Watch MetsXMFanZone TV for exclusive Mets live shows, discussions, and 24/7 coverage. Your ultimate destination for Mets content."
         canonical="https://www.metsxmfanzone.com/metsxmfanzone"
         keywords="MetsXMFanZone TV, Mets live show, Mets fan TV, exclusive Mets content, Mets 24/7"
         ogType="video.other"
@@ -258,8 +258,8 @@ const MetsXMFanZone = () => {
 
                 <div className="hidden grid-cols-3 gap-3 md:grid">
                   {[
-                    { icon: Mic, title: "Live Shows", text: "Fan discussions & reactions" },
-                    { icon: Users, title: "Community", text: "Connect with fellow fans" },
+                    { icon: Mic, title: "Live Shows", text: "Mets talk and reactions" },
+                    { icon: Users, title: "Community", text: "Connect with other MetsXMFanZone members" },
                     { icon: Trophy, title: "Exclusive", text: "Interviews & analysis" },
                   ].map(({ icon: Icon, title, text }) => (
                     <div key={title} className="rounded-2xl border border-border/60 bg-card/80 p-4 transition-colors hover:border-primary/40">

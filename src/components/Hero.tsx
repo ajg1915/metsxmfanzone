@@ -97,7 +97,7 @@ const Hero = () => {
   }, []);
 
   const defaultSlides = [
-    { title: "METSXMFANZONE.TV", description: "Connect with thousands of passionate Mets fans. Watch live streams, highlights, podcasts and more.", image: null as string | null, link_url: null, link_text: null, show_watch_live: true, show_reminder: true, tag: "STREAMING" },
+    { title: "METSXMFANZONE.TV", description: "Join the MetsXMFanZone community. Watch live streams, highlights, podcasts and more.", image: null as string | null, link_url: null, link_text: null, show_watch_live: true, show_reminder: true, tag: "STREAMING" },
     { title: "Live Game Coverage", description: "Watch exclusive live streams, game highlights, and expert analysis. Never miss a moment.", image: null as string | null, link_url: "/metsxmfanzone", link_text: "Watch Now", show_watch_live: false, show_reminder: true, tag: "LIVE" },
     { title: "MetsXMFanZone Podcast", description: "Join Anthony and the Mets Universe on the daily MetsXMFanZone podcast.", image: null as string | null, link_url: "/podcast", link_text: "Listen", show_watch_live: false, show_reminder: false, tag: "PODCAST" },
   ];
@@ -205,7 +205,7 @@ const Hero = () => {
           ) : (
             <div className="flex items-center gap-2">
               <span className="h-0.5 w-4 bg-primary" />
-              <span className="text-[11px] font-extrabold tracking-[0.2em] text-primary">NEW YORK METS FAN COMMUNITY</span>
+              <span className="text-[11px] font-extrabold tracking-[0.2em] text-primary">METSXMFANZONE COMMUNITY</span>
             </div>
           )}
 
@@ -213,7 +213,7 @@ const Hero = () => {
             {user ? mSlide.title : "The ultimate destination where the fans go"}
           </h1>
           <p key={user ? `d${current}` : "static"} className="mx-hero-in mt-2.5 text-[14.5px] leading-snug text-foreground/80">
-            {user ? (mSlide.description || "Watch live on MetsXMFanZone TV") : "Live games, highlights and podcasts, built by fans."}
+            {user ? (mSlide.description || "Watch live on MetsXMFanZone TV") : "Live games, highlights and podcasts, from MetsXMFanZone."}
           </p>
 
           {user ? (

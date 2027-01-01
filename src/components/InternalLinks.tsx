@@ -53,13 +53,13 @@ export const mediaLinks: InternalLink[] = [
   { title: "Podcast", description: "Weekly Mets analysis, interviews, and hot takes", href: "/podcast" },
   { title: "Blog", description: "In-depth articles, analysis, and opinion pieces", href: "/blog" },
   { title: "Video Gallery", description: "Highlights, replays, and exclusive video content", href: "/video-gallery" },
-  { title: "Photo Gallery", description: "Fan art, game photos, and exclusive images", href: "/gallery" },
+  { title: "Photo Gallery", description: "Artwork, game photos, and exclusive images", href: "/gallery" },
   { title: "Highlights", description: "Watch Mets game highlights on demand", href: "/highlights" },
 ];
 
 export const communityLinks: InternalLink[] = [
-  { title: "Fan Community", description: "Join thousands of Mets fans in discussions", href: "/community" },
-  { title: "Events", description: "Upcoming fan meetups and community events", href: "/events" },
+  { title: "MetsXMFanZone Community", description: "Join the MetsXMFanZone discussions", href: "/community" },
+  { title: "Events", description: "Upcoming MetsXMFanZone meetups and community events", href: "/events" },
   { title: "Membership Plans", description: "Unlock premium content and exclusive features", href: "/pricing" },
   { title: "Social Media Hub", description: "Follow us across all social platforms", href: "/social-media-hub" },
 ];

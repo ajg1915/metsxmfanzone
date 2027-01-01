@@ -74,7 +74,7 @@ const FAQs = () => {
     },
     {
       question: "How do I join the community?",
-      answer: "Sign in with your membership and head to the Community section. You can post, comment, and engage with other Mets fans instantly.",
+      answer: "Sign in with your membership and head to the Community section. You can post, comment, and engage with other MetsXMFanZone members instantly.",
     },
     {
       question: "Is there a mobile app?",

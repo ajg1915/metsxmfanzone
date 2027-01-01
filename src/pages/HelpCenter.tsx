@@ -33,11 +33,11 @@ const HelpCenter = () => {
     {
       icon: MessageCircle,
       title: "Community & Engagement",
-      description: "Connect with other fans",
+      description: "Connect with other MetsXMFanZone members",
       articles: [
         { title: "Posting in the community", path: "/help/post-community" },
         { title: "Commenting and reactions", path: "/help/comments-reactions" },
-        { title: "Following other fans", path: "/help/follow-fans" },
+        { title: "Following other members", path: "/help/follow-fans" },
         { title: "Reporting inappropriate content", path: "/help/report-content" },
       ],
     },

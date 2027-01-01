@@ -68,7 +68,7 @@ const NewsletterSection = () => {
               Latest MetsXMFanZone
             </h2>
             <p className="mt-2 hidden max-w-[460px] text-base leading-snug text-[#c3cfdb] md:block">
-              Mets news, game highlights and updates from the fan zone, straight to your email.
+              Mets news, game highlights and updates from MetsXMFanZone, straight to your email.
             </p>
           </div>
         </div>

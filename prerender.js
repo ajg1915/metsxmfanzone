@@ -51,14 +51,14 @@ function stripTemplateSocialTags(html) {
 // ---------- Static route registry ----------
 // Curated list of public, indexable routes. Auth/admin/live/dashboard/realtime omitted intentionally.
 const LEGACY_STATIC_ROUTES = [
-  { path: '/', title: 'MetsXMFanZone Podcasts, Live Shows & News', description: 'The ultimate destination where Mets fans go for podcasts, live shows, news and analysis. Built by fans, for fans.', keywords: 'New York Mets, Mets fan community, Mets live games, Mets news, Mets podcasts, MLB, baseball, Citi Field' },
+  { path: '/', title: 'MetsXMFanZone Podcasts, Live Shows & News', description: 'The ultimate destination where the fans go for podcasts, live shows, news and analysis. Built by MetsXMFanZone.', keywords: 'New York Mets, Mets fan community, Mets live games, Mets news, Mets podcasts, MLB, baseball, Citi Field' },
   { path: '/blog', title: 'Mets Blog — News, Analysis & Trade Rumors | MetsXMFanZone', description: 'The latest New York Mets news, analysis, trade rumors, and feature articles from the MetsXMFanZone editorial team.', keywords: 'Mets news, Mets blog, Mets analysis, Mets trade rumors, MLB articles' },
-  { path: '/podcast', title: 'Mets Podcast — The MetsXMFanZone Show', description: 'Listen to the official MetsXMFanZone podcast. Game recaps, interviews, and unfiltered Mets fan takes every week.', keywords: 'Mets podcast, MetsXMFanZone podcast, Mets show, MLB podcast' },
-  { path: '/community', title: 'Mets Fan Community — Join the Conversation | MetsXMFanZone', description: 'Connect with thousands of New York Mets fans. Share your takes, photos, and game-day reactions in the MetsXMFanZone community.', keywords: 'Mets fan community, Mets fans, Mets forum, Mets social' },
+  { path: '/podcast', title: 'Mets Podcast — The MetsXMFanZone Show', description: 'Listen to the official MetsXMFanZone podcast. Game recaps, interviews, and unfiltered Mets takes every week.', keywords: 'Mets podcast, MetsXMFanZone podcast, Mets show, MLB podcast' },
+  { path: '/community', title: 'MetsXMFanZone Community | Join the Conversation', description: 'Connect with the MetsXMFanZone community. Share your takes, photos, and game-day reactions.', keywords: 'Mets fan community, Mets fans, Mets forum, Mets social' },
   { path: '/plans', title: 'Premium Membership Plans | MetsXMFanZone', description: 'Unlock live streams, exclusive content, and ad-free browsing with a MetsXMFanZone Premium or Annual membership.', keywords: 'Mets premium, MetsXMFanZone membership, Mets streaming subscription' },
   { path: '/pricing', title: 'Pricing & Plans | MetsXMFanZone', description: 'Choose the MetsXMFanZone plan that fits you. Premium monthly or Annual savings — every plan unlocks live games and exclusive content.', keywords: 'MetsXMFanZone pricing, Mets subscription, Mets streaming plans' },
-  { path: '/shop', title: 'Mets Fan Shop — Gear & Merchandise | MetsXMFanZone', description: 'Shop officially curated New York Mets gear, apparel, and exclusive MetsXMFanZone merchandise.', keywords: 'Mets shop, Mets gear, Mets merchandise, MetsXMFanZone store' },
-  { path: '/gallery', title: 'Mets Photo Gallery | MetsXMFanZone', description: 'Browse the best fan photos, game-day moments, and Mets memorabilia from the MetsXMFanZone community.', keywords: 'Mets photos, Mets gallery, Citi Field photos' },
+  { path: '/shop', title: 'Mets Shop — Gear & Merchandise | MetsXMFanZone', description: 'Shop officially curated New York Mets gear, apparel, and exclusive MetsXMFanZone merchandise.', keywords: 'Mets shop, Mets gear, Mets merchandise, MetsXMFanZone store' },
+  { path: '/gallery', title: 'Mets Photo Gallery | MetsXMFanZone', description: 'Browse the best photos, game-day moments, and Mets memorabilia from the MetsXMFanZone community.', keywords: 'Mets photos, Mets gallery, Citi Field photos' },
   { path: '/mets-roster', title: '2026 New York Mets Roster | MetsXMFanZone', description: 'Complete 2026 New York Mets roster, lineup, and player stats — updated for the regular season.', keywords: 'Mets roster 2026, Mets lineup, Mets players' },
   { path: '/mets-schedule-2027', title: '2027 Mets Schedule & Game Times | MetsXMFanZone', description: 'Full 2027 New York Mets schedule. Find game times, opponents, and matchup analysis for every game.', keywords: 'Mets schedule 2027, Mets games, Mets calendar' },
   { path: '/game-center', title: 'Mets Game Center — Lineups, Players to Watch, Stats & Replays | MetsXMFanZone', description: 'Everything for game day in one place: Mets lineups, players to watch, stats, series, Spring Training games and full-game replays.', keywords: 'Mets game center, Mets lineup, Mets players to watch, Mets stats, Mets replays' },
@@ -68,12 +68,12 @@ const LEGACY_STATIC_ROUTES = [
   { path: '/faqs', title: 'Frequently Asked Questions | MetsXMFanZone', description: 'Answers to the most common questions about MetsXMFanZone memberships, streaming, and account access.', keywords: 'MetsXMFanZone FAQ, Mets streaming questions' },
   { path: '/contact', title: 'Contact Us | MetsXMFanZone', description: 'Get in touch with the MetsXMFanZone team for support, partnerships, or feedback.', keywords: 'MetsXMFanZone contact, support, partnerships' },
   { path: '/feedback', title: 'Send Us Feedback | MetsXMFanZone', description: 'Share your feedback, ideas, and suggestions to help us make MetsXMFanZone even better.', keywords: 'MetsXMFanZone feedback, suggestions' },
-  { path: '/business-partner', title: 'Become a Business Partner | MetsXMFanZone', description: 'Promote your business to the most engaged New York Mets fan audience. Partner with MetsXMFanZone today.', keywords: 'Mets advertising, MetsXMFanZone partners, sponsorship' },
+  { path: '/business-partner', title: 'Become a Business Partner | MetsXMFanZone', description: 'Promote your business to the MetsXMFanZone audience. Partner with MetsXMFanZone today.', keywords: 'Mets advertising, MetsXMFanZone partners, sponsorship' },
   { path: '/privacy', title: 'Privacy Policy | MetsXMFanZone', description: 'Read the MetsXMFanZone privacy policy. Learn how we collect, use, and protect your information.', keywords: 'privacy policy' },
   { path: '/terms', title: 'Terms of Service | MetsXMFanZone', description: 'Read the MetsXMFanZone terms of service governing the use of our website, streams, and community features.', keywords: 'terms of service' },
   { path: '/install', title: 'Install the MetsXMFanZone App | MetsXMFanZone', description: 'Install MetsXMFanZone on iOS and Android for the fastest access to live games, news, and notifications.', keywords: 'Mets app, MetsXMFanZone install, PWA' },
   { path: '/whats-new', title: "What's New | MetsXMFanZone", description: 'See the latest features, improvements, and updates rolling out across MetsXMFanZone.', keywords: 'MetsXMFanZone updates, changelog, new features' },
-  { path: '/metsxmfanzone', title: 'MetsXMFanZone Network | MetsXMFanZone', description: 'The MetsXMFanZone broadcast network — fan-driven coverage of every Mets game, all season long.', keywords: 'MetsXMFanZone network, Mets broadcast' },
+  { path: '/metsxmfanzone', title: 'MetsXMFanZone Network | MetsXMFanZone', description: 'The MetsXMFanZone broadcast network — coverage of every Mets game, all season long.', keywords: 'MetsXMFanZone network, Mets broadcast' },
   { path: '/mlb-network', title: 'MLB Network on MetsXMFanZone', description: 'MLB Network programming, schedules, and Mets-related coverage — all on MetsXMFanZone.', keywords: 'MLB Network, Mets broadcasts' },
   { path: '/msg-network', title: 'MSG Network on MetsXMFanZone', description: 'MSG Network broadcasts and Mets coverage on MetsXMFanZone.', keywords: 'MSG Network, Mets broadcasts' },
   { path: '/espn-network', title: 'ESPN Network on MetsXMFanZone', description: 'ESPN Mets coverage, Sunday Night Baseball, and analysis — featured on MetsXMFanZone.', keywords: 'ESPN, Sunday Night Baseball, Mets' },
@@ -81,10 +81,10 @@ const LEGACY_STATIC_ROUTES = [
   { path: '/nl-scores', title: 'National League Scores | MetsXMFanZone', description: 'Live National League scores and standings, with focus on the NL East race.', keywords: 'NL scores, NL East standings, MLB scores' },
   { path: '/player-stats', title: '2026 Mets Player Stats | MetsXMFanZone', description: 'Complete 2026 New York Mets player statistics — batting, pitching, and fielding.', keywords: 'Mets stats, Mets player statistics 2026' },
   { path: '/replay-games', title: 'Mets Replay Games | MetsXMFanZone', description: 'Watch full replays of recent New York Mets games on MetsXMFanZone.', keywords: 'Mets replays, full game replay' },
-  { path: '/video-gallery', title: 'Mets Video Gallery | MetsXMFanZone', description: 'Watch the best Mets highlights, interviews, and fan videos all in one place.', keywords: 'Mets videos, Mets highlights' },
+  { path: '/video-gallery', title: 'Mets Video Gallery | MetsXMFanZone', description: 'Watch the best Mets highlights, interviews, and MetsXMFanZone videos all in one place.', keywords: 'Mets videos, Mets highlights' },
   { path: '/social-hub', title: 'Mets Social Hub | MetsXMFanZone', description: 'Follow MetsXMFanZone across X, TikTok, Instagram, YouTube, and more — all from one hub.', keywords: 'Mets social media, MetsXMFanZone social' },
   { path: '/tv-broadcast-schedule', title: 'Mets TV Broadcast Schedule | MetsXMFanZone', description: 'Full TV and streaming broadcast schedule for every New York Mets game.', keywords: 'Mets TV schedule, where to watch Mets' },
-  { path: '/events', title: 'Mets Fan Events | MetsXMFanZone', description: 'Upcoming MetsXMFanZone fan events, watch parties, and meetups.', keywords: 'Mets fan events, watch party' },
+  { path: '/events', title: 'MetsXMFanZone Events', description: 'Upcoming MetsXMFanZone events, watch parties, and meetups.', keywords: 'Mets fan events, watch party' },
 ];
 
 const sharePages = JSON.parse(
@@ -247,7 +247,7 @@ function buildPageBody(route, posts, ctx = {}) {
   return `<div class="seo-shell">${SHELL_STYLE}
 <header><strong><a href="${SITE_URL}/" style="color:#fff">MetsXM<span>FanZone</span></a></strong><nav aria-label="Main">${shellLinks(SHELL_NAV)}</nav></header>
 <main><h1>${escapeHtml(heading)}</h1><p class="lede">${escapeHtml(route.description || '')}</p>${extra}</main>
-<footer><nav aria-label="More">${shellLinks(SHELL_FOOTER)} <a href="${SITE_URL}/rss.xml" type="application/rss+xml">RSS</a></nav><p>© ${new Date().getUTCFullYear()} MetsXMFanZone. Built by Mets fans, for Mets fans.</p></footer>
+<footer><nav aria-label="More">${shellLinks(SHELL_FOOTER)} <a href="${SITE_URL}/rss.xml" type="application/rss+xml">RSS</a></nav><p>© ${new Date().getUTCFullYear()} MetsXMFanZone. The ultimate destination where the fans go.</p></footer>
 </div>`;
 }
 

@@ -213,7 +213,7 @@ const PostComments = ({ postId, isCurrentUserAdmin }: PostCommentsProps) => {
                   <p className="text-xs font-semibold text-foreground">
                     {comment.isAdmin
                       ? "Admin"
-                      : comment.profile?.full_name?.split(" ")[0] || "Fan"}
+                      : comment.profile?.full_name?.split(" ")[0] || "Member"}
                   </p>
                   {comment.content && (
                     <p className="text-sm text-foreground/90 whitespace-pre-wrap">

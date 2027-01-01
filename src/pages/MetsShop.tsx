@@ -26,7 +26,7 @@ const MetsShop = () => {
     <div className="min-h-screen bg-background">
       <SEOHead
         title="Mets Shop | Jerseys, Hats & Gear | MetsXMFanZone"
-        description="Shop official New York Mets jerseys, hats, tees and gear from Fanatics, picked for MetsXMFanZone fans."
+        description="Shop official New York Mets jerseys, hats, tees and gear from Fanatics, picked by MetsXMFanZone."
         canonical="https://metsxmfanzone.com/mets-shop"
       />
       <Navigation />

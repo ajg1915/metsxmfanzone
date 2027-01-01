@@ -14,7 +14,7 @@ const FAQSection = () => {
   const faqs = [
     {
       question: "What is MetsXMFanZone?",
-      answer: "MetsXMFanZone is the ultimate destination for New York Mets fans, offering live game streams, highlights, podcasts, news updates, and an engaged community of passionate fans."
+      answer: "MetsXMFanZone is the ultimate destination for the New York Mets, offering live game streams, highlights, podcasts, news updates, and the MetsXMFanZone community."
     },
     {
       question: "How much does MetsXMFanZone cost?",
@@ -22,7 +22,7 @@ const FAQSection = () => {
     },
     {
       question: "What content is available on MetsXMFanZone?",
-      answer: "Enjoy live game streams, game highlights, exclusive podcasts, real-time news updates, and a vibrant community forum to connect with fellow Mets fans."
+      answer: "Enjoy live game streams, game highlights, exclusive podcasts, real-time news updates, and a vibrant community forum to connect with other MetsXMFanZone members."
     },
     {
       question: "Can I cancel my MetsXMFanZone subscription anytime?",
@@ -30,7 +30,7 @@ const FAQSection = () => {
     },
     {
       question: "Is MetsXMFanZone official Mets content?",
-      answer: "MetsXMFanZone is a fan-created platform dedicated to bringing Mets fans together. While we cover all things Mets, we are an independent community not officially affiliated with the New York Mets organization."
+      answer: "MetsXMFanZone brings the Mets community together in one place. While we cover all things Mets, we are an independent community not officially affiliated with the New York Mets organization."
     },
     {
       question: "How do I watch live Mets games on MetsXMFanZone?",

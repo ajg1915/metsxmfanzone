@@ -8,8 +8,8 @@ import { ShopCatalog } from "@/pages/Shop";
 const Merch = () => (
   <div className="min-h-screen bg-background">
     <SEOHead
-      title="MetsXMFanZone Merch | Official Fan Gear"
-      description="Shop official MetsXMFanZone merch: tees, hats and fan gear. Secure checkout with PayPal."
+      title="MetsXMFanZone Merch | Official Gear"
+      description="Shop official MetsXMFanZone merch: tees, hats and gear. Secure checkout with PayPal."
       canonical="https://metsxmfanzone.com/merch"
     />
     <Navigation />

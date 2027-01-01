@@ -223,10 +223,10 @@ export function ShopCatalog({ shop = "mets" }: { shop?: "mets" | "merch" }) {
 
 const Shop = () => (
   <div className="min-h-screen bg-background">
-    <SEOHead title="Mets T-Shirts & Gear | MetsXMFanZone Shop" description="New York Mets T-shirts and fan gear from the MetsXMFanZone shop. $5.99 flat shipping, free gift wrap." canonical="https://metsxmfanzone.com/shop" />
+    <SEOHead title="Mets T-Shirts & Gear | MetsXMFanZone Shop" description="New York Mets T-shirts and gear from the MetsXMFanZone shop. $5.99 flat shipping, free gift wrap." canonical="https://metsxmfanzone.com/shop" />
     <Navigation />
     <main className="mx-auto max-w-6xl px-3 pb-28 pt-20 sm:px-4 md:pt-28">
-      <StoreHero title="Mets Shop" subtitle="Mets T-shirts and fan gear, packed and shipped by MetsXMFanZone."
+      <StoreHero title="Mets Shop" subtitle="Mets T-shirts and gear, packed and shipped by MetsXMFanZone."
         perks={[{ icon: "truck", text: "$5.99 flat U.S. shipping" }, { icon: "gift", text: "Free gift wrap" }, { icon: "shield", text: "Secure PayPal checkout" }]} />
       <ShopCatalog shop="mets" />
     </main>

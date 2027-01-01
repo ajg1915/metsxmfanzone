@@ -13,12 +13,12 @@ const exitMessages = [
   },
   {
     title: "You're Part of the Family!",
-    description: "Join thousands of Mets fans who never miss a moment. Subscribe to our newsletter for the latest updates!",
+    description: "Join everyone at MetsXMFanZone who never misses a moment. Subscribe to our newsletter for the latest updates!",
     cta: "Stay Connected",
   },
   {
     title: "Before You Leave...",
-    description: "Have you checked out our live streams? Watch exclusive content and join fellow fans in real-time!",
+    description: "Have you checked out our live streams? Watch exclusive content and join MetsXMFanZone members in real-time!",
     cta: "Watch Now",
   },
 ];

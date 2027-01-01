@@ -20,7 +20,7 @@ const config: NetworkPageConfig = {
   facts: ["New York, NY", "Live Event Coverage"],
   features: [
     { icon: Trophy, title: "Non-Mets Games", text: "Live matchups from around the league and beyond — the games that aren't Mets broadcasts." },
-    { icon: Calendar, title: "Special Events", text: "One-off live broadcasts, fan events and special streams you won't find on the main channel." },
+    { icon: Calendar, title: "Special Events", text: "One-off live broadcasts, MetsXMFanZone events and special streams you won't find on the main channel." },
     { icon: Radio, title: "Extra Coverage", text: "Bonus live sports coverage streamed by MetsXMFanZone whenever big events are on." }
   ],
   player: { title: "MetsXMFanZone Game Events Live", description: "Watch live non-Mets games and special event broadcasts on MetsXMFanZone" },

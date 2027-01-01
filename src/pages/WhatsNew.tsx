@@ -51,7 +51,7 @@ const staticUpdates: UpdateItem[] = [
     id: "5",
     type: "coming-soon",
     title: "Community Polls",
-    description: "Interactive polls for community engagement and fan opinions on games and players.",
+    description: "Interactive polls for community engagement and member opinions on games and players.",
     date: "2026-01-08"
   }
 ];
