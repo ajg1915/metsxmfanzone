@@ -15,7 +15,6 @@ import { FitImage } from "@/components/FitImage";
 import { HolidayRibbon } from "@/components/HolidayRibbon";
 import LazySection from "@/components/LazySection";
 import LightsOn from "@/components/landing/LightsOn";
-import { METSXMFANZONE_SOCIALS } from "@/components/SocialLinksSection";
 import PodcastLivePlayer, { usePodcastLive } from "@/components/podcast/PodcastLivePlayer";
 import MemberVideoSections from "@/components/podcast/MemberVideoSections";
 import MemberGearSection from "@/components/MemberGearSection";
@@ -167,25 +166,6 @@ function LatestMoves() {
   );
 }
 
-/** Where to find our shows. YouTube first (full width), then the other accounts two by two. */
-function ShowsOnSocial() {
-  const links = [...METSXMFANZONE_SOCIALS].sort((a, b) => Number(b.name === "YouTube") - Number(a.name === "YouTube"));
-  return (
-    <div data-guide="social-links" className="ph-sec">
-      <h2 className="ph-h2">Get our shows on social</h2>
-      <p className="ph-dim mb-3 mt-1.5">Follow us for live shows, clips and replays.</p>
-      <div className="ph-two">
-        {links.map(({ name, url, Icon, tile }, i) => (
-          <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={`MetsXMFanZone on ${name}`}
-            className={`flex min-h-[56px] items-center gap-3 rounded-[14px] px-4 text-[17px] font-bold text-white ${tile} ${i === 0 ? "col-span-2 justify-center" : ""}`}>
-            <Icon className="h-6 w-6 shrink-0" /> {name}
-          </a>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function PhoneVisitorHome() {
   const { data: posts = [] } = usePosts();
   const { isLive } = usePodcastLive();
@@ -218,10 +198,10 @@ export function PhoneVisitorHome() {
 
       {isGameDayPreview() && <><div data-guide="lineup-row"><HomeLineupRow todayOnly /><HomePicksRow /></div><GameDayPreviewBar /></>}
       <div data-guide="game-series" className="mt-6"><LazySection fallback={<div className="h-64" />}><RegularSeasonSeriesSection title="Game Series" /></LazySection></div>
-      <div data-guide="gear" className="px-4 py-3"><MemberGearSection everyone title="MetsXMFanZone Merch" /></div>
       <LatestMoves />
       <PlanPicker />
-      <ShowsOnSocial />
+      <div data-guide="member-videos"><MemberVideoSections everyone /></div>
+      <div data-guide="gear" className="px-4 py-3"><MemberGearSection everyone /></div>
       <NewsletterByEmail />
       <div className="h-6" />
     </main>

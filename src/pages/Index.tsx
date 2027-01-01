@@ -40,7 +40,6 @@ const PodcastLivePlayer = lazyWithRetry(() => import("@/components/podcast/Podca
 
 const GamecastBanner = lazyWithRetry(() => import("@/components/GamecastBanner"), "home-gamecast-banner");
 const AppInstallSection = lazyWithRetry(() => import("@/components/AppInstallSection"), "home-app-install-section");
-const PastShowsSection = lazyWithRetry(() => import("@/components/landing/PastShowsSection"), "home-past-shows-section");
 const PlansSection = lazyWithRetry(() => import("@/components/landing/PlansSection"), "home-plans-section");
 const NewsletterSection = lazyWithRetry(() => import("@/components/NewsletterSection"), "home-newsletter-section");
 const OffseasonTracker = lazyWithRetry(() => import("@/components/OffseasonTracker"), "home-offseason-tracker");
@@ -322,22 +321,9 @@ const Index = () => {
           <MemberVideoSections />
         </div>
 
-        {/* MetsXMFanZone gear, right under the podcast section: signed-in members only (hides itself for visitors) */}
-        <div data-guide="gear" className="container mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
-          <MemberGearSection />
-        </div>
-
         <div className="section-divider my-1" />
 
         {/* Join or install, with the follow links */}
-        {/* Phone visitors already see the plans above; they get the past shows instead */}
-        {phoneVisitor && (
-          <div data-guide="past-shows" className="px-4">
-            <Suspense fallback={null}>
-              <PastShowsSection />
-            </Suspense>
-          </div>
-        )}
         {!phoneVisitor && (
           <div data-guide="app-install">
             <LazySection fallback={<SectionSkeleton height="h-48" />}>
@@ -349,6 +335,12 @@ const Index = () => {
         )}
 
       </main>
+      )}
+      {/* MetsXMFanZone gear, right on top of the newsletter, for everyone (the phone page has its own) */}
+      {!phone && (
+        <div data-guide="gear" className="container relative z-10 mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <MemberGearSection everyone />
+        </div>
       )}
       {/* Newsletter signup, above the footer for everyone (the phone page has its own, email only) */}
       {!phone && <div className="relative z-10">

@@ -40,7 +40,6 @@ export const GUIDE_SECTIONS: { key: string; label: string; path: string; group: 
   { group: "Home sections", key: "blog", label: "Latest articles (Blog)", path: "/" },
   { group: "Home sections", key: "podcast", label: "Podcasts", path: "/" },
   { group: "Home sections", key: "app-install", label: "Get the app (PC / tablet)", path: "/" },
-  { group: "Home sections", key: "social-links", label: "Get our shows on social (phone visitors)", path: "/" },
   { group: "Home sections", key: "newsletter", label: "Newsletter signup (whole section)", path: "/" },
   { group: "Home sections", key: "newsletter-form", label: "Newsletter: name and email form", path: "/" },
   { group: "Home sections", key: "newsletter-email", label: "Newsletter: email box", path: "/" },

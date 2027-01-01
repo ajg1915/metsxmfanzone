@@ -11,7 +11,7 @@ import logo from "@/assets/metsxmfanzone-logo.png";
 
 // "Our YouTube" section under the podcast player, styled like the other homepage
 // sections (same header, featured card and card grid as Our Desk).
-// Signed-in members only: signed-out visitors never see it.
+// Signed-in members only, unless `everyone` is set (the home page shows it to visitors too).
 
 const YOUTUBE_URL = "https://www.youtube.com/@MetsXMFanZonePodcast";
 
@@ -82,9 +82,9 @@ const PlayDot = ({ big = false }: { big?: boolean }) => (
   </div>
 );
 
-export default function MemberVideoSections({ inContainer = false, withSocial = false }: { inContainer?: boolean; withSocial?: boolean }) {
+export default function MemberVideoSections({ inContainer = false, withSocial = false, everyone = false }: { inContainer?: boolean; withSocial?: boolean; everyone?: boolean }) {
   const { user } = useAuth();
-  if (!user) return null;
+  if (!user && !everyone) return null;
   return (
     <>
       <YouTubeSection inContainer={inContainer} />
@@ -317,7 +317,7 @@ function YouTubeSection({ inContainer }: { inContainer: boolean }) {
               </button>
             </motion.div>
 
-            {/* More videos: compact rows on phones, picture cards from tablet up */}
+            {/* More videos: three compact rows on phones, six picture cards from tablet up */}
             <div className="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
               {others.map((v, index) => (
                 <motion.div
@@ -326,7 +326,7 @@ function YouTubeSection({ inContainer }: { inContainer: boolean }) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.3, delay: index * 0.05 }}
-                  className="group glass-card hover-lift glow-blue min-w-0 cursor-pointer overflow-hidden rounded-xl"
+                  className={`group glass-card hover-lift glow-blue min-w-0 cursor-pointer overflow-hidden rounded-xl ${index > 2 ? "hidden md:block" : ""}`}
                 >
                   <button type="button" onClick={() => setPlaying(v)} className="block w-full text-left">
                     <article className="flex min-w-0 items-stretch gap-3 p-2.5 md:flex-col md:gap-0 md:p-0">

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import type { CSSProperties, ReactNode } from "react";
 import { sectionStyle, useFrontPageStyles, type SectionStyle } from "@/lib/frontPageSections";
 import { HolidayRibbon } from "@/components/HolidayRibbon";
-import PastShowsSection from "@/components/landing/PastShowsSection";
+import MemberVideoSections from "@/components/podcast/MemberVideoSections";
 import LightsOn from "@/components/landing/LightsOn";
 import PlansSection from "@/components/landing/PlansSection";
 import LatestPostsSection from "@/components/landing/LatestPostsSection";
@@ -64,11 +64,6 @@ export default function SignedOutLanding() {
 
       {/* Latest articles, right under the opening */}
       <LatestPostsSection />
-
-      {/* Past shows from our YouTube channel */}
-      <div className="px-4">
-        <PastShowsSection />
-      </div>
 
       {/* What you get */}
       <Section id="what" bg={bgs.features} className="px-4 py-16 sm:px-6">
@@ -133,6 +128,9 @@ export default function SignedOutLanding() {
           </div>
         </div>
       </section>
+
+      {/* Our YouTube; the gear and the newsletter follow right under it (pages/Index.tsx) */}
+      <div data-guide="member-videos"><MemberVideoSections everyone /></div>
     </div>
   );
 }
