@@ -3,17 +3,17 @@ import { ShoppingBag, ChevronRight } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { MERCH, merchFrom, merchImage, merchMoney } from "@/lib/merchCatalog";
 
-// "MetsXMFanZone Gear" strip for the live player page. Signed-in members only:
-// signed-out visitors never see it.
-export default function MemberGearSection({ className = "" }: { className?: string }) {
+// "MetsXMFanZone Gear" strip for the live player page: signed-in members only.
+// The signed-out phone home page passes `everyone` to show it to visitors too.
+export default function MemberGearSection({ className = "", everyone = false, title = "MetsXMFanZone Gear" }: { className?: string; everyone?: boolean; title?: string }) {
   const { user } = useAuth();
-  if (!user) return null;
+  if (!user && !everyone) return null;
   const items = MERCH.filter((m) => !m.hidden);
   return (
     <section aria-labelledby="member-gear" className={`rounded-2xl border border-border/60 bg-card/70 p-3 sm:p-4 ${className}`}>
       <div className="mb-3 flex items-center justify-between gap-3">
         <h2 id="member-gear" className="flex items-center gap-2 font-display text-lg font-bold uppercase tracking-wide text-foreground sm:text-xl">
-          <ShoppingBag className="h-5 w-5 text-primary" /> MetsXMFanZone Gear
+          <ShoppingBag className="h-5 w-5 text-primary" /> {title}
         </h2>
         <Link to="/merch" className="inline-flex items-center gap-0.5 text-sm font-bold text-primary">
           Shop all <ChevronRight className="h-4 w-4" />
