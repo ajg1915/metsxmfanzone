@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "./useAuth";
 import { supabase } from "@/integrations/supabase/client";
+import { bestPlanRow, isPlanRowActive } from "@/lib/bestPlan";
 
 export type SubscriptionTier = "free" | "trial" | "weekly" | "premium" | "annual";
 
@@ -78,21 +79,16 @@ export const useSubscription = () => {
           .eq("user_id", user.id)
           .order("created_at", { ascending: false });
 
-        const isRowActive = (row: { status: string | null; end_date: string | null }) => {
-          const end = row.end_date ? new Date(row.end_date) : null;
-          return row.status === "active" || (row.status === "cancelled" && !!end && end > new Date());
-        };
-
         setHasNYSports(
-          (rows || []).some((row) => row.plan_type === NY_SPORTS_PLAN && isRowActive(row))
+          (rows || []).some((row) => row.plan_type === NY_SPORTS_PLAN && isPlanRowActive(row))
         );
 
-        const data = (rows || []).find((row) => row.plan_type !== NY_SPORTS_PLAN);
+        const data = bestPlanRow((rows || []).filter((row) => row.plan_type !== NY_SPORTS_PLAN));
 
         if (!error && data) {
           // Check if subscription is still valid
           const endDate = data.end_date ? new Date(data.end_date) : null;
-          const isActive = isRowActive(data);
+          const isActive = isPlanRowActive(data);
 
           if (isActive) {
             setTier(data.plan_type as SubscriptionTier);

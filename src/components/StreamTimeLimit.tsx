@@ -1,3 +1,4 @@
+import { bestPlanRow } from "@/lib/bestPlan";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -145,7 +146,7 @@ const StreamTimeLimit = ({ children, streamId, pageKey, allowGuestPreview = fals
 
         const { data: rows } = await supabase
           .from("subscriptions")
-          .select("plan_type, end_date")
+          .select("plan_type, status, end_date")
           .eq("user_id", user.id)
           .eq("status", "active")
           .order("created_at", { ascending: false });
@@ -155,7 +156,7 @@ const StreamTimeLimit = ({ children, streamId, pageKey, allowGuestPreview = fals
         );
         const hasNYSports = valid.some((row) => row.plan_type === NY_SPORTS_PLAN);
         // Main Mets plan ignores the NY Sports add-on row.
-        const mainPlan = (valid.find((row) => row.plan_type !== NY_SPORTS_PLAN)?.plan_type as PlanType) || "free";
+        const mainPlan = (bestPlanRow(valid.filter((row) => row.plan_type !== NY_SPORTS_PLAN))?.plan_type as PlanType) || "free";
         const plan: PlanType =
           hasNYSports && coveredByNYSports && (mainPlan === "free" || mainPlan === "trial" || mainPlan === "weekly")
             ? "premium" // NY Sports unlocks this stream in full

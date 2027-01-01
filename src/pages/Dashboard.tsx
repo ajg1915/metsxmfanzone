@@ -1,3 +1,4 @@
+import { bestPlanRow } from "@/lib/bestPlan";
 import { useEffect, useRef, useState } from "react";
 import { usePlansConfig, formatPrice } from "@/lib/plansConfig";
 import { Link, useNavigate } from "react-router-dom";
@@ -84,7 +85,7 @@ const Dashboard = () => {
       const [subResult, profileResult, postsResult, activityResult] = await Promise.all([
         supabase.from("subscriptions")
           .select("plan_type, status, end_date, payment_method")
-          .eq("user_id", user.id).neq("plan_type", "ny_sports").order("created_at", { ascending: false }).limit(1).maybeSingle(),
+          .eq("user_id", user.id).neq("plan_type", "ny_sports").order("created_at", { ascending: false }),
         supabase.from("profiles").select("full_name, avatar_url").eq("id", user.id).maybeSingle(),
         supabase.from("posts").select("id", { count: "exact", head: true }).eq("user_id", user.id),
         supabase.from("subscription_activity").select("action, created_at").eq("user_id", user.id)
@@ -92,13 +93,14 @@ const Dashboard = () => {
           .order("created_at", { ascending: false }),
       ]);
 
+      const sub = bestPlanRow(subResult.data);
       if (subResult.error) {
         toast({ title: "Membership unavailable", description: "We could not load your membership. Please try again.", variant: "destructive" });
-      } else if (subResult.data) {
-        setPlan((subResult.data.plan_type || "free") as MemberPlan);
-        setStatus(subResult.data.status || "none");
-        setEndDate(subResult.data.end_date ? new Date(subResult.data.end_date) : null);
-        setPaymentMethod(subResult.data.payment_method || null);
+      } else if (sub) {
+        setPlan((sub.plan_type || "free") as MemberPlan);
+        setStatus(sub.status || "none");
+        setEndDate(sub.end_date ? new Date(sub.end_date) : null);
+        setPaymentMethod(sub.payment_method || null);
       }
       if (profileResult.data) {
         setFullName(profileResult.data.full_name || "");
