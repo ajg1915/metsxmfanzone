@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useMetsPhotos, normName } from "@/lib/playerPhotos";
 import logo from "@/assets/metsxmfanzone-logo.png";
 import { oppLogo, palette } from "@/components/lineup/LineupCardArt";
 import {
@@ -29,6 +30,7 @@ export default function HomeLineupRow({ todayOnly = false }: { todayOnly?: boole
     refetchInterval: 10 * 60 * 1000,
   });
 
+  const photos = useMetsPhotos(!!design?.enabled);
   const scroller = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
@@ -116,7 +118,8 @@ export default function HomeLineupRow({ todayOnly = false }: { todayOnly?: boole
           </div>
         )}
 
-        {lineup.slice(0, 9).map((r) => {
+        {lineup.slice(0, 9).map((row) => {
+          const r = { ...row, imageUrl: photos[normName(row.name)] || row.imageUrl };
           const parts = r.name.split(" ");
           const last = parts.length > 1 ? parts.slice(1).join(" ") : r.name;
           const first = parts.length > 1 ? parts[0] : "";

@@ -37,8 +37,8 @@ async function loadEspnPhotos(): Promise<Record<string, string>> {
 }
 
 /** Name -> ESPN headshot for the Mets roster (cached for the visit). */
-export function useMetsPhotos() {
-  const { data } = useQuery({ queryKey: ["espn-mets-photos"], queryFn: loadEspnPhotos, staleTime: 6 * 3600_000, retry: 1 });
+export function useMetsPhotos(enabled = true) {
+  const { data } = useQuery({ queryKey: ["espn-mets-photos"], queryFn: loadEspnPhotos, enabled, staleTime: 6 * 3600_000, retry: 1 });
   return data || {};
 }
 

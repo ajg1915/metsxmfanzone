@@ -23,6 +23,7 @@ import ServiceFeedbackCard from "@/components/ServiceFeedbackCard";
 import LiveStreamsSection from "@/components/LiveStreamsSection";
 import RegularSeasonSeriesSection from "@/components/RegularSeasonSeriesSection";
 import HomeLineupRow from "@/components/lineup/HomeLineupRow";
+import { isGameDayPreview } from "@/lib/gameDayPreview";
 import HomePicksRow from "@/components/lineup/HomePicksRow";
 import GameDayPreviewBar from "@/components/lineup/GameDayPreviewBar";
 import { daysUntil, fmt, useNow, useSpringGames, FALLBACK_OPENER, SPRING_SEASON } from "@/components/HomeSpringTrackerSection";
@@ -196,6 +197,7 @@ export function PhoneVisitorHome() {
         </div>
       )}
 
+      {isGameDayPreview() && <><div data-guide="lineup-row"><HomeLineupRow todayOnly /><HomePicksRow /></div><GameDayPreviewBar /></>}
       <LatestMoves />
       <PlanPicker />
       <div data-guide="past-shows" className="px-4 pt-4"><PastShowsSection /></div>

@@ -1,4 +1,5 @@
 import { forwardRef } from "react";
+import { useMetsPhotos, normName } from "@/lib/playerPhotos";
 import logo from "@/assets/metsxmfanzone-logo.png";
 import type { LineupDesign, LineupGameInfo, LineupPitcher, LineupPlayerRow } from "@/lib/lineupDesign";
 
@@ -32,7 +33,8 @@ interface Props {
 /** The designed lineup card. Mobile first: fills the width it is given (up to 520px). */
 export const LineupCardArt = forwardRef<HTMLDivElement, Props>(function LineupCardArt({ design, game, lineup, pitcher }, ref) {
   const p = palette(design);
-  const rows = lineup.slice(0, 9);
+  const photos = useMetsPhotos();
+  const rows = lineup.slice(0, 9).map((r) => ({ ...r, imageUrl: photos[normName(r.name)] || r.imageUrl }));
   const opp = game?.opponent || "TBD";
   const oppImg = oppLogo(opp);
 

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useMetsPhotos, normName } from "@/lib/playerPhotos";
 import logo from "@/assets/metsxmfanzone-logo.png";
 import { PREVIEW_QUERY, SAMPLE_PICKS, isGameDayPreview } from "@/lib/gameDayPreview";
 
@@ -11,6 +12,7 @@ const pickLine = (p: Pick) =>
 
 /** Home page picks, right under the lineup. Only in the game-day sample for now. */
 export default function HomePicksRow() {
+  const photos = useMetsPhotos(isGameDayPreview());
   if (!isGameDayPreview()) return null;
   return (
     <section className="container mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8" aria-label="Anthony's picks">
@@ -24,7 +26,7 @@ export default function HomePicksRow() {
       <div className="grid gap-2.5 md:grid-cols-3 md:gap-4">
         {SAMPLE_PICKS.map((p) => (
           <Link key={p.id} to={`/picks?${PREVIEW_QUERY}`} className="flex min-w-0 items-center gap-3 rounded-2xl bg-[#0c2140] p-3" style={{ border: "1px solid rgba(255,255,255,.14)" }}>
-            <img src={p.player_image_url} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-full bg-white/10 object-cover" />
+            <img src={photos[normName(p.player_name)] || p.player_image_url} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-full bg-white/10 object-cover" />
             <span className="min-w-0 flex-1">
               <b className="block truncate text-[17px] leading-tight text-white">{p.player_name}</b>
               <span className="mt-0.5 block text-[15px] font-semibold text-[#d3dfee]">{pickLine(p)}</span>

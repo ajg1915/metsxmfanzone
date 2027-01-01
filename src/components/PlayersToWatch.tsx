@@ -9,6 +9,7 @@ import metsLogo from "@/assets/metsxmfanzone-logo.png";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
 import PremiumBadge from "@/components/PremiumBadge";
+import { useMetsPhotos, normName } from "@/lib/playerPhotos";
 import { Link } from "react-router-dom";
 import { SAMPLE_PICKS, isGameDayPreview } from "@/lib/gameDayPreview";
 
@@ -307,6 +308,7 @@ const ParlayCard = ({ player, isPitcher, isCloser, isStarter, canFlip }: {
   canFlip: boolean;
 }) => {
   const [flipped, setFlipped] = useState(false);
+  const photos = useMetsPhotos();
   const roleLabel = isCloser ? "CLOSER" : isStarter ? "STARTER" : "HITTER";
   const hot = player.status === "hot";
 
@@ -350,7 +352,7 @@ const ParlayCard = ({ player, isPitcher, isCloser, isStarter, canFlip }: {
 
             <div className="flex items-center gap-3 p-4 pb-3">
               <img
-                src={player.player_image_url || "/placeholder.svg"}
+                src={photos[normName(player.player_name)] || player.player_image_url || "/placeholder.svg"}
                 alt=""
                 className={`h-16 w-16 shrink-0 rounded-2xl border-2 object-cover ${hot ? "border-[#ff5a1f]/60" : "border-[#2c78c9]/60"}`}
                 onError={(e) => { (e.target as HTMLImageElement).src = "/placeholder.svg"; }}
