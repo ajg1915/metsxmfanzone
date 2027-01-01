@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Send, Trash2, MessageCircle, Image as ImageIcon, Film, X } from "lucide-react";
 import { toast } from "sonner";
+import ReportButton from "@/components/community/ReportButton";
 import GifPicker from "@/components/community/GifPicker";
 
 interface Comment {
@@ -246,6 +247,9 @@ const PostComments = ({ postId, isCurrentUserAdmin }: PostCommentsProps) => {
                       minute: "2-digit",
                     })}
                   </span>
+                  {user && comment.user_id !== user.id && !comment.isAdmin && (
+                    <ReportButton small kind="comment" id={comment.id} authorId={comment.user_id} authorName={comment.profile?.full_name?.split(" ")[0] || "Member"} content={comment.content || comment.media_url || ""} />
+                  )}
                   {(comment.user_id === user?.id || isCurrentUserAdmin) && (
                     <button
                       onClick={() => handleDeleteComment(comment.id)}

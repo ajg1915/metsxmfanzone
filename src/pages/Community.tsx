@@ -1,3 +1,4 @@
+import ReportButton from "@/components/community/ReportButton";
 import { FitImage } from "@/components/FitImage";
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
@@ -763,6 +764,9 @@ const Community = () => {
                           >
                             {item.is_pinned ? <PinOff className="w-4 h-4" /> : <Pin className="w-4 h-4" />}
                           </Button>
+                        )}
+                        {item.type === 'post' && user && item.user_id !== user.id && !item.isAdmin && (
+                          <ReportButton kind="post" id={item.id} authorId={item.user_id} authorName={item.profiles?.full_name?.split(' ')[0] || "Member"} content={item.content || item.image_url || ""} />
                         )}
                         {/* Owner edit/delete buttons */}
                         {item.type === 'post' && item.user_id === user?.id && (

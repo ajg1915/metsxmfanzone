@@ -94,7 +94,7 @@ const FAQs = () => {
     },
     {
       question: "How do I report inappropriate content?",
-      answer: "Use the report button on any post or comment. Our moderation team reviews all reports within 24 hours.",
+      answer: "Tap the flag on any post or comment and pick a reason. Our moderation team reviews all reports within 24 hours.",
     },
     {
       question: "Are there any blackouts on MetsXMFanZone streams?",
@@ -106,16 +106,28 @@ const FAQs = () => {
   // their email, and posting is for members.
   const aiFaqs = [
     {
+      question: "Are your articles written by AI?",
+      answer: "AI helps with research and first drafts. Anthony Gennaro reviews and approves every article before it goes up.",
+    },
+    {
+      question: "Who makes the decisions at MetsXMFanZone?",
+      answer: "People do. Anthony Gennaro and his team make every decision about the website: what gets published, what comes down, and which accounts are removed. AI never makes that call.",
+    },
+    {
       question: "Are bots or AI-made accounts allowed?",
       answer: "No. MetsXMFanZone is for real people. Accounts created or run by bots or AI are not allowed, and we take them down when we find them.",
     },
     {
       question: "Is AI being watched on the website?",
-      answer: "Yes. We watch sign-ups, posts and comments for bots and AI-made accounts. Sign-up has a built-in bot check, every new account has to confirm its email, and only members can post in the community.",
+      answer: "Yes. We watch sign-ups, posts and comments for bots and AI-made accounts. Sign-up has a built-in bot check, throwaway emails are blocked, and every new account has to confirm its email. Our system flags accounts that act like bots, and a person on our team reviews each one.",
     },
     {
       question: "What happens if someone tries it?",
-      answer: "We remove the account and anything it posted. Trying again with a new account gets that one removed too.",
+      answer: "We take AI very seriously. Anything that breaks our policies gives us the right to remove your posts and close your account without notice. Trying again with a new account gets that one removed too.",
+    },
+    {
+      question: "Will you report me?",
+      answer: "If it breaks the law, yes. We can report fraud, scams, threats, hacking or pretending to be someone else to law enforcement and the right government agency, such as the FTC or the FBI's Internet Crime Complaint Center, and we'll share what they legally ask for.",
     },
     {
       question: "Can I use AI in my posts or comments?",
@@ -123,7 +135,7 @@ const FAQs = () => {
     },
     {
       question: "How do I report a bot or a fake account?",
-      answer: "Email support@metsxmfanzone.com or use the form at the bottom of this page. Tell us the name on the account and what you saw.",
+      answer: "Tap the flag on any post or comment in the community and pick a reason. You can also email support@metsxmfanzone.com with the name on the account and what you saw.",
     },
     {
       question: "What if my account was removed by mistake?",
@@ -170,7 +182,7 @@ const FAQs = () => {
 
           <section id="ai" aria-labelledby="ai-heading" className="mt-12 scroll-mt-24">
             <h2 id="ai-heading" className="text-2xl sm:text-3xl font-bold text-foreground">AI and bots</h2>
-            <p className="mt-2 mb-3 text-base text-muted-foreground">MetsXMFanZone is a place for real people. Here is how we keep it that way.</p>
+            <p className="mt-2 mb-3 text-base text-muted-foreground">MetsXMFanZone is a place for real people. We take AI seriously, and here is how we keep it that way.</p>
             {list(aiFaqs, "ai")}
           </section>
 

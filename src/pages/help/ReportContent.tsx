@@ -58,10 +58,9 @@ const ReportContent = () => {
                     <h3 className="text-xl font-semibold text-primary">Reporting Posts</h3>
                     <ol className="space-y-2 text-muted-foreground list-decimal list-inside">
                       <li>Find the post you want to report</li>
-                      <li>Click the three-dot menu icon</li>
-                      <li>Select "Report Post"</li>
-                      <li>Choose the reason for reporting</li>
-                      <li>Submit the report</li>
+                      <li>Tap the flag at the top right of the post</li>
+                      <li>Pick a reason</li>
+                      <li>Tap "Send report"</li>
                     </ol>
                   </div>
                   
@@ -69,9 +68,9 @@ const ReportContent = () => {
                     <h3 className="text-xl font-semibold text-primary">Reporting Comments</h3>
                     <ol className="space-y-2 text-muted-foreground list-decimal list-inside">
                       <li>Locate the inappropriate comment</li>
-                      <li>Click the flag or report icon</li>
-                      <li>Select the violation type</li>
-                      <li>Submit your report</li>
+                      <li>Tap the flag under the comment</li>
+                      <li>Pick a reason</li>
+                      <li>Tap "Send report"</li>
                     </ol>
                   </div>
                 </div>

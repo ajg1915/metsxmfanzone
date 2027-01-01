@@ -2,6 +2,7 @@
 // one current plan per person, a plain "what's going on" line, and a list of problems to fix.
 // Pure functions only, so they can be tested without a browser.
 import { bestPlanRow, isPlanRowActive } from "@/lib/bestPlan";
+import { findBots, type BotPost } from "@/lib/botSignals";
 
 export interface SubRow {
   id: string;
@@ -68,7 +69,8 @@ export type FixAction =
   | { type: "reactivate_row"; rowId: string; until: string | null; label: string; confirmTitle: string; confirmBody: string }
   | { type: "restore"; rowId: string; label: string; confirmTitle: string; confirmBody: string }
   | { type: "email"; label: string; subject: string; body: string }
-  | { type: "paypal"; paypalId: string; label: string };
+  | { type: "paypal"; paypalId: string; label: string }
+  | { type: "real_person"; label: string };
 
 export interface Issue {
   key: string;
@@ -165,6 +167,18 @@ export function buildMembers(
       group, line, tone, cancellations, limited: cancellations > 2,
     };
   });
+}
+
+/** Accounts that act like bots. Ones you already marked as real people are left out. */
+export function findBotIssues(members: Member[], posts: BotPost[], cleared: string[]): Issue[] {
+  const found = findBots(members.map((m) => ({ id: m.id, name: m.name, email: m.email, joined: m.joined, paying: m.group === "paying", staff: m.group === "staff" })), posts);
+  return members.filter((m) => found.has(m.id)).map((m) => ({ m, why: found.get(m.id)! }))
+    .filter(({ m, why }) => !cleared.includes(`${m.id}:${why.length}`))
+    .map(({ m, why }) => ({
+      key: `bot:${m.id}:${why.length}`, memberId: m.id, kind: "Might be a bot", tone: "warn" as const, name: m.name,
+      what: `This account ${why.join(", and ")}. Open it to look closer or delete it.`,
+      action: { type: "real_person" as const, label: "It's a real person" },
+    }));
 }
 
 export function findIssues(members: Member[], report: PayPalReport | null, now = new Date()): Issue[] {

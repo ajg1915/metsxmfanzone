@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle2, Clock, Loader2, Lock } from "lucide-react";
+import { AlertTriangle, Bot, CheckCircle2, Clock, Loader2, Lock } from "lucide-react";
 import { mailto, type Issue, type Member } from "@/lib/memberAdmin";
 import type { MembersApi } from "./useMembers";
 import { primary, secondary, toneText, useAsk } from "./ui";
@@ -10,6 +10,7 @@ export function FixButton({ issue, member, api, className = "" }: { issue: Issue
   const cls = `${primary} ${className}`;
   if (a.type === "email") return member?.email ? <a className={cls} href={mailto(member.email, a.subject, a.body)}>{a.label}</a> : null;
   if (a.type === "paypal") return <a className={cls} target="_blank" rel="noopener noreferrer" href={`https://www.paypal.com/billing/subscriptions/${encodeURIComponent(a.paypalId)}`}>{a.label}</a>;
+  if (a.type === "real_person") return <button type="button" className={cls} onClick={() => api.fix(issue.key, issue.memberId, a)}>{a.label}</button>;
   return (
     <button type="button" className={cls} disabled={api.busy !== null} onClick={async () => {
       if (await ask({ title: a.confirmTitle, body: a.confirmBody, yes: a.label, danger: a.type === "stop_row" })) api.fix(issue.key, issue.memberId, a);
@@ -18,7 +19,7 @@ export function FixButton({ issue, member, api, className = "" }: { issue: Issue
 }
 
 const Icon = ({ kind }: { kind: string }) => {
-  const C = /locked/i.test(kind) ? Lock : /without paying|old plan/i.test(kind) ? Clock : AlertTriangle;
+  const C = /bot/i.test(kind) ? Bot : /locked/i.test(kind) ? Lock : /without paying|old plan/i.test(kind) ? Clock : AlertTriangle;
   return <C className="h-4 w-4" aria-hidden="true" />;
 };
 

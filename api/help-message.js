@@ -1,11 +1,45 @@
 // Help Center "Send us a message" form. Emails the visitor's message to the support inbox.
 // The Resend key stays on the server. Replies go straight to the visitor.
+// Also takes reports on community posts and comments (kind: "report"), from signed-in members only.
 
 const FROM = "MetsXMFanZone Help <noreply@metsxmfanzone.com>";
 const SUPPORT_INBOX = "support@metsxmfanzone.com";
 const ALLOWED_ORIGINS = ["https://metsxmfanzone.com", "https://www.metsxmfanzone.com"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// Public values, same as api/mail-admin.js.
+const SUPABASE_URL = "https://rdmrxeplasttewtlfetc.supabase.co";
+const ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJkbXJ4ZXBsYXN0dGV3dGxmZXRjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE3NTIyNjAsImV4cCI6MjA3NzMyODI2MH0.P5msjdR8tgbx-rL2ifeSjqW1jvFzKtPNT4oapJIAkJA";
+const UUID = /^[0-9a-f-]{36}$/i;
+
+const sendMail = (apiKey, mail) => fetch("https://api.resend.com/emails", {
+  method: "POST",
+  headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+  body: JSON.stringify({ from: FROM, to: [SUPPORT_INBOX], ...mail }),
+});
+
+async function sendReport(req, res, body, apiKey) {
+  const token = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
+  const who = token && (await fetch(`${SUPABASE_URL}/auth/v1/user`, { headers: { apikey: ANON, Authorization: `Bearer ${token}` } }));
+  const user = who && who.ok ? await who.json() : null;
+  if (!user?.id) return res.status(401).json({ success: false, error: "Please log in to send a report." });
+  const clip = (v, n) => String(v ?? "").trim().slice(0, n);
+  const target = body.target === "comment" ? "comment" : "post";
+  const reason = clip(body.reason, 60), note = clip(body.note, 500), author = clip(body.authorName, 80) || "Member", content = clip(body.content, 1000);
+  if (!reason || !UUID.test(body.id) || !UUID.test(body.authorId)) return res.status(400).json({ success: false, error: "Please pick a reason." });
+  const link = `https://metsxmfanzone.com/admin/user-management?tab=accounts&id=${body.authorId}`;
+  const text = `Reason: ${reason}\n${target === "post" ? "Post" : "Comment"} by: ${author}\nReported by: ${user.email}\n${note ? `Note: ${note}\n` : ""}\n${content || "(no text)"}\n\nOpen the account: ${link}\nSee the community: https://metsxmfanzone.com/community\n${target} id: ${body.id}`;
+  const r = await sendMail(apiKey, {
+    reply_to: user.email, subject: `Report: ${reason} (${target} by ${author})`.slice(0, 200), text,
+    html: `<p style="white-space:pre-wrap">${esc(text).replace(esc(link), `<a href="${esc(link)}">${esc(link)}</a>`)}</p>`,
+  });
+  if (!r.ok) {
+    console.error("report send failed", r.status);
+    return res.status(502).json({ success: false, error: "The report didn't send. Please email support@metsxmfanzone.com." });
+  }
+  return res.status(200).json({ success: true });
+}
 
 export default async function handler(req, res) {
   if (req.method === "OPTIONS") {
@@ -28,6 +62,7 @@ export default async function handler(req, res) {
 
   try {
     const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
+    if (body.kind === "report") return await sendReport(req, res, body, apiKey);
     if (body.website) return res.status(200).json({ success: true }); // honeypot: bots fill this in
 
     const name = String(body.name ?? "").trim().slice(0, 100);

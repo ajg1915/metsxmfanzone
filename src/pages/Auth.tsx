@@ -1,3 +1,4 @@
+import { isThrowawayEmail } from "@/lib/botSignals";
 import { useCallback, useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
@@ -197,6 +198,7 @@ const Auth = () => {
       const account = accountSchema.parse({ fullName, email, password });
       const contact = contactSchema.parse({ phoneNumber, agreeToTerms: agreeToTerms as true });
       const normalizedEmail = validateEmail(account.email);
+      if (isThrowawayEmail(normalizedEmail)) throw new Error("Please use your regular email. Throwaway addresses aren't allowed.");
       setLoading(true);
       const metadata = {
         full_name: account.fullName.trim(),

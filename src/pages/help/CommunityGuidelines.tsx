@@ -49,6 +49,8 @@ const CommunityGuidelines = () => {
                   <li className="flex items-start gap-2"><span className="text-destructive font-bold">✗</span><span>Copyrighted material without proper authorization</span></li>
                   <li className="flex items-start gap-2"><span className="text-destructive font-bold">✗</span><span>Misinformation or false news</span></li>
                   <li className="flex items-start gap-2"><span className="text-destructive font-bold">✗</span><span>NSFW content or inappropriate material</span></li>
+                  <li className="flex items-start gap-2"><span className="text-destructive font-bold">✗</span><span>Bots, fake accounts, or accounts created or run by AI</span></li>
+                  <li className="flex items-start gap-2"><span className="text-destructive font-bold">✗</span><span>Using AI to spam, pretend to be someone else, or pass off fake photos, quotes or news as real</span></li>
                 </ul>
               </div>
               
@@ -75,6 +77,7 @@ const CommunityGuidelines = () => {
                   <li className="flex items-start gap-2"><span className="text-orange-500 font-bold">2.</span><span>Temporary suspension of posting privileges</span></li>
                   <li className="flex items-start gap-2"><span className="text-destructive font-bold">3.</span><span>Permanent account ban for serious or repeated violations</span></li>
                 </ul>
+                <p className="text-muted-foreground leading-relaxed mt-4">Bot and AI-made accounts are removed right away. We can report illegal activity to law enforcement or the right government agency. <Link to="/faqs#ai" className="text-primary hover:underline font-medium">Read how we handle AI and bots</Link>.</p>
               </div>
               
               <div className="space-y-4 pt-6 border-t">

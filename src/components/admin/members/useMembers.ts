@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { usePlansConfig } from "@/lib/plansConfig";
-import { buildMembers, findIssues, planLabel, type FixAction, type Member, type PayPalReport, type SubRow } from "@/lib/memberAdmin";
+import { buildMembers, findBotIssues, findIssues, planLabel, type FixAction, type Member, type PayPalReport, type SubRow } from "@/lib/memberAdmin";
 
 type Activity = { user_id: string; action: string; created_at: string; details?: any };
 
@@ -17,13 +17,18 @@ const callAdmin = async (action: Record<string, unknown>) => {
   return data as any;
 };
 
+// Accounts marked "It's a real person" on this device.
+const CLEARED_KEY = "mxf_admin_real_people";
+const readCleared = (): string[] => { try { return JSON.parse(localStorage.getItem(CLEARED_KEY) || "[]"); } catch { return []; } };
+
 const check = (r: { error: any }) => { if (r.error) throw r.error; };
 
 export function useMembers() {
   const { user } = useAuth();
   const { toast } = useToast();
   const { config: plans } = usePlansConfig();
-  const [raw, setRaw] = useState<{ profiles: any[]; subs: SubRow[]; roles: any[]; activity: Activity[] } | null>(null);
+  const [raw, setRaw] = useState<{ profiles: any[]; subs: SubRow[]; roles: any[]; activity: Activity[]; posts: any[] } | null>(null);
+  const [cleared, setCleared] = useState<string[]>(readCleared);
   const [loadError, setLoadError] = useState(false);
   const [report, setReport] = useState<PayPalReport | null>(savedReport);
   const [checking, setChecking] = useState(false);
@@ -39,7 +44,10 @@ export function useMembers() {
         supabase.from("subscription_activity").select("user_id, action, created_at").in("action", ["membership_cancelled", "account_cancelled_deleted", "access_restored"]),
       ]);
       [profiles, subs, roles, activity].forEach(check);
-      setRaw({ profiles: profiles.data || [], subs: (subs.data || []) as unknown as SubRow[], roles: roles.data || [], activity: (activity.data || []) as Activity[] });
+      // For the bot check only: if posts can't be read, the rest of the page still works.
+      const since = new Date(Date.now() - 30 * 86_400_000).toISOString();
+      const wall = await Promise.all((["posts", "post_comments"] as const).map((t) => supabase.from(t).select("user_id, content, created_at").gte("created_at", since).order("created_at", { ascending: false }).limit(1000)));
+      setRaw({ profiles: profiles.data || [], subs: (subs.data || []) as unknown as SubRow[], roles: roles.data || [], activity: (activity.data || []) as Activity[], posts: wall.flatMap((w) => w.data || []) });
       setLoadError(false);
     } catch (e) {
       console.error("Members failed to load", e);
@@ -65,7 +73,7 @@ export function useMembers() {
   }, [load, checkPayPal]);
 
   const members = useMemo(() => (raw ? buildMembers(raw.profiles, raw.subs, raw.roles, raw.activity, report) : []), [raw, report]);
-  const issues = useMemo(() => findIssues(members, report), [members, report]);
+  const issues = useMemo(() => [...findIssues(members, report), ...findBotIssues(members, raw?.posts || [], cleared)], [members, report, raw, cleared]);
 
   /** Runs one change, shows the result, and reloads. PayPal is asked again only when billing changed. */
   const run = async (key: string, done: string, work: () => Promise<void>, billingChanged = false) => {
@@ -190,6 +198,13 @@ export function useMembers() {
           subscription_id: a.rowId, user_id: memberId, action: "access_restored", details: { restored_by_admin: true }, performed_by: user?.id,
         }));
       });
+    }
+    if (a.type === "real_person") {
+      const next = [...cleared, key.slice(4)];
+      setCleared(next);
+      try { localStorage.setItem(CLEARED_KEY, JSON.stringify(next)); } catch { /* stays cleared until the page reloads */ }
+      toast({ title: "Marked as a real person" });
+      return Promise.resolve(true);
     }
     return Promise.resolve(false);
   };
