@@ -9,30 +9,14 @@ import {
   todayET,
   useLineupDesign,
   DEFAULT_LINEUP_DESIGN,
-  type LineupGameInfo,
-  type LineupPitcher,
-  type LineupPlayerRow,
   type MlbLineupResult,
 } from "@/lib/lineupDesign";
+import { SAMPLE_GAME, SAMPLE_LINEUP, SAMPLE_PITCHER, isGameDayPreview } from "@/lib/gameDayPreview";
 
-// Sample lineup, only used when the page is opened with ?lineup-test=1 (nobody else sees it).
-const TEST_GAME: LineupGameInfo = { opponent: "Braves", isHome: true, dateLabel: "Sun Nov 8", timeLabel: "7:10 PM" };
-const TEST_LINEUP: LineupPlayerRow[] = [
-  { position: 1, name: "Francisco Lindor", fieldPosition: "SS" },
-  { position: 2, name: "Juan Soto", fieldPosition: "RF" },
-  { position: 3, name: "Pete Alonso", fieldPosition: "1B" },
-  { position: 4, name: "Brett Baty", fieldPosition: "3B" },
-  { position: 5, name: "Mark Vientos", fieldPosition: "DH" },
-  { position: 6, name: "Jeff McNeil", fieldPosition: "2B" },
-  { position: 7, name: "Starling Marte", fieldPosition: "LF" },
-  { position: 8, name: "Francisco Alvarez", fieldPosition: "C" },
-  { position: 9, name: "Tyrone Taylor", fieldPosition: "CF" },
-];
-const TEST_PITCHER: LineupPitcher = { name: "Kodai Senga", hand: "RHP" };
 
 /** Home page lineup, laid out left to right like the other home sections. Hidden until it is turned on in Admin > Lineup Card. */
 export default function HomeLineupRow({ todayOnly = false }: { todayOnly?: boolean } = {}) {
-  const test = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("lineup-test");
+  const test = isGameDayPreview(); // the sample link only
   const { data: fetched } = useLineupDesign();
   const design = test ? { ...(fetched ?? DEFAULT_LINEUP_DESIGN), enabled: true } : fetched;
   const override = design?.override && design.override.date === todayET() ? design.override : null;
@@ -49,9 +33,9 @@ export default function HomeLineupRow({ todayOnly = false }: { todayOnly?: boole
   const [active, setActive] = useState(0);
 
   if (!design?.enabled) return null;
-  const game = test ? TEST_GAME : override ? override.game : mlb?.game ?? null;
-  const lineup = test ? TEST_LINEUP : override ? override.lineup : mlb?.lineup ?? [];
-  const pitcher = test ? TEST_PITCHER : override ? override.pitcher : mlb?.pitcher ?? null;
+  const game = test ? SAMPLE_GAME : override ? override.game : mlb?.game ?? null;
+  const lineup = test ? SAMPLE_LINEUP : override ? override.lineup : mlb?.lineup ?? [];
+  const pitcher = test ? SAMPLE_PITCHER : override ? override.pitcher : mlb?.pitcher ?? null;
   if (!game && lineup.length === 0) return null; // no game today
   // MLB answered with the next game on another day: phones wait until there is a game to show a lineup for.
   if (todayOnly && !test && !override && mlb?.otherDay) return null;

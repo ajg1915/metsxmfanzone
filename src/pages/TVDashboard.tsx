@@ -443,7 +443,7 @@ const TVDashboard = () => {
         ) : (
           <>
             <TVHeroCarousel slides={heroSlides} />
-            <div className="px-[2.4vw] pb-[5vh]">
+            <div className="tv-rows px-[2.4vw] pb-[5vh]">
               {/* Live Now */}
               <div ref={liveRef} id="tv-sec-live">
                 {liveNowItems.length > 0 && (
@@ -504,7 +504,7 @@ const TVDashboard = () => {
               </div>
 
               {/* Settings (last section) */}
-              <section aria-label="Settings" className="mt-[3vh]">
+              <section aria-label="Settings" className="tv-wide mt-[3vh]">
                 <div className="mb-[1vh] flex items-center gap-3 pl-[0.2vw]">
                   <span aria-hidden="true" className="h-[1.2rem] w-[4px] rounded-full bg-[color:var(--tv-accent)]" />
                   <h2 className="text-[1.35rem] font-bold text-[color:var(--tv-text)]">Settings</h2>

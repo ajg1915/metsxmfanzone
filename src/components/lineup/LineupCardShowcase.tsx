@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { LineupCardArt } from "@/components/lineup/LineupCardArt";
-import { fetchMlbLineup, todayET, useLineupDesign, type MlbLineupResult } from "@/lib/lineupDesign";
+import { SAMPLE_GAME, SAMPLE_LINEUP, SAMPLE_PITCHER, isGameDayPreview } from "@/lib/gameDayPreview";
+import { DEFAULT_LINEUP_DESIGN, fetchMlbLineup, todayET, useLineupDesign, type MlbLineupResult } from "@/lib/lineupDesign";
 
 /** The designed lineup card on the public site. Shows nothing until it is turned on in Admin > Lineup Card. */
 export default function LineupCardShowcase() {
@@ -15,6 +16,8 @@ export default function LineupCardShowcase() {
     refetchInterval: 10 * 60 * 1000,
   });
 
+  if (isGameDayPreview())
+    return <LineupCardArt design={design ?? DEFAULT_LINEUP_DESIGN} game={SAMPLE_GAME} lineup={SAMPLE_LINEUP} pitcher={SAMPLE_PITCHER} />;
   if (!design?.enabled) return null;
   const game = override ? override.game : mlb?.game ?? null;
   const lineup = override ? override.lineup : mlb?.lineup ?? [];

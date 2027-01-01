@@ -49,7 +49,7 @@ export function TVHeroCarousel({ slides }: TVHeroCarouselProps) {
       onBlur={(e) => {
         if (!ref.current?.contains(e.relatedTarget as Node | null)) setPaused(false);
       }}
-      className="relative w-full min-h-[50vh] bg-[color:var(--tv-bg)]"
+      className="tv-hero relative w-full min-h-[50vh] bg-[color:var(--tv-bg)]"
       aria-roledescription="carousel"
     >
       <div className="absolute inset-0 overflow-hidden">
@@ -72,7 +72,7 @@ export function TVHeroCarousel({ slides }: TVHeroCarouselProps) {
       <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--tv-bg)_0%,rgba(0,0,0,0)_55%),linear-gradient(0deg,var(--tv-bg)_0%,rgba(0,0,0,0)_28%)]" />
       </div>
 
-      <div className="relative flex min-h-[50vh] w-[50%] flex-col justify-end items-start gap-[1.2vh] px-[3.2vw] pt-[6vh] pb-[4vh]">
+      <div className="tv-hero-in relative flex min-h-[50vh] w-[50%] flex-col justify-end items-start gap-[1.2vh] px-[3.2vw] pt-[6vh] pb-[4vh]">
         <span
           className={
             "inline-flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.18em] " +

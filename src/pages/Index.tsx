@@ -15,6 +15,7 @@ import MemberVideoSections from "@/components/podcast/MemberVideoSections";
 import ServiceFeedbackCard from "@/components/ServiceFeedbackCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import LazySection from "@/components/LazySection";
+import { isGameDayPreview } from "@/lib/gameDayPreview";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
 import { detectDevice } from "@/hooks/useGuideItems";
 
@@ -25,6 +26,8 @@ const ImmersiveBackground = lazyWithRetry(() => import("@/components/ImmersiveBa
 const FreeTrialExpiryBanner = lazyWithRetry(() => import("@/components/FreeTrialExpiryBanner"), "home-free-trial-expiry-banner");
 const RegularSeasonSeriesSection = lazyWithRetry(() => import("@/components/RegularSeasonSeriesSection"), "home-game-series-section");
 const LiveStreamsSection = lazyWithRetry(() => import("@/components/LiveStreamsSection"), "home-live-streams-section-v2");
+const HomePicksRow = lazyWithRetry(() => import("@/components/lineup/HomePicksRow"), "home-picks-row");
+const GameDayPreviewBar = lazyWithRetry(() => import("@/components/lineup/GameDayPreviewBar"), "game-day-preview-bar");
 const HomeLineupRow = lazyWithRetry(() => import("@/components/lineup/HomeLineupRow"), "home-lineup-row");
 const RelatedStreamsSection = lazyWithRetry(() => import("@/components/RelatedStreamsSection"), "home-related-streams-section");
 
@@ -250,6 +253,7 @@ const Index = () => {
         <div data-guide="lineup-row">
           <Suspense fallback={null}>
             <HomeLineupRow />
+            {isGameDayPreview() && <><HomePicksRow /><GameDayPreviewBar /></>}
           </Suspense>
         </div>
 

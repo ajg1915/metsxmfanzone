@@ -10,6 +10,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
 import PremiumBadge from "@/components/PremiumBadge";
 import { Link } from "react-router-dom";
+import { SAMPLE_PICKS, isGameDayPreview } from "@/lib/gameDayPreview";
 
 interface PlayerPrediction {
   id: string;
@@ -66,11 +67,13 @@ const PlayersToWatch = ({ lineupGameDate }: { lineupGameDate?: string | null }) 
   const [isGenerating, setIsGenerating] = useState(false);
   const { user } = useAuth();
   const { isPremium, isAdmin } = useSubscription();
-  const canViewParlays = isAdmin || isPremium;
+  const preview = isGameDayPreview();
+  const canViewParlays = isAdmin || isPremium || preview; // sample picks are open to look at
 
   const { data: predictions, isLoading, refetch } = useQuery({
     queryKey: ["daily-player-predictions", lineupGameDate],
     queryFn: async () => {
+      if (preview) return SAMPLE_PICKS as PlayerPrediction[];
       // First try today's predictions
       const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
       const { data: todayData, error: todayError } = await supabase

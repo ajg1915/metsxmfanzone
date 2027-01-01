@@ -1164,6 +1164,39 @@ All colors MUST be HSL.
   scrollbar-width: none;
 }
 
+/* The TV app in any browser (computer, tablet, TV): it still scrolls, the bar just never shows */
+html.tv-page, html.tv-page * { scrollbar-width: none !important; -ms-overflow-style: none; }
+html.tv-page::-webkit-scrollbar, html.tv-page *::-webkit-scrollbar { display: none !important; width: 0; height: 0; }
+
+/* TV app on a computer or tablet: more on screen, less scrolling */
+html.tv-desk #tv-main .tv-hero,
+html.tv-desk #tv-main .tv-hero-in { min-height: 32vh; }
+html.tv-desk #tv-main .tv-hero-in { padding-top: 2vh; padding-bottom: 2vh; gap: 0.8vh; }
+html.tv-desk #tv-main :is(button, div)[class*="w-[20vw]"] { width: clamp(184px, 14.4vw, 250px); min-width: 0; }
+html.tv-desk #tv-main button[class*="w-[22vw]"] { width: clamp(220px, 17vw, 290px); min-width: 0; min-height: 0; gap: 6px; }
+html.tv-desk #tv-main section { margin-top: 1.4vh; }
+html.tv-desk #tv-main section > div:first-child,
+html.tv-desk #tv-main section > h2 { margin-bottom: 0; }
+html.tv-desk #tv-main h2 { font-size: 1.15rem; white-space: nowrap; }
+html.tv-desk #tv-main h2 + span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.tv-desk #tv-main h2 ~ span[class*="opacity-0"] { display: none; } /* "use left and right" is for a remote */
+html.tv-desk #tv-main [class*="overflow-x-auto"] { align-items: flex-start; }
+html.tv-desk #tv-main [class*="overflow-x-auto"] { padding-top: 8px; padding-bottom: 8px; }
+html.tv-desk #tv-main section > span[class*="h-[calc(20vw"] { height: clamp(104px, 8.1vw, 141px); min-height: 0; top: 2.2rem; }
+/* Spring Training cards: the big number and logos fit the smaller card */
+html.tv-desk #tv-sec-spring [class*="w-[20vw]"] { padding: 10px 12px; }
+html.tv-desk #tv-sec-spring [role="timer"] { display: flex; align-items: center; line-height: 1.15; }
+html.tv-desk #tv-sec-spring [role="timer"] > span:first-child { font-size: 2.3rem; }
+html.tv-desk #tv-sec-spring [role="timer"] > span + span { font-size: 0.8rem; letter-spacing: 0; }
+html.tv-desk #tv-sec-spring img[class*="h-[3.2rem]"] { width: 2.2rem; height: 2.2rem; }
+html.tv-desk #tv-sec-spring [class*="tracking-[0.14em]"] { letter-spacing: 0.02em; }
+html.tv-desk #tv-sec-podcast img { height: 84px; }
+html.tv-desk #tv-sec-podcast > div + div { padding: 10px 16px; gap: 16px; margin-top: 8px; }
+@media (min-width: 1000px) {
+  html.tv-desk #tv-main .tv-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; column-gap: 2vw; align-items: start; }
+  html.tv-desk #tv-main .tv-rows > :is(.tv-wide, :empty) { grid-column: 1 / -1; }
+}
+
 /* TV Navigation animations */
 @keyframes tv-pulse {
   0%, 100% {

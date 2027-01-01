@@ -1,4 +1,4 @@
-import { useDevice } from "@/hooks/use-device";
+import { detectTVUserAgent, useDevice } from "@/hooks/use-device";
 import { usePlanAccess } from "@/hooks/usePlanAccess";
 import { useAuth } from "@/hooks/useAuth";
 import { useTVFocusNav } from "@/hooks/useTVFocusNav";
@@ -114,6 +114,16 @@ export function TVModeWrapper({ children }: TVModeWrapperProps) {
     }
     return () => html.classList.remove("tv-mode");
   }, [isTVDevice, isTVEligible]);
+
+  // The TV app opened in a computer or tablet browser: no scroll bars anywhere on it.
+  const onTVPage = location.pathname === "/tv";
+  useEffect(() => {
+    const html = document.documentElement;
+    html.classList.toggle("tv-page", onTVPage);
+    // Sitting close to a computer or tablet: smaller cards, two rows side by side. Real TVs keep the big size.
+    html.classList.toggle("tv-desk", onTVPage && !detectTVUserAgent());
+    return () => html.classList.remove("tv-page", "tv-desk");
+  }, [onTVPage]);
 
   return (
     <>

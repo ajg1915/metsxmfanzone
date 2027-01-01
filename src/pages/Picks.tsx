@@ -7,6 +7,9 @@ import Footer from "@/components/Footer";
 import LazySection from "@/components/LazySection";
 import { Skeleton } from "@/components/ui/skeleton";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
+import { isGameDayPreview } from "@/lib/gameDayPreview";
+import LineupCardShowcase from "@/components/lineup/LineupCardShowcase";
+import GameDayPreviewBar from "@/components/lineup/GameDayPreviewBar";
 import { SHOW_METS_GAME_CENTER } from "@/config/season";
 
 // Everything here is reused from the Game Center, so a change there shows up here too.
@@ -28,6 +31,7 @@ const SectionSkeleton = ({ height = "h-64" }: { height?: string }) => (
 );
 
 const Picks = () => {
+  const preview = isGameDayPreview();
   const [lineupLoaded, setLineupLoaded] = useState(false);
   const [lineupGameDate, setLineupGameDate] = useState<string | null>(null);
 
@@ -65,7 +69,9 @@ const Picks = () => {
           </p>
         </div>
 
-        {SHOW_METS_GAME_CENTER && (
+        {preview && <div className="px-4 pt-5"><LineupCardShowcase /></div>}
+
+        {SHOW_METS_GAME_CENTER && !preview && (
           <LazySection fallback={<SectionSkeleton height="h-48" />}>
             <Suspense fallback={<SectionSkeleton height="h-48" />}>
               <HomeLineupCard
@@ -82,7 +88,7 @@ const Picks = () => {
         {(lineupLoaded || !SHOW_METS_GAME_CENTER) && (
           <LazySection fallback={<SectionSkeleton />}>
             <Suspense fallback={<SectionSkeleton />}>
-              <PlayersToWatch lineupGameDate={lineupGameDate} />
+              <PlayersToWatch lineupGameDate={preview ? "sample" : lineupGameDate} />
             </Suspense>
           </LazySection>
         )}
@@ -99,6 +105,7 @@ const Picks = () => {
           </Suspense>
         </LazySection>
       </main>
+      <GameDayPreviewBar />
       <Footer />
     </div>
   );

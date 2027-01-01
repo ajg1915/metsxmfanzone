@@ -23,6 +23,8 @@ import ServiceFeedbackCard from "@/components/ServiceFeedbackCard";
 import LiveStreamsSection from "@/components/LiveStreamsSection";
 import RegularSeasonSeriesSection from "@/components/RegularSeasonSeriesSection";
 import HomeLineupRow from "@/components/lineup/HomeLineupRow";
+import HomePicksRow from "@/components/lineup/HomePicksRow";
+import GameDayPreviewBar from "@/components/lineup/GameDayPreviewBar";
 import { daysUntil, fmt, useNow, useSpringGames, FALLBACK_OPENER, SPRING_SEASON } from "@/components/HomeSpringTrackerSection";
 import podcastLogo from "@/assets/podcast-logo.png";
 import artApple from "@/assets/channel-mlb.jpg";
@@ -307,7 +309,8 @@ export function PhoneMemberHome() {
         </div>
       )}
 
-      <div data-guide="lineup-row"><HomeLineupRow todayOnly /></div>
+      <div data-guide="lineup-row"><HomeLineupRow todayOnly /><HomePicksRow /></div>
+      <GameDayPreviewBar />
 
       {!spring.over && (
         <div data-guide="spring-training" className="ph-band">
